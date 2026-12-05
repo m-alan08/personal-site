@@ -22,7 +22,7 @@ const width = (value: number) => `${(value / max) * 100}%`;
   <div aria-hidden="true" class="flex flex-col gap-2">
     <p class="m-0 text-label uppercase text-muted">{demo.title}</p>
     <ul role="list" class="m-0 grid list-none gap-2 p-0">
-      {demo.runs.map((run) => {
+      {demo.runs.map((run, index) => {
         const success = run.distance < threshold;
         return (
           <li class="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:gap-3">
@@ -33,14 +33,22 @@ const width = (value: number) => `${(value / max) * 100}%`;
                   "absolute inset-y-0 left-0 rounded-sm",
                   success ? "bg-chart-blue/70" : "bg-chart-gold/70",
                 ]}
-                style={{ width: width(run.distance) }}
+                style={{
+                  width: width(run.distance),
+                  "--demo-index": index,
+                }}
+                data-demo-bar
               ></span>
               <span
                 class="absolute inset-y-[-0.25rem] w-px border-l border-dashed border-ink/70"
                 style={{ left: width(threshold) }}
               ></span>
             </span>
-            <span class="text-label whitespace-nowrap text-ink tabular-nums">
+            <span
+              class="text-label whitespace-nowrap text-ink tabular-nums"
+              style={{ "--demo-index": index }}
+              data-demo-value
+            >
               {run.distance.toFixed(2)} cm {success ? "pass" : "fail"}
             </span>
           </li>
