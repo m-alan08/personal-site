@@ -10,16 +10,13 @@ import HyphenSafeText from "./HyphenSafeText.astro";
 import ProjectChart from "./ProjectChart.astro";
 import ProjectLinks from "./ProjectLinks.astro";
 import ProjectThumb from "./ProjectThumb.astro";
-import { farcSlug } from "../content/failureAwareControl";
 interface Props {
   project: Project;
   eager?: boolean;
 }
 const { project, eager = false } = Astro.props;
 const meta = [project.status, project.event?.dates].filter(Boolean).join(", ");
-const hasMedia = Boolean(
-  project.preview || project.image || project.slug === farcSlug,
-);
+const hasMedia = Boolean(project.preview || project.image);
 const hasExplorer = project.slug === "quantrl-fetch";
 const highlight = caseStudyExtras[project.slug]?.highlight;
 const evidence = highlight

@@ -2,12 +2,15 @@ import type { ImageMetadata } from "astro";
 import quantrlFetchImage from "../assets/projects/quantrl-fetch.png";
 import quantrlFetchResults from "../assets/projects/quantrl-fetch-results.png";
 import ariAiDefenseLab from "../assets/projects/ari-ai-defense-lab.png";
+import ariLanding from "../assets/projects/ari-landing.jpg";
+import farcRecovery from "../assets/projects/farc-recovery.png";
 import constellationImage from "../assets/projects/constellation.png";
 import constellationPoster from "../assets/projects/constellation-poster.png";
 import constellationShowcase from "../assets/projects/constellation-showcase.png";
 import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
 import { farcSources } from "../content/failureAwareControl";
+import { mediaCredits } from "../content/site";
 import { localLinks, localPath } from "./links";
 
 export interface ProjectImage {
@@ -24,8 +27,12 @@ export interface ProjectCardImage {
 }
 export interface ProjectPreview {
   video: string;
+  type: "video/mp4" | "video/webm";
   poster: ImageMetadata;
   label: string;
+  aspect: string;
+  crop?: { width: number; offset: number };
+  credit?: string;
 }
 export type ProjectProgress = "In progress" | "Ongoing" | "Planned experiment";
 export interface ProjectChartSeries {
@@ -127,6 +134,16 @@ export const projects: Project[] = [
     devpost: "",
     interactive: "none",
     slug: "failure-aware-robot-control",
+    preview: {
+      video: localPath("media/farc-persistent-recovery.mp4"),
+      type: "video/mp4",
+      aspect: "960 / 472",
+      crop: { width: 200, offset: 50 },
+      credit: mediaCredits.fetch,
+      poster: farcRecovery,
+      label:
+        "Looping FetchPush simulation under a persistent three-step actuator delay: the disturbed baseline policy misses the goal and ends at 15.8 cm, labeled FAILURE, while Candidate C compensates and ends at 3.5 cm, labeled SUCCESS",
+    },
     title: "Failure-Aware Robot Control",
     summary:
       "Can a frozen RL policy recover from actuator delay without retraining? Online actuator identification, learned contact prediction and supervisory switching recover a FetchPush SAC policy in simulation.",
@@ -251,6 +268,9 @@ export const projects: Project[] = [
     },
     preview: {
       video: localPath("media/quantrl-fetch-ptq4-vs-qat4.mp4"),
+      type: "video/mp4",
+      aspect: "728 / 360",
+      credit: mediaCredits.fetch,
       poster: quantrlFetchImage,
       label:
         "Looping FetchReach clip: a 4-bit post-training quantized policy beside a 4-bit quantization-aware fine-tuned policy reaching the same goal",
@@ -315,11 +335,26 @@ export const projects: Project[] = [
   },
   {
     slug: "ari-ai",
-    image: {
-      src: ariAiDefenseLab,
-      alt: "Ari AI Defense Lab network view replaying a recorded run, with the defender slowing traffic to the API server",
-      fit: "contain",
+    preview: {
+      video: localPath("media/ari-landing-scroll.webm"),
+      type: "video/webm",
+      aspect: "16 / 10",
+      poster: ariLanding,
+      label:
+        "Screen recording of the public ARI website: the ARI wordmark over animated contour lines, then a slow scroll through the problem and how it works sections and back to the top",
     },
+    image: {
+      src: ariLanding,
+      alt: "ARI landing page: the ARI wordmark over dark animated contour lines, with Go to projects and How It Works buttons",
+      fit: "cover",
+    },
+    gallery: [
+      {
+        src: ariAiDefenseLab,
+        alt: "Ari AI Defense Lab network view replaying a recorded run, with the defender slowing traffic to the API server",
+        fit: "contain",
+      },
+    ],
     title: "Ari AI",
     category: "Hackathon",
     event: null,

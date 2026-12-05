@@ -1,0 +1,35 @@
+---
+import type { Project } from "../data/projects";
+import { caseStudyLabels } from "../content/caseStudyPage";
+import { caseStudy } from "../content/site";
+import HyphenSafeText from "./HyphenSafeText.astro";
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const facts = [
+  { term: caseStudyLabels.question, detail: project.question },
+  { term: caseStudyLabels.scope, detail: project.scope },
+  { term: caseStudyLabels.contribution, detail: project.contribution ?? "" },
+  { term: caseStudy.stack, detail: project.technology.join(", ") },
+  {
+    term: project.event?.name ?? "",
+    detail: [project.event?.dates, project.event?.location]
+      .filter(Boolean)
+      .join(", "),
+  },
+].filter((fact) => fact.term && fact.detail);
+---
+
+<section aria-label={caseStudyLabels.atAGlance} class="mt-10">
+  <dl class="grid gap-x-10 gap-y-6 border-y border-line py-8 text-small sm:grid-cols-2 xl:grid-cols-4">
+    {facts.map((fact) => (
+      <div class="min-w-0">
+        <dt class="text-label uppercase text-muted">{fact.term}</dt>
+        <dd class="m-0 mt-1.5 text-ink">
+          <HyphenSafeText text={fact.detail} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

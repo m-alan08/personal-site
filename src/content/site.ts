@@ -84,3 +84,8 @@ export const caseStudy = {
   filter: "Filter projects",
   results: "{count} projects shown",
 };
+
+export const mediaCredits = {
+  fetch:
+    "Fetch robot model by Fetch Robotics (CC BY-NC-ND 4.0), via Gymnasium-Robotics.",
+};

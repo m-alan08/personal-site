@@ -23,7 +23,10 @@ const { id, number, title, paragraphs, list = false } = Astro.props;
   </h2>
   {paragraphs.length > 0 &&
     (list ? (
-      <ul role="list" class="mt-5 max-w-reading space-y-3">
+      <ul
+        role="list"
+        class="mt-5 grid max-w-reading gap-3 xl:max-w-none xl:grid-cols-2 xl:gap-x-12"
+      >
         {paragraphs.map((paragraph) => (
           <li class="relative pl-6 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
             <HyphenSafeText text={paragraph} />
