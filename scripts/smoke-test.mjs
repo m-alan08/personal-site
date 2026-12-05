@@ -456,7 +456,7 @@ try {
       await navLinks.first().click();
       await page.waitForURL((url) => url.hash === "#projects");
       const details = page.locator('#projects h3 a[href*="/projects/"]');
-      assert.equal(await details.count(), 3, "home: three selected projects");
+      assert.equal(await details.count(), 4, "home: four selected projects");
       const href = await details.first().getAttribute("href");
       await details.first().click();
       await page.waitForURL((url) => url.pathname === href);

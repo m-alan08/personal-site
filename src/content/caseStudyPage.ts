@@ -28,6 +28,9 @@ export const caseStudyLabels = {
   limitations: "Limitations",
   lessons: "What I learned",
   sources: "Sources",
+  architecture: "Architecture",
+  progression: "Research progression",
+  reproducibility: "Reproducibility",
   planned: "Planned",
   links: "Project links",
   badges: "Project facts",
@@ -39,6 +42,20 @@ export const caseStudyLabels = {
 };
 
 export const caseStudyExtras: Record<string, CaseStudyExtras> = {
+  "failure-aware-robot-control": {
+    highlight: {
+      kind: "result",
+      value: "+45.04 pts",
+      label:
+        "success rate for Candidate C over the frozen SAC policy under held-out persistent actuator delay",
+      context:
+        "95% CI [43.4, 46.6], conditional on three policy seeds. Under transient or on-off delay the same controller is 2.22 points worse than the frozen policy.",
+      source: {
+        label: "Candidate C held-out results",
+        href: "https://github.com/m-alan08/failure-aware-robot-control/blob/main/docs/PHASE_G4_RESULTS.md",
+      },
+    },
+  },
   "quantrl-fetch": {
     highlight: {
       kind: "result",

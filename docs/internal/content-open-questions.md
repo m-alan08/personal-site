@@ -50,3 +50,11 @@ The Currently exploring section in `src/data/exploring.ts` has two threads: worl
 - Home page: "What I'm working on" and About's "Currently" both say the quantization sweeps are done and that you are CTO of Ari AI. Keep both, or drop one? The Agentic orchestration card also repeats the hero intro sentence word for word. Answered: Alan chose to remove About's "Currently" box.
 - Share images: move them to Soria and Instrument Serif to match the site, or keep Geist? Soria has no hyphen, so titles with hyphens would need a fallback.
 - Design notes: add the portrait glow from PR #90 as a seventh allowed glow location? Answered: yes, added as the seventh.
+
+## Failure-Aware Robot Control (December 5, 2026)
+
+- Home page: the project is first, and Selected projects now shows four equal cards in a two-column grid. The first card no longer gets the accent color on its headline number, so no card is styled differently. Confirm the four-card layout, or say which project should leave the home page to keep three.
+- Release: v1.0.0 is published with the runtime bundle, SHA-256 sums and two numerical figures. The site links the release page but does not host or embed any of its files. The repository README on `main` still says no V1 release is published; that sentence is out of date.
+- Figures: the site draws its own charts from the published numbers instead of using the release PNGs. The two release figures could replace or join them; they are covered by the owner grant in `release/notes/MODEL_WEIGHTS_LICENSE.md`.
+- Robot footage: withheld in the repository pending third-party Fetch mesh clearance. Nothing rendered is on the site.
+- Reproducibility: the 72-table reproduction ran on the same machine and account as the original results. The site says so. An independent-machine run would let the site drop that caveat.

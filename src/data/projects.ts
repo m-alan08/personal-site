@@ -9,6 +9,7 @@ import constellationShowcase from "../assets/projects/constellation-showcase.png
 import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
 import ariAiCard from "../assets/projects/ari-ai-console-card.webp";
+import { farcSources } from "../content/failureAwareControl";
 
 export interface ProjectImage {
   src: ImageMetadata;
@@ -92,6 +93,74 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    category: "Research",
+    event: null,
+    role: "I did the research alone: experiment design, pre-registration, the controller, evaluation and the V1 packaging. The frozen policies come from my quantization project.",
+    problem:
+      "A policy trained under nominal dynamics can fail when the robot it runs on behaves differently. Actuator latency is a simple case: the policy issues a command for the state it sees, and the command lands a few steps later. I asked whether a frozen SAC+HER policy can recover from actuator delay through online system identification and contact-aware compensation, with no further policy training. The policy, its weights and its normalizer stay fixed; only the control architecture around it changes.",
+    approach: [
+      "Estimate the actuator delay online from the commands the controller issued and the gripper motion it observed.",
+      "When the estimate is reliable, predict the gripper and object state through the queue of delayed actions with a frozen learned contact model, and give the policy that predicted state.",
+      "Watch for changes in the delay with a CUSUM detector, switch compensation off when it goes stale, and switch it back on after re-identification.",
+    ],
+    lessons: [
+      "Changing what a frozen policy sees recovered far more under persistent delay than any recovery action or retraining arm I tried.",
+      "Pre-registered gates made the negative results usable: warning-triggered recovery, residual corrections, three retraining variants and residual RL were each ruled out by a gate set before the run.",
+      "A safety comparison against the plain policy matters as much as the headline: under transient delay, compensation still loses to doing nothing.",
+    ],
+    limitations: [
+      "Intermittent delay can make compensation worse than the frozen baseline, and the held-out transient non-inferiority test against frozen SAC failed.",
+      "Observations are simulator-state poses and velocities, not validated camera perception.",
+      "Delay is modeled as integer pure transport delay. Real servo jitter, asynchronous execution, packet loss and sensing add problems this model does not cover.",
+      "The contact model was trained in this simulator. No physical hardware transfer has been shown.",
+      "Reaching the goal in 50 steps says nothing about safe contact forces or collision avoidance, and no general robustness claim is supported.",
+      "Future directions, not done: SO-101/102 integration with calibrated observation adapters, timestamp-aware execution, physical actuator identification, real contact modeling and hardware safety validation.",
+    ],
+    diagram: null,
+    sources: farcSources,
+    devpost: "",
+    interactive: "none",
+    slug: "failure-aware-robot-control",
+    title: "Failure-Aware Robot Control",
+    summary:
+      "Can a frozen RL policy recover from actuator delay without retraining? Online actuator identification, learned contact prediction and supervisory switching recover a FetchPush SAC policy in simulation.",
+    question:
+      "Can a frozen policy recover from actuator delay without retraining?",
+    ownership: "Solo project",
+    status: "V1 released; simulation only",
+    scope:
+      "Independent simulation research and a reproducible engineering release. Not peer reviewed and not tested on hardware.",
+    technology: [
+      "Python",
+      "PyTorch",
+      "MuJoCo",
+      "Gymnasium Robotics",
+      "SAC",
+      "HER",
+      "NumPy",
+      "pytest",
+      "GitHub Actions",
+    ],
+    repository: "https://github.com/m-alan08/failure-aware-robot-control",
+    writeup: [],
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/m-alan08/failure-aware-robot-control",
+        kind: "repository",
+      },
+      {
+        label: "Release report",
+        href: "https://github.com/m-alan08/failure-aware-robot-control/blob/main/release/public/portfolio_v1_release_report.md",
+        kind: "writeup",
+      },
+    ],
+    contribution:
+      "Everything: hypotheses, controller, experiments, statistics and release.",
+    featured: true,
+    order: 1,
+  },
   {
     category: "Research",
     event: null,
@@ -228,7 +297,7 @@ export const projects: Project[] = [
     contribution:
       "Everything: algorithms, quantization, experiments and analysis.",
     featured: true,
-    order: 1,
+    order: 2,
   },
   {
     slug: "ari-ai",
@@ -318,7 +387,7 @@ export const projects: Project[] = [
     ],
     contribution: "CTO: defense policy and security pipeline.",
     featured: true,
-    order: 2,
+    order: 3,
   },
   {
     category: "Robotics",
@@ -384,7 +453,7 @@ export const projects: Project[] = [
     contribution:
       "SGS sampler, PPO teacher, simulation environments and evaluation.",
     featured: true,
-    order: 3,
+    order: 4,
     tier: "in-progress",
   },
   {
@@ -432,7 +501,7 @@ export const projects: Project[] = [
     ],
     contribution: "Experiment design.",
     featured: false,
-    order: 5,
+    order: 6,
   },
   {
     slug: "constellation",
@@ -553,7 +622,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Matching, ranking models and match explanations.",
-    order: 4,
+    order: 5,
   },
 ];
 

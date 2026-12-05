@@ -11,13 +11,9 @@ const selected = orderedProjects.filter(
 ---
 
 <Section id="projects" title={site.selectedProjects}>
-  <div class="grid gap-6 lg:grid-cols-3">
+  <div class="grid gap-6 md:grid-cols-2">
     {selected.map((project, index) => (
-      <ProjectFeature
-        project={project}
-        eager={index === 0}
-        accent={index === 0}
-      />
+      <ProjectFeature project={project} eager={index === 0} />
     ))}
   </div>
   <p class="mt-6">

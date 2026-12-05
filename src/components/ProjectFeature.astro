@@ -8,9 +8,8 @@ import ProjectThumb from "./ProjectThumb.astro";
 interface Props {
   project: Project;
   eager?: boolean;
-  accent?: boolean;
 }
-const { project, eager = false, accent = false } = Astro.props;
+const { project, eager = false } = Astro.props;
 const headline = headlineResults[project.slug];
 ---
 
@@ -36,12 +35,7 @@ const headline = headlineResults[project.slug];
     {headline && (
       <p class="m-0 mt-auto pt-4">
         <span class="sr-only">{projectCardLabels.result}: </span>
-        <span
-          class:list={[
-            "block font-display text-h1 tabular-nums",
-            accent ? "text-accent" : "text-ink",
-          ]}
-        >
+        <span class="block font-display text-h1 text-ink tabular-nums">
           {headline.value}
         </span>
         <span class="mt-1 block text-muted">
