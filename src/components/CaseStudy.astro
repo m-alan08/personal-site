@@ -9,6 +9,7 @@ import CaseStudyRail from "./CaseStudyRail.astro";
 import CaseStudySection from "./CaseStudySection.astro";
 import CaseStudySources from "./CaseStudySources.astro";
 import PipelineStepper from "./PipelineStepper.astro";
+import ProjectChart from "./ProjectChart.astro";
 import FailureAwareDetail from "./research/FailureAwareDetail.astro";
 import Progression from "./research/Progression.astro";
 import { farcCopy, farcSlug } from "../content/failureAwareControl";
@@ -45,6 +46,7 @@ const sections = [
     title: caseStudyLabels.approach,
     paragraphs: project.approach,
     extra: project.diagram !== null || research,
+    body: (project.diagram !== null && !diagramInScene) || research,
   },
   {
     id: "results",
@@ -53,18 +55,24 @@ const sections = [
         ? caseStudyLabels.results
         : caseStudyLabels.figures,
     paragraphs: [],
-    extra: gallery.length > 0 || research || Boolean(scenes.results),
+    extra:
+      gallery.length > 0 ||
+      research ||
+      Boolean(scenes.results) ||
+      Boolean(project.cardChart),
   },
   {
     id: "progression",
     title: caseStudyLabels.progression,
     paragraphs: research ? [farcCopy.progressionIntro] : [],
+    body: research,
   },
   {
     id: "reproducibility",
     title: caseStudyLabels.reproducibility,
     paragraphs: [],
     extra: research,
+    body: research,
   },
   {
     id: "limitations",
@@ -83,6 +91,7 @@ const sections = [
     title: caseStudyLabels.sources,
     paragraphs: [],
     extra: project.sources.length > 0,
+    body: project.sources.length > 0,
   },
 ]
   .map((section) => ({
@@ -110,6 +119,11 @@ const sections = [
           title={section.title}
           paragraphs={section.paragraphs}
           list={section.list}
+          body={"body" in section ? section.body : false}
+          wide={
+            section.id === "results" &&
+            (research || gallery.length > 0 || Boolean(project.cardChart))
+          }
           scene={scenes[section.id]}
           project={project}
         >
@@ -126,22 +140,28 @@ const sections = [
           {section.id === "sources" && (
             <CaseStudySources sources={project.sources} />
           )}
-          {section.id === "results" && (research || gallery.length > 0) && (
-            <Fragment slot="wide">
-              {research && <FailureAwareDetail part="results" />}
-              {gallery.length > 0 && (
-                <div class="mt-10 space-y-10">
-                  {gallery.map((image) => (
-                    <CaseStudyImage
-                      image={image}
-                      sizes="(min-width: 1280px) 60rem, (min-width: 1024px) 75vw, 100vw"
-                      enhance={enhanceImages}
-                    />
-                  ))}
-                </div>
-              )}
-            </Fragment>
-          )}
+          {section.id === "results" &&
+            (research || gallery.length > 0 || project.cardChart) && (
+              <Fragment slot="wide">
+                {project.cardChart && (
+                  <div class="mt-10">
+                    <ProjectChart chart={project.cardChart} />
+                  </div>
+                )}
+                {research && <FailureAwareDetail part="results" />}
+                {gallery.length > 0 && (
+                  <div class="mt-10 space-y-10">
+                    {gallery.map((image) => (
+                      <CaseStudyImage
+                        image={image}
+                        sizes="(min-width: 1280px) 60rem, (min-width: 1024px) 75vw, 100vw"
+                        enhance={enhanceImages}
+                      />
+                    ))}
+                  </div>
+                )}
+              </Fragment>
+            )}
         </CaseStudySection>
       ))}
     </div>

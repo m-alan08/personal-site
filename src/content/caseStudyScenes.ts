@@ -7,9 +7,10 @@ import quantrlReachFp32 from "../assets/projects/quantrl-reach-fp32.png";
 import quantrlFp32VsPtq4 from "../assets/projects/quantrl-fp32-vs-ptq4.png";
 import quantrlPtq4VsQat4 from "../assets/projects/quantrl-fetch.png";
 import quantrlPushPtq5 from "../assets/projects/quantrl-push-ptq5.png";
-import ariAiDefenseLab from "../assets/projects/ari-ai-defense-lab.png";
+import ariLiveDefense from "../assets/projects/ari-live-defense.png";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
 import constellationShowcase from "../assets/projects/constellation-showcase.png";
+import constellationHome from "../assets/projects/constellation.png";
 
 export const sceneTags = {
   simulation: "Recorded simulation",
@@ -149,8 +150,8 @@ export const caseStudyScenes: Record<string, SceneMap> = {
       kind: "image",
       tag: sceneTags.screen,
       image: {
-        src: ariAiDefenseLab,
-        alt: "Ari AI Defense Lab network view replaying a recorded run, with the defender slowing traffic to the API server",
+        src: ariLiveDefense,
+        alt: "Ari Live Defense map in the current console, labelled sample layout: internet, gateway, API, identity, payments and database components with health states and dashed dependency lines",
         fit: "contain",
       },
     },
@@ -183,6 +184,15 @@ export const caseStudyScenes: Record<string, SceneMap> = {
     approach: {
       kind: "diagram",
       tag: sceneTags.concept,
+    },
+    results: {
+      kind: "image",
+      tag: sceneTags.screen,
+      image: {
+        src: constellationHome,
+        alt: "Constellation app home screen with nearby discovery settings and a suggested introduction",
+        fit: "contain",
+      },
     },
   },
 };
