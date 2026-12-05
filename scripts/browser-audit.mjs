@@ -299,7 +299,7 @@ try {
     "none",
   );
   assert.ok(
-    await page.locator('footer a[href^="mailto:"]').isVisible(),
+    await page.locator('footer a[href^="mailto:"]').first().isVisible(),
     "the printed page keeps the contact email",
   );
   assert.equal(

@@ -15,57 +15,51 @@ export const profile = {
   portraitAlt: "Headshot of Alan Mozhoor in a navy suit and tie",
   tagline: "Georgia Tech · Robot learning",
   intro: [
+    ["I study computer science and math at Georgia Tech."],
     [
-      "I study math and computer science at Georgia Tech, and I'm interested in physical intelligence and robot learning.",
-    ],
-    [
-      "I'm especially interested in pairing reinforcement learning with higher-level agentic control, and in how robots can recognize failures, recover, and adapt.",
-    ],
-  ] satisfies RichText[],
-  current: [
-    [
-      "Recently, I've been working on ",
+      "Currently, I'm working on ",
       {
         label: "failure-aware robot control",
         href: project("failure-aware-robot-control"),
       },
       ", ",
       {
-        label: "RL post-training for a SmolVLA policy",
+        label: "RL post-training",
         href: project("armlab"),
       },
       ", and ",
       {
-        label: "VLA fine-tuning with limited data",
+        label: "VLA fine-tuning",
         href: project("vla-finetuning-scaling"),
       },
-      ". I also share what I'm learning about robot learning ",
-      { label: "in a series on X", href: "https://x.com/alanmozhoor" },
+      ". I also document my robot-learning journey on ",
+      { label: "X", href: "https://x.com/alanmozhoor" },
       ".",
+    ],
+  ] satisfies RichText[],
+  current: [
+    [
+      "I'm especially interested in pairing reinforcement learning with higher-level agentic control, and in how robots can recognize failures, recover, and adapt.",
     ],
     [
       "Outside research, I'm CTO of ",
       { label: "Ari AI", href: project("ari-ai") },
-      ", a security startup, and I co-founded Ascent Math, a math tutoring business.",
+      " and co-founder of Ascent Math.",
     ],
   ] satisfies RichText[],
   previouslyLabel: "Previously, I:",
   previously: [
     [
-      "Measured how few bits a robot arm policy needs with quantization-aware RL (",
+      "Explored policy quantization for robotic control through ",
       { label: "quantrl-fetch", href: project("quantrl-fetch") },
-      ").",
+      ".",
     ],
-    [
-      "Built an AI voice agent for order intake at The Pert Group, handling 150+ interactions a month.",
-    ],
-    [
-      "Trained a CNN to tell tinea from circular eczema in skin images at Georgia Southern University, at about 96% validation accuracy.",
-    ],
-    ["Built the matching and ranking models for Constellation at HackGT 13."],
+    ["Built an AI voice agent at The Pert Group."],
+    ["Conducted machine learning research at Georgia Southern University."],
+    ["Developed matching and ranking models for Constellation at HackGT 13."],
   ] satisfies RichText[],
   availability:
-    "Open to research collaborations and robotics machine learning roles.",
+    "Open to research collaborations and robotics ML opportunities.",
   education: {
     school: "Georgia Institute of Technology",
     shortName: "Georgia Tech",

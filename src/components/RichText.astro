@@ -15,7 +15,10 @@ const { text } = Astro.props;
     <a
       href={part.href}
       {...newTabAttrs(part.href)}
-      class="py-3 text-ink underline decoration-accent/60 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-accent motion-reduce:transition-none"
+      class:list={[
+        "py-3 text-ink underline decoration-accent/60 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-accent motion-reduce:transition-none",
+        part.label.length <= 3 && "-mx-4.5 -my-3 inline-block px-4.5",
+      ]}
     >
       {part.label}
     </a>

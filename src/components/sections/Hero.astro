@@ -45,15 +45,17 @@ import { resumeHref } from "../../data/resume";
             </li>
           ))}
         </ul>
-        {resumeHref && (
-          <p class="mt-2">
-            <TextLink href={resumeHref}>{labels.resume}</TextLink>
-          </p>
-        )}
       </div>
-      <p class="mt-5 flex items-center gap-2.5 text-label text-muted">
-        <span aria-hidden="true" class="size-1.5 rounded-full bg-ink/60"></span>
-        {profile.availability}
+      <p class="mt-5">
+        {resumeHref && (
+          <>
+            <TextLink href={resumeHref}>{labels.resume}</TextLink>
+            <span aria-hidden="true" class="mx-2 text-muted">
+              ·
+            </span>
+          </>
+        )}
+        <span class="text-muted">{profile.availability}</span>
       </p>
     </div>
     <div class="relative isolate order-first w-32 sm:w-40 lg:order-none lg:mt-10 lg:w-full">
