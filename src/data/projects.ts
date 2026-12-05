@@ -1,16 +1,14 @@
 import type { ImageMetadata } from "astro";
 import quantrlFetchImage from "../assets/projects/quantrl-fetch.png";
 import quantrlFetchResults from "../assets/projects/quantrl-fetch-results.png";
-import ariAiConsole from "../assets/projects/ari-ai-console.png";
 import ariAiDefenseLab from "../assets/projects/ari-ai-defense-lab.png";
 import constellationImage from "../assets/projects/constellation.png";
 import constellationPoster from "../assets/projects/constellation-poster.png";
 import constellationShowcase from "../assets/projects/constellation-showcase.png";
 import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
-import ariAiCard from "../assets/projects/ari-ai-console-card.webp";
 import { farcSources } from "../content/failureAwareControl";
-import { localLinks } from "./links";
+import { localLinks, localPath } from "./links";
 
 export interface ProjectImage {
   src: ImageMetadata;
@@ -24,6 +22,12 @@ export interface ProjectCardImage {
   caption: string;
   frame?: "screen" | "bleed";
 }
+export interface ProjectPreview {
+  video: string;
+  poster: ImageMetadata;
+  label: string;
+}
+export type ProjectProgress = "In progress" | "Ongoing" | "Planned experiment";
 export interface ProjectChartSeries {
   label: string;
   values: number[];
@@ -89,6 +93,8 @@ export interface Project {
   gallery?: ProjectImage[];
   cardImage?: ProjectCardImage;
   cardChart?: ProjectCardChart;
+  preview?: ProjectPreview;
+  progress?: ProjectProgress;
 }
 
 export const projects: Project[] = [
@@ -243,6 +249,12 @@ export const projects: Project[] = [
         },
       ],
     },
+    preview: {
+      video: localPath("media/quantrl-fetch-ptq4-vs-qat4.mp4"),
+      poster: quantrlFetchImage,
+      label:
+        "Looping FetchReach clip: a 4-bit post-training quantized policy beside a 4-bit quantization-aware fine-tuned policy reaching the same goal",
+    },
     image: {
       src: quantrlFetchImage,
       alt: "FetchReach simulation of the robot arm, comparing a 4-bit post-training quantized policy with a 4-bit quantization-aware fine-tuned policy",
@@ -303,23 +315,11 @@ export const projects: Project[] = [
   },
   {
     slug: "ari-ai",
-    cardImage: {
-      src: ariAiCard,
-      alt: "Ari AI landing page headline, Find the flaw. Prove the fix., above an illustrated pipeline strip labeled not a recorded run",
-      caption: "Ari AI landing page; the pipeline strip is an illustration",
-    },
     image: {
-      src: ariAiConsole,
-      alt: "Ari AI landing page with the headline Find the flaw. Prove the fix. above its seven-stage pipeline from understand to monitor",
-      fit: "cover",
+      src: ariAiDefenseLab,
+      alt: "Ari AI Defense Lab network view replaying a recorded run, with the defender slowing traffic to the API server",
+      fit: "contain",
     },
-    gallery: [
-      {
-        src: ariAiDefenseLab,
-        alt: "Ari AI Defense Lab network view replaying a recorded run, with the defender slowing traffic to the API server",
-        fit: "contain",
-      },
-    ],
     title: "Ari AI",
     category: "Hackathon",
     event: null,
@@ -328,6 +328,7 @@ export const projects: Project[] = [
     question: "Can an agent show that a fix actually works?",
     ownership: "Team project",
     status: "In development",
+    progress: "Ongoing",
     scope: "Team project. I'm the CTO.",
     technology: [
       "Python",
@@ -442,6 +443,7 @@ export const projects: Project[] = [
     question: "Where should post-training spend its effort?",
     ownership: "Team project",
     status: "Teacher pipeline built; distillation next",
+    progress: "In progress",
     scope:
       "I own the SGS sampler, PPO teacher, simulation environments and evaluation, and helped set up the SO-101 arm.",
     technology: ["Python", "JAX", "MuJoCo", "MJX", "MuJoCo Warp", "SmolVLA"],
@@ -485,6 +487,7 @@ export const projects: Project[] = [
     question: "How much does VLA pretraining help with little data?",
     ownership: "Solo project",
     status: "Environment setup; experiments next",
+    progress: "Planned experiment",
     scope: "Environment setup in progress; experiments come next.",
     technology: ["Python", "PyTorch", "LIBERO", "SmolVLA", "pi0", "ACT"],
     repository: "https://github.com/m-alan08/vla-finetuning-scaling",

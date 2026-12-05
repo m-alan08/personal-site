@@ -14,6 +14,7 @@ export const site = {
     "Robotics research and other builds by Alan Mozhoor, finished and in progress, with a case study for each.",
   projectGroups: {
     robotics: "Robotics research",
+    inProgress: "In progress",
     builds: "Other builds",
   },
   writing: "Writing",
@@ -49,6 +50,8 @@ export const labels = {
   source: "Sources",
   copy: "Copy",
   copied: "Copied",
+  pausePreview: "Pause preview",
+  playPreview: "Play preview",
 };
 
 export const pages = {

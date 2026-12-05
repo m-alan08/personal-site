@@ -3,20 +3,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectEntry from "../../components/ProjectEntry.astro";
 import { site } from "../../content/site";
 import { orderedProjects } from "../../data/projects";
+const finished = orderedProjects.filter((project) => !project.progress);
 const groups = [
   {
     id: "robotics",
     title: site.projectGroups.robotics,
-    projects: orderedProjects.filter(
-      (project) => project.category !== "Hackathon",
-    ),
+    projects: finished.filter((project) => project.category !== "Hackathon"),
+  },
+  {
+    id: "in-progress",
+    title: site.projectGroups.inProgress,
+    projects: orderedProjects.filter((project) => project.progress),
   },
   {
     id: "builds",
     title: site.projectGroups.builds,
-    projects: orderedProjects.filter(
-      (project) => project.category === "Hackathon",
-    ),
+    projects: finished.filter((project) => project.category === "Hackathon"),
   },
 ];
 ---

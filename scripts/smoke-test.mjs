@@ -477,8 +477,8 @@ try {
           .evaluateAll((groups) =>
             groups.map((group) => group.dataset.projectGroup),
           ),
-        ["robotics", "builds"],
-        "projects: two groups",
+        ["robotics", "in-progress", "builds"],
+        "projects: three groups",
       );
       assert.equal(
         entries[0],
