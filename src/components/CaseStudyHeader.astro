@@ -1,10 +1,10 @@
 ---
 import type { Project } from "../data/projects";
-import { caseStudy } from "../content/site";
 import { caseStudyLabels } from "../content/caseStudyPage";
 import { externalLinks } from "../data/projectLinks";
 import { newTabAttrs } from "../data/links";
 import CaseStudyImage from "./CaseStudyImage.astro";
+import ProjectThumb from "./ProjectThumb.astro";
 import HyphenSafeText from "./HyphenSafeText.astro";
 interface Props {
   project: Project;
@@ -20,22 +20,14 @@ const kindRank = (href: string) => {
 const links = externalLinks(project).sort(
   (a, b) => kindRank(a.href) - kindRank(b.href),
 );
-const facts = [
-  { term: caseStudy.stack, detail: project.technology.join(", ") },
-  {
-    term: project.event?.name ?? "",
-    detail: [project.event?.dates, project.event?.location]
-      .filter(Boolean)
-      .join(", "),
-  },
-].filter((fact) => fact.term && fact.detail);
+const hasMedia = Boolean(project.preview || project.image);
 ---
 
 <header
   class:list={[
     "grid gap-10",
-    project.image &&
-      "lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-start lg:gap-14",
+    hasMedia &&
+      "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14",
   ]}
 >
   <div class="min-w-0">
@@ -80,25 +72,21 @@ const facts = [
         ))}
       </ul>
     )}
-    {facts.length > 0 && (
-      <dl class="mt-8 grid max-w-2xl gap-x-6 gap-y-2 text-small sm:grid-cols-[7rem_minmax(0,1fr)]">
-        {facts.map((fact) => (
-          <>
-            <dt class="text-muted">{fact.term}</dt>
-            <dd class="m-0 text-ink">
-              <HyphenSafeText text={fact.detail} />
-            </dd>
-          </>
-        ))}
-      </dl>
-    )}
   </div>
-  {project.image && (
-    <CaseStudyImage
-      image={project.image}
-      sizes="(min-width: 1024px) 30rem, 100vw"
+  {project.preview ? (
+    <ProjectThumb
+      project={project}
       eager
-      enhance={enhanceImages}
+      sizes="(min-width: 1024px) 38rem, 100vw"
     />
+  ) : (
+    project.image && (
+      <CaseStudyImage
+        image={project.image}
+        sizes="(min-width: 1024px) 38rem, 100vw"
+        eager
+        enhance={enhanceImages}
+      />
+    )
   )}
 </header>

@@ -9,7 +9,10 @@ const outcomes = {
 };
 ---
 
-<ol role="list" class="mt-6 grid max-w-reading list-none gap-5 p-0">
+<ol
+  role="list"
+  class="mt-6 grid max-w-reading list-none gap-5 p-0 xl:max-w-none xl:grid-cols-2 xl:gap-x-12 xl:gap-y-7"
+>
   {farcProgression.map((step) => (
     <li class="border-l border-line pl-5">
       <p class="m-0 text-label uppercase text-muted">

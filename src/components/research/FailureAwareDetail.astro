@@ -20,7 +20,7 @@ const { part } = Astro.props;
 
 {part === "architecture" && (
   <>
-    <div class="mt-10 grid max-w-reading gap-6">
+    <div class="mt-10 grid max-w-reading gap-6 xl:max-w-none xl:grid-cols-2 xl:gap-x-12">
       {farcCopy.components.map((component) => (
         <div>
           <h3 class="text-h3 text-ink">{component.title}</h3>
@@ -101,7 +101,10 @@ const { part } = Astro.props;
     <p class="mt-5 max-w-reading">
       <HyphenSafeText text={farcCopy.reproIntro} />
     </p>
-    <ul role="list" class="mt-5 max-w-reading space-y-3">
+    <ul
+      role="list"
+      class="mt-5 grid max-w-reading gap-3 xl:max-w-none xl:grid-cols-2 xl:gap-x-12"
+    >
       {farcReproducibility.map((line) => (
         <li class="relative pl-6 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
           <HyphenSafeText text={line} />
