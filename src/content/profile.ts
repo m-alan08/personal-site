@@ -1,49 +1,70 @@
+import { localPath } from "../data/links";
+
 export interface WritingLink {
   title: string;
   href: string;
   note: string;
 }
 
-export interface Experience {
-  role: string;
-  organization: string;
-  period: string;
-  summary: string;
-  metrics?: string[];
-  href?: string;
-}
+export type RichText = (string | { label: string; href: string })[];
+
+const project = (slug: string) => localPath(`projects/${slug}/`);
 
 export const profile = {
   name: "Alan Mozhoor",
   portraitAlt: "Headshot of Alan Mozhoor in a navy suit and tie",
-  tagline: "Georgia Tech · RL for robotics",
-  headline:
-    "I train reinforcement learning policies for robotics and measure how few bits they need before they stop working.",
+  tagline: "Georgia Tech · Robot learning",
   intro: [
-    "I study math and computer science at Georgia Tech. The question under most of my projects: when a robot has a fast learned controller and a slower planner or VLA model, which one should make which call?",
+    [
+      "I study math and computer science at Georgia Tech, and I'm interested in physical intelligence and robot learning.",
+    ],
+    [
+      "Most of my questions are about how a robot divides its decisions between a fast learned controller and a slower planner or vision-language-action model. When should it keep acting on its own, and when should it stop, recover, or ask a higher-level model for help?",
+    ],
+  ] satisfies RichText[],
+  current: [
+    [
+      "I recently released ",
+      {
+        label: "Failure-Aware Robot Control",
+        href: project("failure-aware-robot-control"),
+      },
+      ", an independent simulation study in which a frozen reinforcement learning policy recovers from actuator delay through online actuator identification and learned contact prediction, without retraining.",
+    ],
+    [
+      "On a team robot arm project, I'm building the ",
+      {
+        label: "RL post-training pipeline",
+        href: project("armlab"),
+      },
+      " for a SmolVLA pick-and-place policy. I'm also setting up a ",
+      {
+        label: "study of VLA fine-tuning",
+        href: project("vla-finetuning-scaling"),
+      },
+      " with little data. Before this, I ",
+      {
+        label: "measured how few bits a robot arm policy needs",
+        href: project("quantrl-fetch"),
+      },
+      " with quantization-aware reinforcement learning.",
+    ],
+    [
+      "Outside research, I'm CTO of ",
+      { label: "Ari AI, a security startup", href: project("ari-ai") },
+      " that reproduces exploits in a sandbox and checks patches, and I co-founded Ascent Math, a math tutoring business. Lately I've been reading about world action models and about how a higher-level agent should decide when to call a learned controller. I post what I'm learning about RL for robotics ",
+      { label: "in a series on X", href: "https://x.com/alanmozhoor" },
+      ".",
+    ],
+  ] satisfies RichText[],
+  previouslyLabel: "Previously, I:",
+  previously: [
+    "Built an AI voice agent for order intake and follow-ups at The Pert Group, handling 150+ interactions a month (November 2025 to August 2026).",
+    "Trained a CNN to tell tinea from circular eczema in skin images in a Georgia Southern University research program, at about 96% validation accuracy (summer 2025).",
+    "Built the matching and ranking models for Constellation, a 36-hour team project at HackGT 13 (September 2026).",
   ],
   availability:
     "Open to research collaborations and robotics machine learning roles.",
-  nowLabel: "Now",
-  previouslyLabel: "Previously",
-  current: [
-    {
-      label: "Research",
-      text: "quantrl-fetch, my study of how few bits a robot arm policy needs. Quantization sweeps are done; post-training is next.",
-    },
-    {
-      label: "Startup",
-      text: "Ari AI, where I'm CTO. It reproduces exploits in a sandbox and checks patches before a developer looks at them.",
-    },
-    {
-      label: "Team",
-      text: "The RL post-training teacher pipeline for a SmolVLA robot arm policy.",
-    },
-    {
-      label: "Teaching",
-      text: "Ascent Math, a math tutoring business I co-founded.",
-    },
-  ],
   education: {
     school: "Georgia Institute of Technology",
     shortName: "Georgia Tech",
@@ -56,9 +77,19 @@ export const profile = {
 export const writing: { links: WritingLink[] } = {
   links: [
     {
-      title: "Learning RL for robotics, on X",
+      title: "Learning RL for robotics",
       href: "https://x.com/alanmozhoor",
-      note: "The ongoing post series on my X profile.",
+      note: "My ongoing post series on X about what I'm learning.",
+    },
+    {
+      title: "Failure-Aware Robot Control: V1 release report",
+      href: "https://github.com/m-alan08/failure-aware-robot-control/blob/main/release/public/portfolio_v1_release_report.md",
+      note: "Measured demonstrations, the engineering evaluation and their limits.",
+    },
+    {
+      title: "Failure-Aware Robot Control: held-out confirmations",
+      href: "https://github.com/m-alan08/failure-aware-robot-control/blob/main/docs/PHASE_G4_RESULTS.md",
+      note: "Pre-registered held-out results for the supervisory controller.",
     },
     {
       title: "quantrl-fetch results and method",
@@ -67,46 +98,3 @@ export const writing: { links: WritingLink[] } = {
     },
   ],
 };
-
-export const experience: Experience[] = [
-  {
-    role: "Co-founder and head of engineering",
-    organization: "Ascent Math",
-    period: "May 2026 to present",
-    summary:
-      "I co-founded this math tutoring business and built its operations software for scheduling, customer records, lead intake and automated follow-ups.",
-    metrics: [
-      "Automates 85% of administrative work",
-      "Platform grew 3x month over month to 100+ students",
-    ],
-    href: "https://www.joinascentmath.com",
-  },
-  {
-    role: "CTO",
-    organization: "Ari AI",
-    period: "October 2026 to present",
-    summary:
-      "Ari AI started at HackATL and kept going, and was submitted to Y Combinator. I lead the technical work, including the multi-agent security pipeline and the simulated RL defense lab.",
-    href: "https://ari-ai-lake.vercel.app",
-  },
-  {
-    role: "Automation developer",
-    organization: "The Pert Group LLC",
-    period: "November 2025 to August 2026",
-    summary:
-      "I built an AI voice agent with Python, Twilio, the OpenAI API and Make that takes inquiries, order intake and follow-ups and turns LLM output into structured order data.",
-    metrics: [
-      "Handles 150+ interactions a month",
-      "Completes 83.7% of tasks without a person",
-      "Cut handling time by 65%",
-    ],
-  },
-  {
-    role: "Applied mathematics and machine learning research",
-    organization: "Georgia Southern University",
-    period: "June 2025 to July 2025",
-    summary:
-      "I trained a TensorFlow CNN to tell tinea from circular eczema in skin images and presented the work in a university-hosted research program.",
-    metrics: ["About 96% validation accuracy"],
-  },
-];

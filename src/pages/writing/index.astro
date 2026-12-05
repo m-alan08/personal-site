@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WritingCard from "../../components/WritingCard.astro";
+import { writing } from "../../content/profile";
+import { site } from "../../content/site";
+---
+
+<BaseLayout title={site.writing} description={site.writingDescription} wide>
+  <h1 class="text-h1 text-ink">{site.writing}</h1>
+  <p class="mt-4 max-w-reading text-muted">{site.writingIntro}</p>
+  <ul class="mt-10 divide-y divide-line border-y border-line" role="list">
+    {writing.links.map((link) => (
+      <WritingCard title={link.title} href={link.href} note={link.note} />
+    ))}
+  </ul>
+</BaseLayout>

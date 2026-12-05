@@ -58,3 +58,10 @@ The Currently exploring section in `src/data/exploring.ts` has two threads: worl
 - Figures: the site draws its own charts from the published numbers instead of using the release PNGs. The two release figures could replace or join them; they are covered by the owner grant in `release/notes/MODEL_WEIGHTS_LICENSE.md`.
 - Robot footage: withheld in the repository pending third-party Fetch mesh clearance. Nothing rendered is on the site.
 - Reproducibility: the 72-table reproduction ran on the same machine and account as the original results. The site says so. An independent-machine run would let the site drop that caveat.
+
+## Multi-page restructure (December 5, 2026)
+
+- Home page copy is drafted from the site's own data and Alan's draft. Please confirm each current-work line is still accurate: the SmolVLA post-training pipeline (status "teacher pipeline built; distillation next"), the VLA fine-tuning study (status "environment setup"), Ari AI CTO and Ascent Math co-founder (both "present" on the resume). The quantrl-fetch roadmap still lists post-training as next; the home page describes quantrl-fetch as earlier work and does not say whether that phase is active.
+- Project titles: the request called the projects "Failure-Aware Hierarchical Robot Control", "Quantization-Aware Reinforcement Learning" and "SmolVLA Post-Training". The site keeps the existing titles ("Failure-Aware Robot Control", "Quantization-aware RL for robotic arm control", "Robot arm vision policy: RL post-training") until Alan confirms a rename. Slugs are unchanged either way.
+- Writing: the page lists the X series and the public project write-ups. No individual X post URLs are on file, so no dated posts are listed. Reading threads in `src/data/exploring.ts` are not shown as writing.
+- Previously list: uses resume entries (The Pert Group, Georgia Southern University) and Constellation. Ascent Math is described as current, not previous.
