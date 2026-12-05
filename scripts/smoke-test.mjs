@@ -363,10 +363,14 @@ async function testHomeStructure(page) {
   const emails = await page
     .locator('footer a[href^="mailto:"]')
     .evaluateAll((links) => links.map((link) => link.href));
-  assert.equal(emails.length, 1, "footer: one email");
+  assert.deepEqual(
+    emails,
+    ["mailto:alanmozhoor@gmail.com", "mailto:amozhoor7@gatech.edu"],
+    "footer: personal and Georgia Tech email",
+  );
   await page.emulateMedia({ media: "print" });
   assert.ok(
-    await page.locator('footer a[href^="mailto:"]').isVisible(),
+    await page.locator('footer a[href^="mailto:"]').first().isVisible(),
     "print: the footer email still prints",
   );
   await page.emulateMedia({ media: "screen" });
