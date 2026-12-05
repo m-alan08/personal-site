@@ -279,6 +279,23 @@ input {
   }
 }
 
+@media (min-width: 64rem) {
+  html.js [data-stage-section] [data-scene],
+  html.js [data-stage-section] [data-scene] :is(video, img) {
+    transition:
+      opacity 0.45s ease-out,
+      filter 0.45s ease-out,
+      transform 0.45s ease-out;
+  }
+  html.js [data-stage-section]:not([data-active]) [data-scene] {
+    transform: translateY(0.5rem);
+  }
+  html.js [data-stage-section]:not([data-active]) [data-scene] :is(video, img) {
+    opacity: 0.4;
+    filter: grayscale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -20,7 +20,7 @@ const { part } = Astro.props;
 
 {part === "architecture" && (
   <>
-    <div class="mt-10 grid max-w-reading gap-6 xl:max-w-none xl:grid-cols-2 xl:gap-x-12">
+    <div class="mt-10 grid max-w-reading gap-6">
       {farcCopy.components.map((component) => (
         <div>
           <h3 class="text-h3 text-ink">{component.title}</h3>

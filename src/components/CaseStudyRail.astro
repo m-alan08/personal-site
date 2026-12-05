@@ -57,6 +57,8 @@ const { sections } = Astro.props;
           ? linked
           : (sections.filter(isOnScreen).at(-1) ?? active);
     }
+    for (const section of sections)
+      section.toggleAttribute("data-active", section === active);
     for (const link of links) {
       if (link.hash === `#${active?.id}`)
         link.setAttribute("aria-current", "true");
