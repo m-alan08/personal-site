@@ -48,6 +48,8 @@ export default {
         ],
         body: ["var(--text-body)", { lineHeight: "1.65", fontWeight: "400" }],
         small: ["1rem", { lineHeight: "1.5" }],
+        copy: ["1rem", { lineHeight: "1.75" }],
+        "copy-lg": ["1.0625rem", { lineHeight: "1.75" }],
         sm: ["1rem", { lineHeight: "1.5" }],
         label: [
           "0.875rem",
