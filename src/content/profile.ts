@@ -19,50 +19,51 @@ export const profile = {
       "I study math and computer science at Georgia Tech, and I'm interested in physical intelligence and robot learning.",
     ],
     [
-      "Most of my questions are about how a robot divides its decisions between a fast learned controller and a slower planner or vision-language-action model. When should it keep acting on its own, and when should it stop, recover, or ask a higher-level model for help?",
+      "I'm especially interested in pairing reinforcement learning with higher-level agentic control, and in how robots can recognize failures, recover, and adapt.",
     ],
   ] satisfies RichText[],
   current: [
     [
-      "I recently released ",
+      "Recently, I've been working on ",
       {
-        label: "Failure-Aware Robot Control",
+        label: "failure-aware robot control",
         href: project("failure-aware-robot-control"),
       },
-      ", an independent simulation study in which a frozen reinforcement learning policy recovers from actuator delay through online actuator identification and learned contact prediction, without retraining.",
-    ],
-    [
-      "On a team robot arm project, I'm building the ",
+      ", ",
       {
-        label: "RL post-training pipeline",
+        label: "RL post-training for a SmolVLA policy",
         href: project("armlab"),
       },
-      " for a SmolVLA pick-and-place policy. I'm also setting up a ",
+      ", and ",
       {
-        label: "study of VLA fine-tuning",
+        label: "VLA fine-tuning with limited data",
         href: project("vla-finetuning-scaling"),
       },
-      " with little data. Before this, I ",
-      {
-        label: "measured how few bits a robot arm policy needs",
-        href: project("quantrl-fetch"),
-      },
-      " with quantization-aware reinforcement learning.",
+      ". I also share what I'm learning about robot learning ",
+      { label: "in a series on X", href: "https://x.com/alanmozhoor" },
+      ".",
     ],
     [
       "Outside research, I'm CTO of ",
-      { label: "Ari AI, a security startup", href: project("ari-ai") },
-      " that reproduces exploits in a sandbox and checks patches, and I co-founded Ascent Math, a math tutoring business. Lately I've been reading about world action models and about how a higher-level agent should decide when to call a learned controller. I post what I'm learning about RL for robotics ",
-      { label: "in a series on X", href: "https://x.com/alanmozhoor" },
-      ".",
+      { label: "Ari AI", href: project("ari-ai") },
+      ", a security startup, and I co-founded Ascent Math, a math tutoring business.",
     ],
   ] satisfies RichText[],
   previouslyLabel: "Previously, I:",
   previously: [
-    "Built an AI voice agent for order intake and follow-ups at The Pert Group, handling 150+ interactions a month (November 2025 to August 2026).",
-    "Trained a CNN to tell tinea from circular eczema in skin images in a Georgia Southern University research program, at about 96% validation accuracy (summer 2025).",
-    "Built the matching and ranking models for Constellation, a 36-hour team project at HackGT 13 (September 2026).",
-  ],
+    [
+      "Measured how few bits a robot arm policy needs with quantization-aware RL (",
+      { label: "quantrl-fetch", href: project("quantrl-fetch") },
+      ").",
+    ],
+    [
+      "Built an AI voice agent for order intake at The Pert Group, handling 150+ interactions a month.",
+    ],
+    [
+      "Trained a CNN to tell tinea from circular eczema in skin images at Georgia Southern University, at about 96% validation accuracy.",
+    ],
+    ["Built the matching and ranking models for Constellation at HackGT 13."],
+  ] satisfies RichText[],
   availability:
     "Open to research collaborations and robotics machine learning roles.",
   education: {
