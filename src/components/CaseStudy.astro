@@ -9,10 +9,10 @@ import CaseStudyRail from "./CaseStudyRail.astro";
 import CaseStudySection from "./CaseStudySection.astro";
 import CaseStudySources from "./CaseStudySources.astro";
 import PipelineStepper from "./PipelineStepper.astro";
-import ControllerDiagram from "./research/ControllerDiagram.astro";
 import FailureAwareDetail from "./research/FailureAwareDetail.astro";
 import Progression from "./research/Progression.astro";
 import { farcCopy, farcSlug } from "../content/failureAwareControl";
+import { caseStudyScenes } from "../content/caseStudyScenes";
 interface Props {
   project: Project;
 }
@@ -22,7 +22,16 @@ const enhanceImages = extras?.enhanceImages ?? false;
 const badges = [project.ownership, project.status, project.event?.name].filter(
   (badge): badge is string => Boolean(badge),
 );
-const gallery = project.gallery ?? [];
+const scenes = caseStudyScenes[project.slug] ?? {};
+const sceneImages = Object.values(scenes).flatMap((scene) =>
+  scene?.kind === "image" ? [scene.image.src] : [],
+);
+const gallery = (project.gallery ?? []).filter(
+  (image) => !sceneImages.includes(image.src),
+);
+const diagramInScene = Object.values(scenes).some(
+  (scene) => scene?.kind === "diagram",
+);
 const research = project.slug === farcSlug;
 const sections = [
   {
@@ -44,7 +53,7 @@ const sections = [
         ? caseStudyLabels.results
         : caseStudyLabels.figures,
     paragraphs: [],
-    extra: gallery.length > 0 || research,
+    extra: gallery.length > 0 || research || Boolean(scenes.results),
   },
   {
     id: "progression",
@@ -91,9 +100,9 @@ const sections = [
   />
   {extras && <CaseStudyHighlight highlight={extras.highlight} />}
   <CaseStudyFacts project={project} />
-  <div class="mt-16 grid gap-12 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-20">
+  <div class="mt-16 grid gap-12 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[10rem_minmax(0,1fr)] xl:gap-14">
     <CaseStudyRail sections={sections} />
-    <div class="min-w-0 space-y-14">
+    <div class="min-w-0 space-y-16">
       {sections.map((section, index) => (
         <CaseStudySection
           id={section.id}
@@ -101,36 +110,37 @@ const sections = [
           title={section.title}
           paragraphs={section.paragraphs}
           list={section.list}
+          scene={scenes[section.id]}
+          project={project}
         >
-          {section.id === "approach" && project.diagram && (
+          {section.id === "approach" && project.diagram && !diagramInScene && (
             <PipelineStepper pipeline={project.diagram} />
           )}
           {section.id === "approach" && research && (
-            <>
-              <ControllerDiagram />
-              <FailureAwareDetail part="architecture" />
-            </>
-          )}
-          {section.id === "results" && research && (
-            <FailureAwareDetail part="results" />
+            <FailureAwareDetail part="architecture" />
           )}
           {section.id === "progression" && <Progression />}
           {section.id === "reproducibility" && (
             <FailureAwareDetail part="reproducibility" />
           )}
-          {section.id === "results" && (
-            <div class="mt-6 space-y-10">
-              {gallery.map((image) => (
-                <CaseStudyImage
-                  image={image}
-                  sizes="(min-width: 1280px) 56rem, (min-width: 1024px) 70vw, 100vw"
-                  enhance={enhanceImages}
-                />
-              ))}
-            </div>
-          )}
           {section.id === "sources" && (
             <CaseStudySources sources={project.sources} />
+          )}
+          {section.id === "results" && (research || gallery.length > 0) && (
+            <Fragment slot="wide">
+              {research && <FailureAwareDetail part="results" />}
+              {gallery.length > 0 && (
+                <div class="mt-10 space-y-10">
+                  {gallery.map((image) => (
+                    <CaseStudyImage
+                      image={image}
+                      sizes="(min-width: 1280px) 60rem, (min-width: 1024px) 75vw, 100vw"
+                      enhance={enhanceImages}
+                    />
+                  ))}
+                </div>
+              )}
+            </Fragment>
           )}
         </CaseStudySection>
       ))}

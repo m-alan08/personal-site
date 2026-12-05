@@ -1,0 +1,30 @@
+---
+import type { Project } from "../data/projects";
+import type { Scene } from "../content/caseStudyScenes";
+import CaseStudyImage from "./CaseStudyImage.astro";
+import LoopVideo from "./LoopVideo.astro";
+import PipelineStepper from "./PipelineStepper.astro";
+import ControllerDiagram from "./research/ControllerDiagram.astro";
+interface Props {
+  scene: Scene;
+  project: Project;
+}
+const { scene, project } = Astro.props;
+---
+
+<div class="[&>*:not(p)]:mt-3! [&_h3]:text-h3">
+  <p class="text-label uppercase text-muted">{scene.tag}</p>
+  {scene.kind === "video" && (
+    <LoopVideo clip={scene.clip} caption={scene.caption} />
+  )}
+  {scene.kind === "image" && (
+    <CaseStudyImage
+      image={scene.image}
+      sizes="(min-width: 1024px) 34rem, 100vw"
+    />
+  )}
+  {scene.kind === "diagram" && project.diagram && (
+    <PipelineStepper pipeline={project.diagram} />
+  )}
+  {scene.kind === "controller" && <ControllerDiagram />}
+</div>

@@ -1,7 +1,7 @@
 ---
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
+import LoopVideo from "./LoopVideo.astro";
 import type { Project } from "../data/projects";
-import { labels } from "../content/site";
 interface Props {
   project: Project;
   eager?: boolean;
@@ -13,13 +13,6 @@ const {
   sizes = "(min-width: 1024px) 40rem, 100vw",
 } = Astro.props;
 const preview = project.preview;
-const poster = preview
-  ? await getImage({
-      src: preview.poster,
-      width: preview.crop ? 1920 : 1280,
-      format: "webp",
-    })
-  : undefined;
 const media = preview
   ? undefined
   : project.cardImage
@@ -29,64 +22,7 @@ const paper = !project.cardImage && project.image?.tone === "paper";
 const frame = "relative overflow-hidden rounded-xl border border-hairline";
 ---
 
-{preview && poster && (
-  <figure class="m-0">
-    <div
-      class:list={[frame, "bg-raised"]}
-      style={{ aspectRatio: preview.aspect }}
-      data-preview
-    >
-      <video
-        class:list={[
-          "block h-full max-w-none object-cover",
-          !preview.crop && "w-full",
-        ]}
-        style={
-          preview.crop && {
-            width: `${preview.crop.width}%`,
-            marginLeft: `-${preview.crop.offset}%`,
-          }
-        }
-        poster={poster.src}
-        aria-label={preview.label}
-        muted
-        loop
-        playsinline
-        preload="none"
-        data-preview-video
-      >
-        <source src={preview.video} type={preview.type} />
-      </video>
-      <button
-        type="button"
-        class="absolute bottom-3 right-3 inline-flex size-11 items-center justify-center rounded-full border border-hairline bg-canvas/80 text-ink backdrop-blur-sm transition-colors duration-150 hover:border-ink motion-reduce:transition-none"
-        aria-label={labels.playPreview}
-        data-preview-toggle
-        data-play-label={labels.playPreview}
-        data-pause-label={labels.pausePreview}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          class="size-4"
-          fill="currentColor"
-        >
-          <path data-icon-play d="M5 3.5v9l7.5-4.5z"></path>
-          <path
-            data-icon-pause
-            class="hidden"
-            d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z"
-          ></path>
-        </svg>
-      </button>
-    </div>
-    {preview.credit && (
-      <figcaption class="mt-2 text-label text-muted">
-        {preview.credit}
-      </figcaption>
-    )}
-  </figure>
-)}
+{preview && <LoopVideo clip={preview} />}
 
 {media && (
   <div class:list={[frame, "aspect-[16/10]", paper ? "bg-paper" : "bg-raised"]}>
@@ -105,45 +41,3 @@ const frame = "relative overflow-hidden rounded-xl border border-hairline";
     />
   </div>
 )}
-
-<script>
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const sync = (video: HTMLVideoElement, button: HTMLButtonElement) => {
-    const playing = !video.paused;
-    button.setAttribute(
-      "aria-label",
-      (playing ? button.dataset.pauseLabel : button.dataset.playLabel) ?? "",
-    );
-    button
-      .querySelector("[data-icon-play]")
-      ?.classList.toggle("hidden", playing);
-    button
-      .querySelector("[data-icon-pause]")
-      ?.classList.toggle("hidden", !playing);
-  };
-  for (const frame of document.querySelectorAll<HTMLElement>(
-    "[data-preview]",
-  )) {
-    const video = frame.querySelector<HTMLVideoElement>("[data-preview-video]");
-    const button = frame.querySelector<HTMLButtonElement>(
-      "[data-preview-toggle]",
-    );
-    if (!video || !button) continue;
-    let held = reduced.matches;
-    video.addEventListener("play", () => sync(video, button));
-    video.addEventListener("pause", () => sync(video, button));
-    button.addEventListener("click", () => {
-      held = !video.paused;
-      if (held) video.pause();
-      else void video.play().catch(() => undefined);
-    });
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !held)
-          void video.play().catch(() => undefined);
-        else if (!entry.isIntersecting) video.pause();
-      },
-      { threshold: 0.4 },
-    ).observe(frame);
-  }
-</script>
