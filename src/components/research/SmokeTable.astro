@@ -3,7 +3,7 @@ import { farcCopy, farcSmoke } from "../../content/failureAwareControl";
 ---
 
 <div
-  class="mt-6 overflow-x-auto rounded-lg border border-hairline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+  class="mt-6 overflow-x-auto rounded-lg border border-line bg-canvas/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
   role="region"
   aria-label={farcCopy.smokeTitle}
   tabindex="0"
@@ -18,7 +18,7 @@ import { farcCopy, farcSmoke } from "../../content/failureAwareControl";
           <th
             scope="col"
             class:list={[
-              "px-3 py-3 font-medium text-muted sm:px-4",
+              "px-3 py-3 font-mono text-label font-normal text-muted sm:px-4",
               index > 0 && "text-right",
             ]}
           >
@@ -34,7 +34,7 @@ import { farcCopy, farcSmoke } from "../../content/failureAwareControl";
             {row.condition}
           </th>
           {row.rates.map((rate) => (
-            <td class="px-3 py-3 text-right text-ink tabular-nums sm:px-4">
+            <td class="px-3 py-3 text-right font-mono text-ink tabular-nums sm:px-4">
               {rate}
             </td>
           ))}

@@ -12,8 +12,8 @@ import DownArrow from "./DownArrow.astro";
   </p>
   <div role="img" aria-label={farcCopy.architectureAlt} class="mt-6">
     <div aria-hidden="true">
-      <div class="rounded-xl border border-line p-4 sm:p-5">
-        <p class="m-0 mb-4 text-label uppercase text-muted">
+      <div class="rounded-lg border border-line bg-canvas/60 p-4 sm:p-5">
+        <p class="m-0 mb-4 font-mono text-label text-muted">
           Controller: sees observation, goal and its own past commands
         </p>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -41,7 +41,7 @@ import DownArrow from "./DownArrow.astro";
         <DownArrow />
         <div class="grid gap-3 sm:grid-cols-2">
           <div class="rounded-lg border border-dashed border-control p-3">
-            <p class="m-0 mb-2 text-label uppercase text-muted">If reliable</p>
+            <p class="m-0 mb-2 font-mono text-label text-muted">If reliable</p>
             <DiagramNode
               tone="frozen"
               title="6. Frozen F1 contact predictor"
@@ -54,7 +54,7 @@ import DownArrow from "./DownArrow.astro";
             />
           </div>
           <div class="rounded-lg border border-dashed border-control p-3">
-            <p class="m-0 mb-2 text-label uppercase text-muted">
+            <p class="m-0 mb-2 font-mono text-label text-muted">
               If suspended or unreliable
             </p>
             <DiagramNode
@@ -76,8 +76,8 @@ import DownArrow from "./DownArrow.astro";
         />
       </div>
       <DownArrow />
-      <div class="rounded-xl border border-dashed border-control p-4 sm:p-5">
-        <p class="m-0 mb-4 text-label uppercase text-muted">
+      <div class="rounded-lg border border-dashed border-control p-4 sm:p-5">
+        <p class="m-0 mb-4 font-mono text-label text-muted">
           Evaluator only: hidden from the controller
         </p>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -97,6 +97,6 @@ import DownArrow from "./DownArrow.astro";
     </div>
   </div>
   <figcaption class="mt-4 max-w-reading text-small text-muted">
-    Raised boxes adapt online. Frozen models never change during evaluation.
+    Red-edged boxes adapt online. Frozen models never change during evaluation.
   </figcaption>
 </figure>

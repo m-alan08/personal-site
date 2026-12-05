@@ -1,7 +1,6 @@
 import type { ImageMetadata } from "astro";
 import quantrlFetchImage from "../assets/projects/quantrl-fetch.png";
-import quantrlFetchResults from "../assets/projects/quantrl-fetch-results.png";
-import ariAiDefenseLab from "../assets/projects/ari-ai-defense-lab.png";
+import ariLiveDefense from "../assets/projects/ari-live-defense.png";
 import ariLanding from "../assets/projects/ari-landing.jpg";
 import farcRecovery from "../assets/projects/farc-recovery.png";
 import constellationImage from "../assets/projects/constellation.png";
@@ -280,14 +279,6 @@ export const projects: Project[] = [
       alt: "FetchReach simulation of the robot arm, comparing a 4-bit post-training quantized policy with a 4-bit quantization-aware fine-tuned policy",
       fit: "contain",
     },
-    gallery: [
-      {
-        src: quantrlFetchResults,
-        alt: "FetchReach results plot: success rate and final distance against bit width for PTQ, QAT fine-tuning, and QAT from scratch, averaged over 3 training seeds",
-        fit: "contain",
-        tone: "paper",
-      },
-    ],
     title: "Quantization-aware RL for robotic arm control",
     summary:
       "How few bits does a robot arm policy need? Quantization-aware fine-tuning brings a 4-bit actor back to full FetchReach success; 3 bits breaks every method.",
@@ -350,8 +341,8 @@ export const projects: Project[] = [
     },
     gallery: [
       {
-        src: ariAiDefenseLab,
-        alt: "Ari AI Defense Lab network view replaying a recorded run, with the defender slowing traffic to the API server",
+        src: ariLiveDefense,
+        alt: "Ari Live Defense map in the current console, labelled sample layout: internet, gateway, API, identity, payments and database components with health states and dashed dependency lines",
         fit: "contain",
       },
     ],

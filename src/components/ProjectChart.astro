@@ -1,159 +1,128 @@
 ---
 import type { ProjectCardChart } from "../data/projects";
-import ProjectMedia from "./ProjectMedia.astro";
+import ChartPanel from "./ChartPanel.astro";
 interface Props {
   chart: ProjectCardChart;
 }
 const { chart } = Astro.props;
-const inset = 4;
+const inset = 3;
 const span = 100 - inset * 2;
-const step = span / (chart.ticks.length - 1);
-const x = (index: number) => inset + index * step;
+const x = (index: number) => inset + (index / (chart.ticks.length - 1)) * span;
 const y = (value: number) => inset + (1 - value) * span;
 const percent = (value: number) => `${value}%`;
-const tones = {
-  ink: "var(--ink)",
-  blue: "var(--chart-blue)",
-  gold: "var(--chart-gold)",
-};
-const dashes = { solid: undefined, dashed: "6 4", dotted: "1.5 4" };
 const highlightIndex = chart.ticks.indexOf(chart.highlight.tick);
-const highlightSeries = chart.series.find(
-  (series) => series.label === chart.highlight.series,
-);
-const highlightValue = highlightSeries?.values[highlightIndex] ?? 0;
+const isHighlight = (label: string) => label === chart.highlight.series;
 const ordered = [
-  ...chart.series.filter((series) => series !== highlightSeries),
-  ...(highlightSeries ? [highlightSeries] : []),
+  ...chart.series.filter((series) => !isHighlight(series.label)),
+  ...chart.series.filter((series) => isHighlight(series.label)),
 ];
-const linePath = (values: number[]) =>
+const path = (values: number[]) =>
   values
     .map((value, index) => `${index ? "L" : "M"}${x(index)} ${y(value)}`)
     .join(" ");
-const dotPath = (values: number[]) =>
-  values.map((value, index) => `M${x(index)} ${y(value)}h0`).join(" ");
+const valueAt = (values: number[]) => values[highlightIndex] ?? 0;
+const endLabels = [...ordered]
+  .sort((a, b) => valueAt(b.values) - valueAt(a.values))
+  .map((series) => ({
+    series,
+    text: `${series.label} ${Math.round(valueAt(series.values) * 1000) / 10}%`,
+  }));
 ---
 
-<ProjectMedia caption={chart.caption}>
-  <div class="absolute inset-0 flex flex-col gap-2 p-3 sm:gap-3 sm:p-5">
-    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-      <p class="m-0 text-label text-muted" aria-hidden="true">
-        {chart.yLabel}
-      </p>
-      <ul
-        class="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-label text-ink sm:gap-x-4"
-        role="list"
+<figure class="m-0 min-w-0">
+  <ChartPanel
+    label={chart.yLabel}
+    caption={`${chart.caption}. ${chart.xLabel} on the x axis; the dashed line marks ${chart.highlight.label}.`}
+  >
+    <div role="img" aria-label={chart.alt}>
+      <div
         aria-hidden="true"
+        class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-y-2 font-mono text-label sm:grid-cols-[2.75rem_minmax(0,1fr)_10.5rem] sm:gap-x-4"
       >
-        {chart.series.map((series) => (
-          <li class="flex items-center gap-1.5">
-            <svg viewBox="0 0 20 6" class="h-1.5 w-5" aria-hidden="true">
-              <path
-                d="M1 3h18"
-                stroke={tones[series.tone]}
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-dasharray={
-                  series.style === "solid"
-                    ? undefined
-                    : series.style === "dashed"
-                      ? "5 3"
-                      : "0.5 3.5"
-                }
-              />
-            </svg>
-            {series.label}
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div
-      class="grid min-h-0 flex-1 grid-cols-[2.25rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto]"
-      role="img"
-      aria-label={chart.alt}
-    >
-      <div class="relative" aria-hidden="true">
-        {chart.yTicks.map((tick) => (
-          <span
-            class="absolute right-2 -translate-y-1/2 text-label text-muted tabular-nums"
-            style={{ top: percent(y(tick)) }}
-          >
-            {Math.round(tick * 100)}%
-          </span>
-        ))}
-      </div>
-      <div class="relative" aria-hidden="true">
-        <span
-          class="absolute inset-y-0 rounded-sm bg-ink/10"
-          style={{
-            left: percent(x(highlightIndex) - step * 0.4),
-            width: percent(step * 0.8),
-          }}
-        ></span>
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          class="absolute inset-0 size-full overflow-visible"
-        >
+        <div class="relative h-48 sm:h-60">
           {chart.yTicks.map((tick) => (
+            <span
+              class="absolute right-2 -translate-y-1/2 text-muted tabular-nums"
+              style={{ top: percent(y(tick)) }}
+            >
+              {Math.round(tick * 100)}%
+            </span>
+          ))}
+        </div>
+        <div class="relative h-48 sm:h-60">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            class="absolute inset-0 size-full overflow-visible"
+          >
+            {chart.yTicks.map((tick) => (
+              <path
+                d={`M0 ${y(tick)}H100`}
+                stroke="var(--ink)"
+                stroke-opacity={tick === 0 ? 0.25 : 0.12}
+                stroke-dasharray={tick === 0 ? undefined : "2 5"}
+                vector-effect="non-scaling-stroke"
+              />
+            ))}
             <path
-              d={`M0 ${y(tick)}H100`}
+              d={`M${x(highlightIndex)} 0V100`}
               stroke="var(--ink)"
-              stroke-opacity={tick === 0 ? 0.3 : 0.1}
-              stroke-width="1"
+              stroke-opacity="0.25"
+              stroke-dasharray="2 4"
               vector-effect="non-scaling-stroke"
             />
-          ))}
-          {ordered.map((series) => (
-            <g stroke={tones[series.tone]} fill="none">
+            {ordered.map((series) => (
               <path
-                d={linePath(series.values)}
-                stroke-width="2.25"
+                d={path(series.values)}
+                fill="none"
+                stroke={
+                  isHighlight(series.label) ? "var(--accent)" : "var(--ink)"
+                }
+                stroke-opacity={isHighlight(series.label) ? 1 : 0.45}
+                stroke-width={isHighlight(series.label) ? 2 : 1.25}
+                stroke-dasharray={
+                  series.style === "dashed"
+                    ? "6 4"
+                    : series.style === "dotted"
+                      ? "1.5 4"
+                      : undefined
+                }
                 stroke-linejoin="round"
                 stroke-linecap="round"
-                stroke-dasharray={dashes[series.style]}
                 vector-effect="non-scaling-stroke"
               />
-              <path
-                d={dotPath(series.values)}
-                stroke-width="6"
-                stroke-linecap="round"
-                vector-effect="non-scaling-stroke"
-              />
-            </g>
+            ))}
+          </svg>
+        </div>
+        <ul
+          role="list"
+          class="col-start-2 m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 sm:col-start-3 sm:row-start-1 sm:flex-col sm:justify-start sm:pt-1"
+        >
+          {endLabels.map(({ series, text }) => (
+            <li
+              class:list={[
+                "whitespace-nowrap tabular-nums",
+                isHighlight(series.label) ? "text-accent" : "text-ink/75",
+              ]}
+            >
+              {text}
+            </li>
           ))}
-          {highlightSeries && (
-            <path
-              d={`M${x(highlightIndex)} ${y(highlightValue)}h0`}
-              stroke={tones[highlightSeries.tone]}
-              stroke-opacity="0.35"
-              stroke-width="12"
-              stroke-linecap="round"
-              vector-effect="non-scaling-stroke"
-            />
-          )}
-        </svg>
-      </div>
-      <div></div>
-      <div class="relative h-5" aria-hidden="true">
-        {chart.ticks.map((tick, index) => (
-          <span
-            class:list={[
-              "absolute top-1 -translate-x-1/2 text-label whitespace-nowrap tabular-nums",
-              index === highlightIndex ? "text-ink" : "text-muted",
-            ]}
-            style={{ left: percent(x(index)) }}
-          >
-            {index === highlightIndex ? chart.highlight.label : tick}
-          </span>
-        ))}
+        </ul>
+        <div class="relative col-start-2 row-start-2 h-5">
+          {chart.ticks.map((tick, index) => (
+            <span
+              class:list={[
+                "absolute top-0 -translate-x-1/2 whitespace-nowrap tabular-nums",
+                index === highlightIndex ? "text-ink" : "text-muted",
+              ]}
+              style={{ left: percent(x(index)) }}
+            >
+              {index === highlightIndex ? chart.highlight.label : tick}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
-    <p
-      class="m-0 -mt-1 text-center text-label text-muted sm:-mt-2"
-      aria-hidden="true"
-    >
-      {chart.xLabel}
-    </p>
-  </div>
-</ProjectMedia>
+  </ChartPanel>
+</figure>

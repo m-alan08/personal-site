@@ -12,18 +12,18 @@ const width = (value: number) => `${(value / max) * 100}%`;
 
 <figure role="img" aria-label={demo.alt} class="m-0 flex flex-col gap-3">
   <div aria-hidden="true" class="flex flex-col gap-2">
-    <p class="m-0 text-label uppercase text-muted">{demo.title}</p>
+    <p class="m-0 font-mono text-label text-muted">{demo.title}</p>
     <ul role="list" class="m-0 grid list-none gap-2 p-0">
       {demo.runs.map((run) => {
         const success = run.distance < threshold;
         return (
           <li class="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:gap-3">
-            <span class="text-label text-ink">{run.label}</span>
+            <span class="font-mono text-label text-ink">{run.label}</span>
             <span class="relative h-5">
               <span
                 class:list={[
-                  "absolute inset-y-0 left-0 rounded-sm",
-                  success ? "bg-chart-blue/70" : "bg-chart-gold/70",
+                  "absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full",
+                  success ? "bg-ink/45" : "bg-accent",
                 ]}
                 style={{ width: width(run.distance) }}
               ></span>
@@ -32,14 +32,14 @@ const width = (value: number) => `${(value / max) * 100}%`;
                 style={{ left: width(threshold) }}
               ></span>
             </span>
-            <span class="text-label whitespace-nowrap text-ink tabular-nums">
+            <span class="font-mono text-label whitespace-nowrap text-ink tabular-nums">
               {run.distance.toFixed(2)} cm {success ? "pass" : "fail"}
             </span>
           </li>
         );
       })}
     </ul>
-    <p class="m-0 text-label text-muted">
+    <p class="m-0 font-mono text-label text-muted">
       {farcCopy.demoAxis}. Dashed line: {farcCopy.threshold}.
     </p>
   </div>
