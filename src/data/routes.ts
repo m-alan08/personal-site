@@ -17,6 +17,12 @@ export const sharePages: SharePage[] = [
     title: site.allProjects,
     description: site.allProjectsDescription,
   },
+  {
+    path: "writing/",
+    slug: "writing",
+    title: site.writing,
+    description: site.writingDescription,
+  },
   ...projects.map((project) => ({
     path: `projects/${project.slug}/`,
     slug: `projects-${project.slug}`,

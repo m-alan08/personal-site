@@ -1,17 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Experience from "../components/sections/Experience.astro";
 import Hero from "../components/sections/Hero.astro";
+import LegacyAnchor from "../components/LegacyAnchor.astro";
 import Playground from "../components/sections/Playground.astro";
-import Projects from "../components/sections/Projects.astro";
-import Writing from "../components/sections/Writing.astro";
 import { site } from "../content/site";
+import { localLinks } from "../data/links";
+const movedAnchors = {
+  projects: localLinks.projects,
+  writing: localLinks.writing,
+  exploring: localLinks.writing,
+  research: localLinks.writing,
+};
 ---
 
-<BaseLayout title={site.name} description={site.description} wide>
+<BaseLayout title={site.name} description={site.description}>
   <Hero />
   <Playground />
-  <Experience />
-  <Projects />
-  <Writing />
+  {Object.keys(movedAnchors).map((id) => (
+    <LegacyAnchor id={id} />
+  ))}
+  <script is:inline define:vars={{ movedAnchors }}>
+    const movedTo = (hash) => movedAnchors[hash.slice(1)];
+    const follow = () => {
+      const target = movedTo(location.hash);
+      if (target) location.replace(target);
+    };
+    follow();
+    addEventListener("hashchange", follow);
+  </script>
 </BaseLayout>

@@ -3,6 +3,7 @@ import type { Project } from "../data/projects";
 import { projectLink } from "../data/links";
 import { playgroundCopy } from "../content/playground";
 import { explorerCopy } from "../data/explorerData";
+import { caseStudyExtras, caseStudyLabels } from "../content/caseStudyPage";
 import ExplorerPanel from "./ExplorerPanel.astro";
 import HowItWorks from "./HowItWorks.astro";
 import HyphenSafeText from "./HyphenSafeText.astro";
@@ -16,6 +17,15 @@ interface Props {
 const { project, eager = false } = Astro.props;
 const meta = [project.status, project.event?.dates].filter(Boolean).join(", ");
 const hasExplorer = project.slug === "quantrl-fetch";
+const highlight = caseStudyExtras[project.slug]?.highlight;
+const evidence = highlight
+  ? highlight.kind === "result"
+    ? {
+        label: caseStudyLabels.keyResult,
+        text: `${highlight.value} ${highlight.label}`,
+      }
+    : { label: caseStudyLabels.status, text: highlight.text }
+  : undefined;
 ---
 
 <article
@@ -24,18 +34,24 @@ const hasExplorer = project.slug === "quantrl-fetch";
   class="grid scroll-mt-8 gap-6 border-t border-hairline py-10 first:border-t-0 first:pt-0 sm:scroll-mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-12"
 >
   <div class="grid min-w-0 content-start gap-3">
-    <h2 class="m-0 text-h3 text-ink">
+    <h3 class="m-0 text-h3 text-ink">
       <a
         href={projectLink(project.slug)}
         class="inline-block py-2 transition-colors duration-150 hover:text-accent motion-reduce:transition-none"
       >
         <HyphenSafeText text={project.title} />
       </a>
-    </h2>
+    </h3>
     <p class="m-0 text-label uppercase text-muted">{meta}</p>
     <p class="m-0 max-w-reading text-muted">
       <HyphenSafeText text={project.summary} />
     </p>
+    {evidence && (
+      <p class="m-0 max-w-reading text-ink">
+        <span class="text-label uppercase text-muted">{evidence.label}: </span>
+        <HyphenSafeText text={evidence.text} />
+      </p>
+    )}
     <div class="mt-2">
       <ProjectLinks project={project} />
     </div>

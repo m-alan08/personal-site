@@ -188,7 +188,7 @@ async function checkHeroAndAnchors() {
       return {
         missing: false,
         heading: heading?.textContent.trim() ?? "",
-        textBlocks: section.querySelectorAll("h1 ~ p").length,
+        textBlocks: section.querySelectorAll("h1 ~ p, h1 ~ * p").length,
         buttons: section.querySelectorAll("a[href]").length,
         portrait: portrait
           ? {
@@ -240,24 +240,20 @@ async function checkHeroAndAnchors() {
     for (const path of server.paths.slice(0, 2)) {
       await page.goto(`${server.origin}${path}`, { waitUntil: "load" });
       const navTargets = await page.evaluate(() =>
-        [...document.querySelectorAll("header nav a[href*='#']")].map((link) =>
+        [...document.querySelectorAll("header nav a[href]")].map((link) =>
           link.getAttribute("href"),
         ),
       );
       if (navTargets.length === 0)
-        fail(`The header on ${path} has no section links.`);
+        fail(`The header on ${path} has no navigation links.`);
       for (const href of new Set(navTargets)) {
         const target = new URL(href, `${server.origin}${path}`);
         const targetPage = await browser.newPage();
-        await targetPage.goto(target.href, { waitUntil: "load" });
-        const exists = await targetPage.evaluate(
-          (id) => Boolean(document.getElementById(id)),
-          decodeURIComponent(target.hash.slice(1)),
-        );
-        if (!exists)
-          fail(
-            `The header link "${href}" on ${path} points to a section that does not exist.`,
-          );
+        const response = await targetPage.goto(target.href, {
+          waitUntil: "load",
+        });
+        if (response?.status() !== 200)
+          fail(`The header link "${href}" on ${path} does not load a page.`);
         await targetPage.close();
       }
     }
@@ -271,6 +267,7 @@ async function checkHeroAndAnchors() {
       "research",
       "writing",
       "experience",
+      "live-policy",
       "contact",
     ]) {
       const exists = await page.evaluate(
@@ -301,5 +298,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  "Guard tests passed: no em or en dashes in src or docs, no code comments, external links well formed, external and resume links opening in a new tab, hero left column and portrait intact with the right third empty at 1440px, and every nav anchor resolves.",
+  "Guard tests passed: no em or en dashes in src or docs, no code comments, external links well formed, external and resume links opening in a new tab, hero left column and portrait intact with the right third empty at 1440px, and every navigation link and legacy home anchor resolves.",
 );

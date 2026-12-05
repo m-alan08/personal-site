@@ -1,0 +1,23 @@
+---
+import type { RichText } from "../content/profile";
+import { newTabAttrs } from "../data/links";
+import HyphenSafeText from "./HyphenSafeText.astro";
+interface Props {
+  text: RichText;
+}
+const { text } = Astro.props;
+---
+
+{text.map((part) =>
+  typeof part === "string" ? (
+    <HyphenSafeText text={part} />
+  ) : (
+    <a
+      href={part.href}
+      {...newTabAttrs(part.href)}
+      class="py-2.5 text-ink underline decoration-accent/60 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-accent motion-reduce:transition-none"
+    >
+      {part.label}
+    </a>
+  ),
+)}

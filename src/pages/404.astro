@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ButtonLink from "../components/ButtonLink.astro";
 import { pages } from "../content/site";
 import { localLinks } from "../data/links";
-import { sectionLink } from "../data/sections";
 ---
 
 <BaseLayout
@@ -22,7 +21,7 @@ import { sectionLink } from "../data/sections";
         </ButtonLink>
       </li>
       <li>
-        <ButtonLink href={sectionLink("projects")} arrow>
+        <ButtonLink href={localLinks.projects} arrow>
           {pages.notFound.projects}
         </ButtonLink>
       </li>

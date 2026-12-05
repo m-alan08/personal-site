@@ -1,6 +1,6 @@
 ---
 import type { Project } from "../data/projects";
-import { caseStudyExtras, caseStudyLabels } from "../content/caseStudyPage";
+import { caseStudyLabels } from "../content/caseStudyPage";
 import { caseStudy } from "../content/site";
 import { externalLinks } from "../data/projectLinks";
 import HyphenSafeText from "./HyphenSafeText.astro";
@@ -16,7 +16,6 @@ const facts = [
   { term: caseStudy.stack, detail: project.technology.join(", ") },
 ].filter((fact) => fact.detail);
 const links = externalLinks(project);
-const highlight = caseStudyExtras[project.slug]?.highlight;
 ---
 
 <aside
@@ -25,22 +24,6 @@ const highlight = caseStudyExtras[project.slug]?.highlight;
 >
   <div class="rounded-xl border border-line bg-surface p-6">
     <p class="text-eyebrow uppercase text-muted">{caseStudyLabels.atAGlance}</p>
-    {highlight?.kind === "result" && (
-      <div class="mt-4 border-b border-line pb-5">
-        <p class="text-h1 tabular-nums text-accent">{highlight.value}</p>
-        <p class="mt-2 text-small text-ink">
-          <HyphenSafeText text={highlight.label} />
-        </p>
-      </div>
-    )}
-    {highlight?.kind === "status" && (
-      <div class="mt-4 border-b border-line pb-5">
-        <p class="text-label uppercase text-muted">{caseStudyLabels.status}</p>
-        <p class="mt-1 text-ink">
-          <HyphenSafeText text={highlight.text} />
-        </p>
-      </div>
-    )}
     <dl class="mt-4 space-y-4 text-small">
       {facts.map((fact) => (
         <div>

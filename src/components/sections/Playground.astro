@@ -1,7 +1,7 @@
 ---
 import ExplorerChoice from "../explorer/ExplorerChoice.astro";
 import HyphenSafeText from "../HyphenSafeText.astro";
-import Section from "../Section.astro";
+import LegacyAnchor from "../LegacyAnchor.astro";
 import TextLink from "../TextLink.astro";
 import PlusIcon from "../PlusIcon.astro";
 import PlaygroundMetrics from "../playground/PlaygroundMetrics.astro";
@@ -12,7 +12,7 @@ import {
   playgroundModelPath,
   playgroundVariants,
 } from "../../data/playground";
-import { localPath } from "../../data/links";
+import { localPath, projectLink } from "../../data/links";
 
 const readout = { key: "distance", label: copy.metrics.distance };
 const detailMetrics = [
@@ -25,17 +25,28 @@ const pillButton =
   "inline-flex min-h-11 items-center rounded-full border border-control px-4 text-small text-ink transition-colors duration-150 hover:border-ink hover:bg-raised active:bg-line disabled:cursor-not-allowed disabled:text-muted disabled:hover:border-control disabled:hover:bg-transparent motion-reduce:transition-none";
 ---
 
-<Section
-  id="playground"
-  title={copy.title}
-  eyebrow={copy.label}
+<LegacyAnchor id="playground" />
+<section
+  id="live-policy"
+  aria-labelledby="live-policy-heading"
+  class="scroll-mt-8 border-t border-line py-12 sm:scroll-mt-20 sm:py-14"
   data-playground
   data-model-base={localPath(playgroundModelPath)}
 >
-  <p slot="aside" class="max-w-[26rem] text-muted">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
+    <h2 id="live-policy-heading" class="text-h3 text-ink">
+      {copy.title}
+    </h2>
+    <p class="text-small">
+      <TextLink href={projectLink("quantrl-fetch")}>
+        {copy.caseStudyLabel}
+      </TextLink>
+    </p>
+  </div>
+  <p class="mt-2 max-w-reading text-muted">
     <HyphenSafeText text={copy.intro} />
   </p>
-  <div class="min-w-0">
+  <div class="mt-6 min-w-0">
     <div class="atmo-pool overflow-hidden rounded-xl border border-line bg-surface">
       <form data-playground-form>
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line px-4 py-3 sm:px-6">
@@ -232,7 +243,7 @@ const pillButton =
       </form>
     </div>
   </div>
-</Section>
+</section>
 
 <script>
   const root = document.querySelector<HTMLElement>("[data-playground]");

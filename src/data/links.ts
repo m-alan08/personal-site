@@ -20,6 +20,8 @@ export function localPath(path = ""): string {
 export const localLinks = {
   home: localPath(),
   projects: localPath("projects/"),
+  writing: localPath("writing/"),
+  livePolicy: `${localPath()}#live-policy`,
   resume: localPath("resume/"),
   notFound: localPath("404.html"),
   favicon: localPath("favicon.svg"),

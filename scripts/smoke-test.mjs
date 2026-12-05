@@ -1,33 +1,35 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { browserOptions, serveBuild } from "./test-server.mjs";
-import { heroSnapshot, heroWidths, wordsAfterHero } from "./home-snapshot.mjs";
 import { bitWidths, datasets, methods } from "../src/data/explorerData.ts";
 import { chartY } from "../src/components/explorer/chart.ts";
 import { playgroundCopy } from "../src/content/playground.ts";
 import { readFile } from "node:fs/promises";
 
-const baseline = JSON.parse(
-  await readFile("scripts/fixtures/home-baseline.json", "utf8"),
-);
-const navigationIds = ["projects", "writing", "experience", "contact"];
-const homeOrder = ["playground", "experience", "projects", "writing"];
+const navigationPaths = ["", "projects/", "writing/"];
+const homeOrder = ["live-policy"];
 const removedSelectors = [
   "section#about",
+  "section#projects",
+  "section#writing",
   "section#exploring",
   "section#explorer",
   "section#contact",
-  "#current-heading",
-  "[data-hierarchy]",
+  "[data-project-entry]",
+  'main a[href*="/projects/"] img',
 ];
 const anchorTargets = {
   about: "experience",
   experience: "experience",
-  projects: "projects",
-  exploring: "writing",
-  research: "writing",
-  writing: "writing",
+  playground: "live-policy",
+  "live-policy": "live-policy",
   contact: "contact",
+};
+const movedAnchors = {
+  projects: "projects/",
+  writing: "writing/",
+  exploring: "writing/",
+  research: "writing/",
 };
 const legacyRedirects = {
   about: "about",
@@ -228,7 +230,7 @@ async function testToggles(page, label) {
   console.log(`PASS ${label}: ${count} How it works toggles closed, then open`);
 }
 async function testPlayground(page) {
-  const section = page.locator("section#playground");
+  const section = page.locator("section#live-policy");
   assert.equal(await section.count(), 1, "playground: section");
   assert.equal(await section.locator("h2").count(), 1, "playground: h2");
   const weights = [];
@@ -331,7 +333,11 @@ async function testHomeStructure(page) {
   const order = await page
     .locator("main > section[id]")
     .evaluateAll((elements) => elements.map((element) => element.id));
-  assert.deepEqual(order, homeOrder, "home: section order after the hero");
+  assert.deepEqual(
+    order,
+    homeOrder,
+    "home: only the live policy follows the intro",
+  );
   assert.equal(
     await page
       .locator("main > section:first-of-type")
@@ -370,30 +376,7 @@ async function testHomeStructure(page) {
       1,
       `footer: ${name}`,
     );
-  const words = await wordsAfterHero(page);
-  console.log(
-    `Words after the hero: before ${baseline.wordsAfterHero}, after ${words}`,
-  );
-  assert.ok(words < baseline.wordsAfterHero, "home: fewer words after hero");
   console.log(`PASS home: order ${homeOrder.join(", ")}, footer#contact`);
-}
-async function testHero(browser, origin, home) {
-  for (const width of heroWidths) {
-    const page = await browser.newPage({
-      viewport: { width, height: 900 },
-      colorScheme: "dark",
-      reducedMotion: "reduce",
-    });
-    await page.goto(`${origin}${home}`, { waitUntil: "networkidle" });
-    const snapshot = await heroSnapshot(page);
-    const expected = baseline.hero[width];
-    assert.equal(snapshot.html, expected.html, `hero ${width}: HTML`);
-    assert.deepEqual(snapshot.styles, expected.styles, `hero ${width}: styles`);
-    await page.close();
-  }
-  console.log(
-    `PASS hero: HTML and computed styles match main at ${heroWidths.join("px and ")}px`,
-  );
 }
 const server = await serveBuild();
 const browser = await chromium.launch(browserOptions());
@@ -415,7 +398,6 @@ function watch(page, path) {
 }
 try {
   assert.ok(server.paths.includes(projectsPage), "sitemap: /projects/");
-  await testHero(browser, server.origin, home);
   for (const path of server.paths) {
     const page = await browser.newPage({
       viewport: { width: 360, height: 800 },
@@ -433,13 +415,30 @@ try {
     const menuToggle = navigation.locator("summary");
     assert.ok(await menuToggle.count(), `${path}: menu disclosure`);
     await menuToggle.click();
-    const navLinks = navigation.getByRole("link");
+    const navLinks = navigation.locator("details").getByRole("link");
     assert.deepEqual(
       await navLinks.evaluateAll((links) =>
-        links.map((link) => new URL(link.href).hash.slice(1)),
+        links.map((link) => new URL(link.href).pathname),
       ),
-      navigationIds,
+      navigationPaths.map((page) => `${home}${page}`),
       `${path}: navigation`,
+    );
+    const current = await navLinks.evaluateAll((links) =>
+      links
+        .filter((link) => link.getAttribute("aria-current") === "page")
+        .map((link) => new URL(link.href).pathname),
+    );
+    const expectedCurrent = path.startsWith(`${home}projects/`)
+      ? `${home}projects/`
+      : path === `${home}writing/`
+        ? `${home}writing/`
+        : path === home
+          ? home
+          : undefined;
+    assert.deepEqual(
+      current,
+      expectedCurrent ? [expectedCurrent] : [],
+      `${path}: active navigation`,
     );
     assert.equal(
       await navigation.locator("details .tabular-nums").count(),
@@ -451,16 +450,9 @@ try {
       await testHomeStructure(page);
       await testPlayground(page);
       await testToggles(page, "home");
-      await page.evaluate(() => window.scrollTo(0, 0));
       await menuToggle.click();
-      await navLinks.first().click();
-      await page.waitForURL((url) => url.hash === "#projects");
-      const details = page.locator('#projects h3 a[href*="/projects/"]');
-      assert.equal(await details.count(), 4, "home: four selected projects");
-      const href = await details.first().getAttribute("href");
-      await details.first().click();
-      await page.waitForURL((url) => url.pathname === href);
-      assert.equal(await page.locator("h1").count(), 1, `${href}: one h1`);
+      await navLinks.nth(1).click();
+      await page.waitForURL((url) => url.pathname === projectsPage);
     }
     if (path === projectsPage) {
       const entries = await page
@@ -473,12 +465,26 @@ try {
       );
       for (const id of entries) {
         const row = page.locator(`article#${id}`);
-        assert.equal(await row.locator("h2").count(), 1, `projects: ${id} h2`);
+        assert.equal(await row.locator("h3").count(), 1, `projects: ${id} h3`);
         assert.ok(
           (await row.locator('a[href*="/projects/"]').count()) > 0,
           `projects: ${id} case study link`,
         );
       }
+      assert.deepEqual(
+        await page
+          .locator("[data-project-group]")
+          .evaluateAll((groups) =>
+            groups.map((group) => group.dataset.projectGroup),
+          ),
+        ["robotics", "builds"],
+        "projects: two groups",
+      );
+      assert.equal(
+        entries[0],
+        "failure-aware-robot-control",
+        "projects: Failure-Aware Robot Control first",
+      );
       await testToggles(page, "projects");
       await testExplorer(page);
       console.log(`PASS ${path}: ${entries.length} projects listed`);
@@ -500,7 +506,7 @@ try {
         ...(await testTypography(
           page,
           `${path} at ${width}px`,
-          path === home || path === projectsPage,
+          path === home || path === projectsPage || path === `${home}writing/`,
         )),
       );
       await page.close();
@@ -540,6 +546,14 @@ try {
     assert.ok(landed, `#${anchor} lands on #${target} (${position.top})`);
     await page.close();
     console.log(`PASS ${home}#${anchor}: lands on #${target}`);
+  }
+  for (const [anchor, target] of Object.entries(movedAnchors)) {
+    const page = await browser.newPage();
+    watch(page, `${home}#${anchor}`);
+    await page.goto(`${server.origin}${home}#${anchor}`);
+    await page.waitForURL((url) => url.pathname === `${home}${target}`);
+    await page.close();
+    console.log(`PASS ${home}#${anchor}: moves to ${home}${target}`);
   }
   assert.deepEqual(errors, []);
   console.log(

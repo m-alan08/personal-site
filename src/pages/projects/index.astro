@@ -3,6 +3,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectEntry from "../../components/ProjectEntry.astro";
 import { site } from "../../content/site";
 import { orderedProjects } from "../../data/projects";
+const groups = [
+  {
+    id: "robotics",
+    title: site.projectGroups.robotics,
+    projects: orderedProjects.filter(
+      (project) => project.category !== "Hackathon",
+    ),
+  },
+  {
+    id: "builds",
+    title: site.projectGroups.builds,
+    projects: orderedProjects.filter(
+      (project) => project.category === "Hackathon",
+    ),
+  },
+];
 ---
 
 <BaseLayout
@@ -11,9 +27,26 @@ import { orderedProjects } from "../../data/projects";
   wide
 >
   <h1 class="text-h1 text-ink">{site.allProjects}</h1>
-  <div class="mt-12" data-project-list>
-    {orderedProjects.map((project, index) => (
-      <ProjectEntry project={project} eager={index === 0} />
-    ))}
-  </div>
+  {groups.map((group, groupIndex) => (
+    <section
+      aria-labelledby={`${group.id}-heading`}
+      class="mt-12"
+      data-project-group={group.id}
+    >
+      <h2
+        id={`${group.id}-heading`}
+        class="border-b border-line pb-3 text-eyebrow uppercase text-muted"
+      >
+        {group.title}
+      </h2>
+      <div class="mt-10" data-project-list>
+        {group.projects.map((project, index) => (
+          <ProjectEntry
+            project={project}
+            eager={groupIndex === 0 && index === 0}
+          />
+        ))}
+      </div>
+    </section>
+  ))}
 </BaseLayout>

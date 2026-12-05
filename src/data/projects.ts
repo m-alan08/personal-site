@@ -10,6 +10,7 @@ import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
 import ariAiCard from "../assets/projects/ari-ai-console-card.webp";
 import { farcSources } from "../content/failureAwareControl";
+import { localLinks } from "./links";
 
 export interface ProjectImage {
   src: ImageMetadata;
@@ -83,9 +84,7 @@ export interface Project {
   writeup: string[];
   links?: ProjectLink[];
   contribution?: string;
-  featured?: boolean;
   order?: number;
-  tier?: "in-progress";
   image?: ProjectImage;
   gallery?: ProjectImage[];
   cardImage?: ProjectCardImage;
@@ -158,7 +157,6 @@ export const projects: Project[] = [
     ],
     contribution:
       "Everything: hypotheses, controller, experiments, statistics and release.",
-    featured: true,
     order: 1,
   },
   {
@@ -293,10 +291,14 @@ export const projects: Project[] = [
         href: "https://github.com/m-alan08/quantrl-fetch#key-results",
         kind: "writeup",
       },
+      {
+        label: "Try the live policy",
+        href: localLinks.livePolicy,
+        kind: "demo",
+      },
     ],
     contribution:
       "Everything: algorithms, quantization, experiments and analysis.",
-    featured: true,
     order: 2,
   },
   {
@@ -386,7 +388,6 @@ export const projects: Project[] = [
       },
     ],
     contribution: "CTO: defense policy and security pipeline.",
-    featured: true,
     order: 3,
   },
   {
@@ -452,9 +453,7 @@ export const projects: Project[] = [
     ],
     contribution:
       "SGS sampler, PPO teacher, simulation environments and evaluation.",
-    featured: true,
     order: 4,
-    tier: "in-progress",
   },
   {
     category: "Research",
@@ -500,7 +499,6 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Experiment design.",
-    featured: false,
     order: 6,
   },
   {

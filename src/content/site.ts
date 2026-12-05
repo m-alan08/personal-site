@@ -1,28 +1,31 @@
 export const site = {
   name: "Alan Mozhoor",
-  title: "Alan Mozhoor | Reinforcement learning for robotics",
+  title: "Alan Mozhoor | Robot learning and physical intelligence",
   description:
-    "Alan Mozhoor, a Georgia Tech math and computer science student, trains reinforcement learning policies for robotics and measures how few bits they need.",
+    "Alan Mozhoor studies math and computer science at Georgia Tech and works on reinforcement learning for robotics, robot learning and physical intelligence.",
   introduction:
-    "Georgia Tech math and computer science student training reinforcement learning policies for robotics.",
-  footer: "Reinforcement learning for robotics, and how few bits they need.",
+    "Georgia Tech math and computer science student working on reinforcement learning for robotics.",
+  footer:
+    "Robot learning, reinforcement learning for robotics, and when a learned controller should ask for help.",
   skip: "Skip to content",
   backToTop: "Back to top",
-  selectedProjects: "Selected projects",
-  allProjects: "All projects",
+  allProjects: "Projects",
   allProjectsDescription:
-    "Every project, finished and in progress, with links to each case study.",
-  sections: {
-    projects: "Projects",
-    writing: "Writing",
-    experience: "Now and previously",
-    contact: "Contact",
+    "Robotics research and other builds by Alan Mozhoor, finished and in progress, with a case study for each.",
+  projectGroups: {
+    robotics: "Robotics research",
+    builds: "Other builds",
   },
+  writing: "Writing",
+  writingDescription:
+    "Public learning updates and research write-ups by Alan Mozhoor on robot learning and reinforcement learning.",
+  writingIntro:
+    "Public updates on what I am learning, and the write-ups that come with my projects.",
+  contact: "Contact",
   navigation: {
+    home: "Home",
     projects: "Projects",
     writing: "Writing",
-    experience: "Experience",
-    contact: "Contact",
   },
 };
 
