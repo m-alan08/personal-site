@@ -142,48 +142,18 @@ async function checkHeroAndAnchors() {
       waitUntil: "load",
     });
     const hero = await page.evaluate(() => {
-      const textRight = (element) => {
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        return Math.max(
-          ...[...range.getClientRects()].map((rect) => rect.right),
-        );
-      };
       const section = document.querySelector(
         "section[aria-labelledby='intro-heading']",
       );
       if (!section) return { missing: true };
       const heading = section.querySelector("h1");
       const portrait = section.querySelector("img");
-      const box = section.getBoundingClientRect();
-      const rightThird = box.left + (box.width * 2) / 3;
-      const portraitFrame = portrait?.parentElement;
-      const intruders = [];
-      const walker = document.createTreeWalker(
-        section,
-        window.NodeFilter.SHOW_TEXT,
+      const intro = section.querySelector("h1 ~ * p");
+      const nav = [...document.querySelectorAll("header nav ul a")].filter(
+        (link) => link.getBoundingClientRect().width > 0,
       );
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        if (!node.textContent.trim()) continue;
-        if (portraitFrame?.contains(node)) continue;
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        for (const rect of range.getClientRects()) {
-          if (rect.width > 0 && rect.right > rightThird)
-            intruders.push(`text "${node.textContent.trim().slice(0, 40)}"`);
-        }
-      }
-      for (const element of section.querySelectorAll(
-        "img, svg, video, canvas, picture, iframe, a, button, input, select",
-      )) {
-        if (portraitFrame?.contains(element)) continue;
-        const rect = element.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0 && rect.right > rightThird)
-          intruders.push(
-            `<${element.tagName.toLowerCase()}> ${(element.getAttribute("aria-label") || element.textContent || "").trim().slice(0, 40)}`,
-          );
-      }
+      const navLeft = nav[0]?.getBoundingClientRect().left ?? 0;
+      const navRight = nav.at(-1)?.getBoundingClientRect().right ?? 0;
       const portraitBox = portrait?.getBoundingClientRect();
       return {
         missing: false,
@@ -195,12 +165,11 @@ async function checkHeroAndAnchors() {
               alt: portrait.alt,
               loaded: portrait.complete && portrait.naturalWidth > 0,
               left: portraitBox.left,
-              width: portraitBox.width,
             }
           : null,
-        headingRight: heading ? textRight(heading) : 0,
-        rightThird,
-        intruders: [...new Set(intruders)],
+        introWidth: intro?.getBoundingClientRect().width ?? 0,
+        introRight: intro?.getBoundingClientRect().right ?? 0,
+        navOffset: Math.abs((navLeft + navRight) / 2 - window.innerWidth / 2),
       };
     });
     if (hero.missing) {
@@ -222,18 +191,18 @@ async function checkHeroAndAnchors() {
         if (!hero.portrait.alt) fail("The hero portrait has no alt text.");
         if (!hero.portrait.loaded)
           fail("The hero portrait image did not load.");
-        if (hero.portrait.left < hero.rightThird - 1)
+        if (hero.portrait.left < hero.introRight)
           fail(
-            `The hero portrait moved out of the right third at 1440px (its left edge is at ${Math.round(hero.portrait.left)}px, the right third starts at ${Math.round(hero.rightThird)}px). The empty space beside it is deliberate.`,
+            "The hero portrait no longer sits to the right of the intro text at 1440px.",
           );
       }
-      if (hero.headingRight > hero.rightThird)
+      if (hero.introWidth < 640)
         fail(
-          "The hero name now reaches into the right third at 1440px. The left column must stay on the left.",
+          `The hero intro column is ${Math.round(hero.introWidth)}px wide at 1440px; it should use the available width (at least 640px).`,
         );
-      for (const intruder of hero.intruders)
+      if (hero.navOffset > 2)
         fail(
-          `Something other than the portrait sits in the right third of the hero at 1440px: ${intruder}. Alan wants that space left empty.`,
+          `The header navigation is ${Math.round(hero.navOffset)}px off the viewport center at 1440px.`,
         );
     }
 
@@ -298,5 +267,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  "Guard tests passed: no em or en dashes in src or docs, no code comments, external links well formed, external and resume links opening in a new tab, hero left column and portrait intact with the right third empty at 1440px, and every navigation link and legacy home anchor resolves.",
+  "Guard tests passed: no em or en dashes in src or docs, no code comments, external links well formed, external and resume links opening in a new tab, hero intro column wide with the portrait beside it and the navigation centered at 1440px, and every navigation link and legacy home anchor resolves.",
 );

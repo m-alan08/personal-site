@@ -57,7 +57,7 @@ const twitterHandle = links.xHandle && `@${links.xHandle.replace(/^@/, "")}`;
     <link rel="preload" href={soria} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#161618" />
+    <meta name="theme-color" content="#0c0c0d" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonical} />
@@ -95,11 +95,11 @@ const twitterHandle = links.xHandle && `@${links.xHandle.replace(/^@/, "")}`;
     >
       {site.skip}
     </a>
-    <SiteHeader wide={wide} />
+    <SiteHeader />
     <main
       id="main-content"
       class:list={[
-        "mx-auto w-full flex-1 px-6 pt-16 sm:px-10 sm:pt-16",
+        "mx-auto w-full flex-1 px-6 pt-10 sm:px-10 sm:pt-12",
         containerWidth(wide),
       ]}
       tabindex="-1"
