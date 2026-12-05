@@ -9,6 +9,10 @@ import CaseStudyRail from "./CaseStudyRail.astro";
 import CaseStudySection from "./CaseStudySection.astro";
 import CaseStudySources from "./CaseStudySources.astro";
 import PipelineStepper from "./PipelineStepper.astro";
+import ControllerDiagram from "./research/ControllerDiagram.astro";
+import FailureAwareDetail from "./research/FailureAwareDetail.astro";
+import Progression from "./research/Progression.astro";
+import { farcCopy, farcSlug } from "../content/failureAwareControl";
 interface Props {
   project: Project;
 }
@@ -19,6 +23,7 @@ const badges = [project.ownership, project.status, project.event?.name].filter(
   (badge): badge is string => Boolean(badge),
 );
 const gallery = project.gallery ?? [];
+const research = project.slug === farcSlug;
 const sections = [
   {
     id: "problem",
@@ -30,7 +35,7 @@ const sections = [
     id: "approach",
     title: caseStudyLabels.approach,
     paragraphs: project.approach,
-    extra: project.diagram !== null,
+    extra: project.diagram !== null || research,
   },
   {
     id: "results",
@@ -39,7 +44,18 @@ const sections = [
         ? caseStudyLabels.results
         : caseStudyLabels.figures,
     paragraphs: [],
-    extra: gallery.length > 0,
+    extra: gallery.length > 0 || research,
+  },
+  {
+    id: "progression",
+    title: caseStudyLabels.progression,
+    paragraphs: research ? [farcCopy.progressionIntro] : [],
+  },
+  {
+    id: "reproducibility",
+    title: caseStudyLabels.reproducibility,
+    paragraphs: [],
+    extra: research,
   },
   {
     id: "limitations",
@@ -87,6 +103,19 @@ const sections = [
         >
           {section.id === "approach" && project.diagram && (
             <PipelineStepper pipeline={project.diagram} />
+          )}
+          {section.id === "approach" && research && (
+            <>
+              <ControllerDiagram />
+              <FailureAwareDetail part="architecture" />
+            </>
+          )}
+          {section.id === "results" && research && (
+            <FailureAwareDetail part="results" />
+          )}
+          {section.id === "progression" && <Progression />}
+          {section.id === "reproducibility" && (
+            <FailureAwareDetail part="reproducibility" />
           )}
           {section.id === "results" && (
             <div class="mt-6 space-y-10">

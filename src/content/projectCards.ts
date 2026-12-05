@@ -9,6 +9,11 @@ export interface HeadlineResult {
 }
 
 export const headlineResults: Record<string, HeadlineResult> = {
+  "failure-aware-robot-control": {
+    value: "+45.04 pts",
+    detail:
+      "success vs the frozen policy under held-out persistent actuator delay, in simulation",
+  },
   "quantrl-fetch": {
     value: "100%",
     detail: "FetchReach success at 4 bits with QAT fine-tune, vs 82.0% for PTQ",

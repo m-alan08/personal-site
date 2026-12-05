@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import type { Project } from "../data/projects";
+import { farcDemos, farcSlug } from "../content/failureAwareControl";
+import DemoBars from "./research/DemoBars.astro";
 interface Props {
   project: Project;
   eager?: boolean;
@@ -17,7 +19,19 @@ const media = project.cardImage
   ? { src: project.cardImage.src, alt: project.cardImage.alt, fit: "cover" }
   : project.image;
 const paper = !project.cardImage && project.image?.tone === "paper";
+const demo = !media && project.slug === farcSlug ? farcDemos[0] : undefined;
 ---
+
+{demo && (
+  <div
+    class:list={[
+      "relative aspect-[16/10] overflow-hidden bg-raised",
+      flush ? "border-b border-hairline" : "rounded-lg border border-hairline",
+    ]}
+  >
+    <DemoBars demo={demo} compact />
+  </div>
+)}
 
 {media && (
   <div

@@ -1,0 +1,102 @@
+---
+import { farcCopy } from "../../content/failureAwareControl";
+import HyphenSafeText from "../HyphenSafeText.astro";
+import DiagramNode from "./DiagramNode.astro";
+import DownArrow from "./DownArrow.astro";
+---
+
+<figure class="m-0 mt-10">
+  <h3 class="text-h3 text-ink">{farcCopy.architectureTitle}</h3>
+  <p class="mt-2 max-w-reading text-muted">
+    <HyphenSafeText text={farcCopy.architectureDescription} />
+  </p>
+  <div role="img" aria-label={farcCopy.architectureAlt} class="mt-6">
+    <div aria-hidden="true">
+      <div class="rounded-xl border border-line p-4 sm:p-5">
+        <p class="m-0 mb-4 text-label uppercase text-muted">
+          Controller: sees observation, goal and its own past commands
+        </p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <DiagramNode
+            title="1. Observation and goal"
+            detail="25 FetchPush values, 3-value goal"
+          />
+          <DiagramNode
+            title="3. Issued command history"
+            detail="Every bounded action already sent"
+          />
+        </div>
+        <DownArrow />
+        <DiagramNode
+          tone="adaptive"
+          title="4. Phase E actuator estimator"
+          detail="Causal fit of delay and plant response, gated for reliability"
+        />
+        <DownArrow />
+        <DiagramNode
+          tone="adaptive"
+          title="5. Candidate C change detector"
+          detail="CUSUM on lag residuals. On a change: suspend compensation, reset Phase E, resume after a reliable fit"
+        />
+        <DownArrow />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-lg border border-dashed border-control p-3">
+            <p class="m-0 mb-2 text-label uppercase text-muted">If reliable</p>
+            <DiagramNode
+              tone="frozen"
+              title="6. Frozen F1 contact predictor"
+              detail="Rolls gripper and object through the estimated delayed-action queue"
+            />
+            <DownArrow />
+            <DiagramNode
+              title="7. Compensated observation"
+              detail="Predicted state the next command will meet"
+            />
+          </div>
+          <div class="rounded-lg border border-dashed border-control p-3">
+            <p class="m-0 mb-2 text-label uppercase text-muted">
+              If suspended or unreliable
+            </p>
+            <DiagramNode
+              title="Raw observation"
+              detail="Passed through unchanged"
+            />
+          </div>
+        </div>
+        <DownArrow />
+        <DiagramNode
+          tone="frozen"
+          title="2 and 8. Frozen SAC+HER policy"
+          detail="Saved observation normalizer, never updated"
+        />
+        <DownArrow />
+        <DiagramNode
+          title="9. Bounded action"
+          detail="4 values, clipped; also appended to the command history"
+        />
+      </div>
+      <DownArrow />
+      <div class="rounded-xl border border-dashed border-control p-4 sm:p-5">
+        <p class="m-0 mb-4 text-label uppercase text-muted">
+          Evaluator only: hidden from the controller
+        </p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <DiagramNode
+            title="Actuator disturbance"
+            detail="True delay and its schedule"
+          />
+          <DiagramNode
+            title="10. MuJoCo FetchPush-v4"
+            detail="Disturbed simulator"
+          />
+        </div>
+        <p class="m-0 mt-4 text-small text-muted">
+          11. The next observation returns to step 1.
+        </p>
+      </div>
+    </div>
+  </div>
+  <figcaption class="mt-4 max-w-reading text-small text-muted">
+    Raised boxes adapt online. Frozen models never change during evaluation.
+  </figcaption>
+</figure>

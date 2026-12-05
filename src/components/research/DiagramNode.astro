@@ -1,0 +1,25 @@
+---
+import HyphenSafeText from "../HyphenSafeText.astro";
+interface Props {
+  title: string;
+  detail?: string;
+  tone?: "frozen" | "adaptive" | "plain";
+}
+const { title, detail, tone = "plain" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "rounded-lg border p-4",
+    tone === "adaptive" ? "border-control bg-raised" : "border-line bg-surface",
+  ]}
+>
+  <p class="m-0 font-semibold leading-snug text-ink">
+    <HyphenSafeText text={title} />
+  </p>
+  {detail && (
+    <p class="m-0 mt-1 text-small text-muted">
+      <HyphenSafeText text={detail} />
+    </p>
+  )}
+</div>
