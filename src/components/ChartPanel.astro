@@ -1,0 +1,19 @@
+---
+interface Props {
+  label?: string;
+  caption?: string;
+  class?: string;
+}
+const { label, caption, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "rounded-lg border border-line bg-canvas/60 p-4 sm:p-6",
+    className,
+  ]}
+>
+  {label && <p class="m-0 mb-4 font-mono text-label text-muted">{label}</p>}
+  <slot />
+  {caption && <p class="m-0 mt-5 font-mono text-label text-muted">{caption}</p>}
+</div>
