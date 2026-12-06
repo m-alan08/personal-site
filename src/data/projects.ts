@@ -67,7 +67,7 @@ export interface Pipeline {
 export interface ProjectLink {
   label: string;
   href: string;
-  kind: "repository" | "demo" | "writeup" | "source";
+  kind: "website" | "repository" | "demo" | "writeup" | "source";
 }
 export interface Project {
   category: "Research" | "Robotics" | "Hackathon";
@@ -407,7 +407,11 @@ export const projects: Project[] = [
     devpost: "",
     interactive: "none",
     links: [
-      { label: "Demo", href: "https://ari-ai-lake.vercel.app", kind: "demo" },
+      {
+        label: "Website",
+        href: "https://ari-ai-lake.vercel.app/",
+        kind: "website",
+      },
       {
         label: "Repository",
         href: "https://github.com/adamissac/ari-ai",
