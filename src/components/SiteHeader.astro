@@ -39,7 +39,7 @@ const linkClass =
         ))}
       </ul>
       <details class="group relative sm:hidden" data-nav-menu>
-        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md px-2 font-mono text-label text-muted transition-colors duration-150 hover:text-ink motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-2 font-mono text-label text-muted transition-colors duration-150 hover:text-ink motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
           {labels.menu}
           <svg
             aria-hidden="true"
@@ -56,14 +56,14 @@ const linkClass =
         </summary>
         <ul
           role="list"
-          class="absolute right-0 top-full z-50 mt-2 w-56 rounded-lg border border-line bg-canvas p-1.5 shadow-[0_18px_50px_-16px_rgb(0_0_0/0.8)]"
+          class="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-line bg-canvas p-1.5 shadow-[0_18px_50px_-16px_rgb(0_0_0/0.8)]"
         >
           {navigation.map((item, index) => (
             <li class:list={[index > 0 && "border-t border-hairline"]}>
               <a
                 href={item.href}
                 aria-current={item.id === active ? "page" : undefined}
-                class="group flex min-h-11 items-center justify-between rounded-md px-3 font-mono text-label text-muted transition-colors duration-150 hover:bg-raised hover:text-ink motion-reduce:transition-none aria-[current]:text-accent"
+                class="group flex min-h-11 items-center justify-between rounded-xl px-3 font-mono text-label text-muted transition-colors duration-150 hover:bg-raised hover:text-ink motion-reduce:transition-none aria-[current]:text-accent"
               >
                 {item.label}
                 <ArrowIcon class="opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
