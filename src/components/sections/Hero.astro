@@ -11,7 +11,7 @@ import { resumeHref } from "../../data/resume";
 ---
 
 <section aria-labelledby="intro-heading" class="pb-12 sm:pb-14">
-  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-16">
+  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
     <div class="min-w-0 font-mono text-copy text-ink lg:text-copy-lg">
       <p class="text-eyebrow uppercase text-muted">{profile.tagline}</p>
       <h1 id="intro-heading" class="mt-3 font-display text-display text-ink">
@@ -58,7 +58,7 @@ import { resumeHref } from "../../data/resume";
         <span class="text-muted">{profile.availability}</span>
       </p>
     </div>
-    <div class="relative isolate order-first w-36 sm:w-44 lg:order-none lg:mt-10 lg:w-full">
+    <div class="relative isolate order-first w-40 sm:w-52 lg:order-none lg:mt-10 lg:w-full">
       <div
         aria-hidden="true"
         class="atmo-portrait pointer-events-none absolute -inset-10 -z-10 lg:-inset-y-14 xl:-inset-x-14"
@@ -66,8 +66,8 @@ import { resumeHref } from "../../data/resume";
       <Image
         src={portrait}
         alt={profile.portraitAlt}
-        width={280}
-        height={280}
+        width={320}
+        height={320}
         densities={[1, 2]}
         format="webp"
         loading="eager"
