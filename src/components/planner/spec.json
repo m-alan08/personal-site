@@ -1,0 +1,14 @@
+{
+  "field": { "width": 440, "height": 180 },
+  "controlHz": 15,
+  "bodyRadius": 15,
+  "maxSpeed": 34,
+  "turnRate": 3.2,
+  "pushDecay": 4.5,
+  "pushStrength": 150,
+  "goalRadius": 8,
+  "rays": { "count": 16, "range": 120 },
+  "goalScale": 220,
+  "velocityScale": 50,
+  "maxSteps": 450
+}

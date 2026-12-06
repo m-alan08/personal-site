@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PlannerFigure from "../../components/PlannerFigure.astro";
 import ProjectEntry from "../../components/ProjectEntry.astro";
 import { site } from "../../content/site";
 import { orderedProjects } from "../../data/projects";
@@ -28,7 +29,10 @@ const groups = [
   description={site.allProjectsDescription}
   wide
 >
-  <h1 class="text-h1 text-ink">{site.allProjects}</h1>
+  <div class="flex items-end justify-between gap-8">
+    <h1 class="text-h1 text-ink">{site.allProjects}</h1>
+    <PlannerFigure />
+  </div>
   {groups.map((group, groupIndex) => (
     <section
       aria-labelledby={`${group.id}-heading`}
