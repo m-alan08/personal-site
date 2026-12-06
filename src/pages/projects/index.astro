@@ -29,8 +29,10 @@ const groups = [
   description={site.allProjectsDescription}
   wide
 >
-  <div class="flex items-end justify-between gap-8">
-    <h1 class="text-h1 text-ink">{site.allProjects}</h1>
+  <div class="flex items-center justify-between gap-8 md:-mb-[4.4rem] md:pt-12">
+    <h1 class="text-[clamp(4.5rem,0.5rem+9vw,9.5rem)] leading-[0.95] text-ink">
+      {site.allProjects}
+    </h1>
     <PlannerFigure />
   </div>
   {groups.map((group, groupIndex) => (

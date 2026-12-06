@@ -12,9 +12,15 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
 ---
 
 <figure
-  class="hidden w-[22rem] shrink-0 md:-mt-11 md:block lg:w-[26rem]"
+  class="relative z-10 hidden w-[24rem] shrink-0 md:block lg:w-[30rem] xl:w-[34rem] 2xl:w-[38rem]"
   data-planner
 >
+  <figcaption class="absolute inset-x-0 bottom-full mb-2 text-center text-small text-muted">
+    <span class="block">{copy.hint}</span>
+    <span class="block" data-method="scripted" hidden>
+      {copy.scripted}
+    </span>
+  </figcaption>
   <div
     data-planner-stage
     data-model-base={localPath("models/planner-nav/")}
@@ -168,15 +174,6 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
       ></line>
     </svg>
   </div>
-  <figcaption class="mt-1 text-label text-muted">
-    <span class="block">{copy.hint}</span>
-    <span class="block" data-method="learned">
-      {copy.method}
-    </span>
-    <span class="block" data-method="scripted" hidden>
-      {copy.scripted}
-    </span>
-  </figcaption>
 </figure>
 
 <style>
