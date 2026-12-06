@@ -1,0 +1,18 @@
+{
+  "algorithm": "PPO (clipped surrogate, GAE)",
+  "seed": 7,
+  "environments": 64,
+  "rollout_steps": 256,
+  "total_steps": 10000000,
+  "epochs": 8,
+  "minibatches": 8,
+  "learning_rate": 0.0003,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "value_coef": 0.5,
+  "entropy_coef": 0.0,
+  "max_grad_norm": 0.5,
+  "hidden": 64,
+  "initial_log_std": -0.5
+}

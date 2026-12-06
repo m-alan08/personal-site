@@ -1,0 +1,210 @@
+{
+  "seeds": [
+    100000,
+    100199
+  ],
+  "families": {
+    "nominal": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 0.965,
+        "collision_rate": 0.365,
+        "contact_steps_per_episode": 8.08,
+        "steps_to_goal_mean": 106.53367875647669,
+        "seconds_to_goal_mean": 7.102245250431779,
+        "path_efficiency_mean": 0.9135831262226922
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 1.0,
+        "collision_rate": 0.34,
+        "contact_steps_per_episode": 3.83,
+        "steps_to_goal_mean": 105.535,
+        "seconds_to_goal_mean": 7.035666666666667,
+        "path_efficiency_mean": 0.9943485412052453
+      }
+    },
+    "events": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 0.98,
+        "collision_rate": 0.405,
+        "contact_steps_per_episode": 12.82,
+        "steps_to_goal_mean": 113.89795918367346,
+        "seconds_to_goal_mean": 7.593197278911564,
+        "path_efficiency_mean": null
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 1.0,
+        "collision_rate": 0.385,
+        "contact_steps_per_episode": 4.32,
+        "steps_to_goal_mean": 110.475,
+        "seconds_to_goal_mean": 7.364999999999999,
+        "path_efficiency_mean": null
+      }
+    },
+    "browser_layout": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 0.975,
+        "collision_rate": 0.835,
+        "contact_steps_per_episode": 16.36,
+        "steps_to_goal_mean": 154.0102564102564,
+        "seconds_to_goal_mean": 10.267350427350427,
+        "path_efficiency_mean": null
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 1.0,
+        "collision_rate": 0.775,
+        "contact_steps_per_episode": 10.465,
+        "steps_to_goal_mean": 130.525,
+        "seconds_to_goal_mean": 8.701666666666666,
+        "path_efficiency_mean": null
+      }
+    },
+    "four_boxes_unseen": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 0.93,
+        "collision_rate": 0.625,
+        "contact_steps_per_episode": 18.02,
+        "steps_to_goal_mean": 116.0752688172043,
+        "seconds_to_goal_mean": 7.738351254480287,
+        "path_efficiency_mean": 0.9098311971359486
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 0.99,
+        "collision_rate": 0.58,
+        "contact_steps_per_episode": 7.895,
+        "steps_to_goal_mean": 113.52525252525253,
+        "seconds_to_goal_mean": 7.568350168350168,
+        "path_efficiency_mean": 0.9914943497749561
+      }
+    }
+  },
+  "learned_failures": [
+    {
+      "family": "nominal",
+      "seed": 100060
+    },
+    {
+      "family": "nominal",
+      "seed": 100070
+    },
+    {
+      "family": "nominal",
+      "seed": 100074
+    },
+    {
+      "family": "nominal",
+      "seed": 100075
+    },
+    {
+      "family": "nominal",
+      "seed": 100092
+    },
+    {
+      "family": "nominal",
+      "seed": 100160
+    },
+    {
+      "family": "nominal",
+      "seed": 100161
+    },
+    {
+      "family": "events",
+      "seed": 100024
+    },
+    {
+      "family": "events",
+      "seed": 100075
+    },
+    {
+      "family": "events",
+      "seed": 100092
+    },
+    {
+      "family": "events",
+      "seed": 100125
+    },
+    {
+      "family": "browser_layout",
+      "seed": 100006
+    },
+    {
+      "family": "browser_layout",
+      "seed": 100076
+    },
+    {
+      "family": "browser_layout",
+      "seed": 100087
+    },
+    {
+      "family": "browser_layout",
+      "seed": 100134
+    },
+    {
+      "family": "browser_layout",
+      "seed": 100187
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100005
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100020
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100024
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100025
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100055
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100057
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100070
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100096
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100112
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100115
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100120
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100129
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100159
+    },
+    {
+      "family": "four_boxes_unseen",
+      "seed": 100172
+    }
+  ]
+}
