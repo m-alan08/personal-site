@@ -102,11 +102,15 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
             width={box.w}
             height={box.h}
             rx="6"
-            class="cursor-grab transition-colors duration-150 hover:stroke-muted in-data-dragging:cursor-grabbing"
+            class="cursor-grab touch-none transition-colors duration-150 hover:stroke-muted in-data-dragging:cursor-grabbing"
           />
         ))}
       </g>
-      <g data-target transform="translate(388 58)" class="cursor-grab">
+      <g
+        data-target
+        transform="translate(388 58)"
+        class="cursor-grab touch-none"
+      >
         <circle r="22" fill="transparent" />
         <circle
           data-pulse
