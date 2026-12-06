@@ -18,16 +18,18 @@ const { dataset } = Astro.props;
 <div class="rounded-xl border border-hairline bg-surface p-5 sm:p-6">
   <table class="w-full border-collapse text-left text-small tabular-nums">
     <caption class="mb-4 text-left text-muted">
-      <span class="text-eyebrow uppercase text-muted">{dataset.label}</span>
+      <span class="font-mono text-eyebrow uppercase text-muted">
+        {dataset.label}
+      </span>
       <span class="mt-1 block text-small">{explorerCopy.tableNote}</span>
     </caption>
     <thead>
-      <tr class="border-b border-line align-bottom text-muted">
-        <th scope="col" class="py-2 pr-3 font-medium">
+      <tr class="border-b border-line align-bottom font-mono text-label text-muted">
+        <th scope="col" class="py-2 pr-3 font-normal">
           {explorerCopy.bitsHeading}
         </th>
         {methods.map((method) => (
-          <th scope="col" class="py-2 pr-3 font-medium">
+          <th scope="col" class="py-2 pr-3 font-normal">
             <HyphenSafeText text={method.label} />
           </th>
         ))}
@@ -36,7 +38,7 @@ const { dataset } = Astro.props;
     <tbody>
       {bitWidths.map((bits) => (
         <tr class="border-b border-line">
-          <th scope="row" class="py-2 pr-3 font-mono font-medium text-muted">
+          <th scope="row" class="py-2 pr-3 font-mono text-label text-muted">
             {bits}
           </th>
           {methods.map((method) => {
@@ -51,10 +53,12 @@ const { dataset } = Astro.props;
               >
                 {measurement ? (
                   <>
-                    <span class="font-mono text-ink">
+                    <span class="font-mono text-label text-ink">
                       {formatMean(measurement)}
                     </span>{" "}
-                    <span class="text-muted">({seedRange(measurement)})</span>
+                    <span class="font-mono text-label text-muted">
+                      ({seedRange(measurement)})
+                    </span>
                   </>
                 ) : (
                   <span class="text-muted">{explorerLabels.notMeasured}</span>

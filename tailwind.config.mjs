@@ -1,70 +1,58 @@
-const sans = [
-  '"Instrument Serif"',
-  '"Instrument Serif Fallback"',
-  "ui-serif",
-  "Georgia",
-  "serif",
-];
-
-const display = [
-  '"Soria"',
-  '"Instrument Serif"',
-  '"Soria Fallback"',
-  "ui-serif",
-  "Georgia",
-  "serif",
-];
-
 export default {
   theme: {
     extend: {
-      maxWidth: { reading: "52ch" },
+      maxWidth: { reading: "var(--measure)" },
       fontFamily: {
-        sans,
-        display,
-        mono: [
-          '"Geist Mono Variable"',
-          '"Geist Mono Fallback"',
-          "ui-monospace",
-          "monospace",
-        ],
+        sans: ["var(--font-body)"],
+        display: ["var(--font-heading)"],
+        mono: ["var(--font-label)"],
       },
       fontSize: {
         display: [
-          "clamp(3.5rem, 2rem + 5vw, 5.75rem)",
-          { lineHeight: "0.95", letterSpacing: "0", fontWeight: "400" },
+          "var(--text-hero)",
+          {
+            lineHeight: "var(--leading-hero)",
+            letterSpacing: "var(--tracking-hero)",
+            fontWeight: "700",
+          },
         ],
         h1: [
-          "clamp(2.75rem, 2.1rem + 2.2vw, 3.5rem)",
-          { lineHeight: "1.05", letterSpacing: "0", fontWeight: "400" },
-        ],
-        h2: [
-          "clamp(2rem, 1.6rem + 1.2vw, 2.625rem)",
-          { lineHeight: "1.1", letterSpacing: "0", fontWeight: "400" },
-        ],
-        h3: [
-          "1.5rem",
-          { lineHeight: "1.25", letterSpacing: "0", fontWeight: "400" },
-        ],
-        body: ["var(--text-body)", { lineHeight: "1.65", fontWeight: "400" }],
-        small: ["1rem", { lineHeight: "1.5" }],
-        copy: ["1rem", { lineHeight: "1.75" }],
-        "copy-lg": ["1.0625rem", { lineHeight: "1.75" }],
-        sm: ["1rem", { lineHeight: "1.5" }],
-        label: [
-          "0.875rem",
+          "var(--text-hero)",
           {
-            lineHeight: "1.125rem",
-            letterSpacing: "0.01em",
+            lineHeight: "var(--leading-hero)",
+            letterSpacing: "var(--tracking-hero)",
+            fontWeight: "700",
+          },
+        ],
+        h2: ["var(--text-heading)", { lineHeight: "var(--leading-heading)" }],
+        h3: ["var(--text-heading)", { lineHeight: "var(--leading-heading)" }],
+        body: ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
+        small: ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
+        copy: ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
+        "copy-lg": ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
+        sm: ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
+        label: [
+          "var(--text-label)",
+          {
+            lineHeight: "var(--leading-label)",
+            letterSpacing: "var(--tracking-label)",
             fontWeight: "400",
           },
         ],
         eyebrow: [
-          "0.8125rem",
+          "var(--text-label)",
           {
-            lineHeight: "1.125rem",
-            letterSpacing: "0.08em",
+            lineHeight: "var(--leading-label)",
+            letterSpacing: "var(--tracking-label)",
             fontWeight: "400",
+          },
+        ],
+        "projects-title": [
+          "var(--text-projects-title)",
+          {
+            lineHeight: "var(--leading-projects-title)",
+            letterSpacing: "var(--tracking-hero)",
+            fontWeight: "700",
           },
         ],
       },

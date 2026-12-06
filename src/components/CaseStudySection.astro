@@ -52,7 +52,10 @@ const layout = scene
     ]}
   >
     <div class:list={["min-w-0", layout === "split" && "contents lg:block"]}>
-      <p aria-hidden="true" class="text-label tabular-nums text-muted">
+      <p
+        aria-hidden="true"
+        class="font-mono text-label tabular-nums text-muted"
+      >
         {String(number).padStart(2, "0")}
       </p>
       <h2 id={`${id}-heading`} class="mt-2 text-h2 text-ink">

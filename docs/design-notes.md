@@ -14,27 +14,31 @@ Dark only. There is no light mode. Print styles switch to black on white.
 
 ## Fonts
 
-- Soria (`font-display`) for every `h1`, `h2` and `h3` and the header wordmark. Self-hosted from `src/assets/fonts/Soria.woff2` (SIL Open Font License), preloaded, `font-display: swap`. It has one weight and no hyphen, percent sign, middle dot or brackets, so those characters fall back to Instrument Serif.
-- Instrument Serif (`font-sans`) for all other text. Self-hosted from `@fontsource/instrument-serif`, Latin subset, preloaded, `font-display: swap`. It has one weight, so `font-synthesis: none` keeps text from being faux bolded and weight classes render at 400.
-- Geist Mono (`font-mono`) only for genuinely technical text: data tables, numeric readouts and source URLs. Labels, tags, captions, chart axes and metrics use Instrument Serif with `tabular-nums` where digits need to line up. Self-hosted from `@fontsource-variable/geist-mono`, Latin subset, `font-display: swap`, not preloaded. The browser only downloads it on pages that use `font-mono`.
-- Size-adjusted fallbacks (`Soria Fallback`, `Instrument Serif Fallback`, `Geist Mono Fallback`) keep text from shifting while the fonts load.
-- No italic face ships. `font-synthesis: none` keeps text upright, so do not rely on `italic` for emphasis.
-- Three font families, chosen by Alan. No third-party font hosts.
+- Bricolage Grotesque (`font-display`) for every heading, the header wordmark and big result numbers: weight 700 for the hero name, page titles and result numbers, 600 for section headings. Self-hosted from `@fontsource/bricolage-grotesque`, Latin subset, `font-display: swap`. The 700 file is the only preloaded font.
+- Inter (`font-sans`) for all body text at weight 400, and 500 for emphasis only (buttons, table headers, `strong`). Self-hosted from `@fontsource/inter`, Latin subset, `font-display: swap`.
+- JetBrains Mono (`font-mono`) at weight 400 for small labels, dates, tags, navigation, chart axes and data values. Self-hosted from `@fontsource/jetbrains-mono`, Latin subset, `font-display: swap`.
+- No other families or weights ship. `font-synthesis: none` stops the browser from faking a weight that is not loaded.
+- Size-adjusted fallbacks (`Bricolage Grotesque Fallback` on Arial Bold, `Inter Fallback` on Arial, `JetBrains Mono Fallback` on Courier New) keep text from shifting while the fonts load. The Inter values are matched to the width of the home page text.
+- No italic face ships, so do not rely on `italic` for emphasis.
+- The share images in `src/pages/og/` still render with Soria, Instrument Serif and Geist Mono from `src/assets/fonts/`.
 
 ## Type scale
 
-| Token          | Use                          | Size                   | Line height | Tracking | Weight  |
-| -------------- | ---------------------------- | ---------------------- | ----------- | -------- | ------- |
-| `text-display` | Name and hero statement      | 56px to 92px, fluid    | 0.95        | 0        | 400     |
-| `text-h1`      | Page titles                  | 44px to 56px, fluid    | 1.05        | 0        | 400     |
-| `text-h2`      | Section headings             | 32px to 42px, fluid    | 1.1         | 0        | 400     |
-| `text-h3`      | Entry headings               | 24px                   | 1.25        | 0        | 400     |
-| `text-body`    | Body copy                    | 18px, 19px from 1024px | 1.65        | normal   | 400     |
-| `text-small`   | Secondary copy and metadata  | 16px                   | 1.5         | normal   | inherit |
-| `text-label`   | Tags, chips and chart labels | 14px                   | 18px        | 0.01em   | 400     |
-| `text-eyebrow` | Uppercase labels and kickers | 13px                   | 18px        | 0.08em   | 400     |
+The scale is defined once as CSS variables at the top of `src/styles/global.css`, and the Tailwind tokens below read those variables.
 
-The page body uses the `text-body` size by default. Body text never drops below 18px. Tailwind `text-sm` is raised to 16px to match `text-small`.
+| Variable                | Tokens                                 | Size                                  | Line height | Tracking |
+| ----------------------- | -------------------------------------- | ------------------------------------- | ----------- | -------- |
+| `--text-hero`           | `text-display`, `text-h1`              | `clamp(2.5rem, 6vw, 4.5rem)`          | 1.1         | -0.02em  |
+| `--text-heading`        | `text-h2`, `text-h3`                   | `clamp(1.5rem, 3vw, 2.25rem)`         | 1.2         | normal   |
+| `--text-body`           | `text-body`, `text-small`, `text-copy` | 1.0625rem (17px)                      | 1.65        | normal   |
+| `--text-label`          | `text-label`, `text-eyebrow`           | 0.8125rem (13px)                      | 1.25rem     | 0.04em   |
+| `--text-projects-title` | `text-projects-title`                  | `clamp(4.5rem, 0.5rem + 9vw, 9.5rem)` | 0.95        | -0.02em  |
+
+`--measure` sets the reading width (`max-w-reading`) to 65ch. Uppercase is used only on labels. `--text-projects-title` keeps the large Projects page heading at the size Alan chose beside the navigation figure.
+
+## Corners and motion
+
+Buttons and cards use a 12px radius (`rounded-xl`). Links and buttons change color on hover over 150ms, and links use the accent color for their underline and hover state.
 
 ## Color
 

@@ -14,7 +14,7 @@ const { title, detail, tone = "plain" } = Astro.props;
     tone === "adaptive" ? "border-accent/60" : "border-line",
   ]}
 >
-  <p class="m-0 font-semibold leading-snug text-ink">
+  <p class="m-0 font-medium leading-snug text-ink">
     <HyphenSafeText text={title} />
   </p>
   {detail && (

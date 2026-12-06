@@ -17,7 +17,7 @@ const limitation = projects.find((project) => project.slug === "quantrl-fetch")
   ?.limitations[0];
 const source = datasets[0].source;
 const lastIndex = bitWidths.length - 1;
-const legend = "text-label uppercase text-muted";
+const legend = "font-mono text-label uppercase text-muted";
 ---
 
 <div data-explorer>
@@ -71,7 +71,7 @@ const legend = "text-label uppercase text-muted";
             <p class={legend}>{explorerCopy.successLabel}</p>
             <p
               data-explorer-value
-              class="mt-3 text-display tabular-nums text-accent"
+              class="mt-3 font-display text-display tabular-nums text-accent"
             ></p>
             <p data-explorer-seeds class="mt-3 min-h-6 text-muted"></p>
             <div aria-hidden="true" class="mt-5 h-1.5 rounded-full bg-line">

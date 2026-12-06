@@ -15,10 +15,10 @@ const outcomes = {
 >
   {farcProgression.map((step) => (
     <li class="border-l border-line pl-5">
-      <p class="m-0 text-label uppercase text-muted">
+      <p class="m-0 font-mono text-label uppercase text-muted">
         {outcomes[step.outcome]}
       </p>
-      <p class="m-0 mt-1 font-semibold text-ink">
+      <p class="m-0 mt-1 font-medium text-ink">
         <HyphenSafeText text={step.title} />
       </p>
       <p class="m-0 mt-1 text-muted">
