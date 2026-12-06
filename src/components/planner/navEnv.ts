@@ -169,8 +169,20 @@ export function push(state: NavState, angle: number) {
   state.py += Math.sin(angle) * spec.pushStrength;
 }
 
-export function reachableGoal(goal: Point, boxes: Box[]): Point {
-  const margin = radius + 3;
+const goalMargin = radius + 3;
+
+function clearOfBlocks(p: Point, boxes: Box[]) {
+  return (
+    p.x >= goalMargin - 1e-6 &&
+    p.x <= width - goalMargin + 1e-6 &&
+    p.y >= goalMargin - 1e-6 &&
+    p.y <= height - goalMargin + 1e-6 &&
+    boxes.every((box) => boxDistance(p.x, p.y, box) >= goalMargin - 1e-6)
+  );
+}
+
+function projectGoal(goal: Point, boxes: Box[]): Point {
+  const margin = goalMargin;
   const p = { ...goal };
   for (let pass = 0; pass < 3; pass += 1) {
     p.x = clip(p.x, margin, width - margin);
@@ -201,4 +213,31 @@ export function reachableGoal(goal: Point, boxes: Box[]): Point {
     }
   }
   return p;
+}
+
+export function reachableGoal(goal: Point, boxes: Box[]): Point {
+  const projected = projectGoal(goal, boxes);
+  if (clearOfBlocks(projected, boxes)) return projected;
+  const x = clip(goal.x, goalMargin, width - goalMargin);
+  const y = clip(goal.y, goalMargin, height - goalMargin);
+  const candidates: Point[] = boxes.flatMap((box) => [
+    { x: box.x - goalMargin, y },
+    { x: box.x + box.w + goalMargin, y },
+    { x, y: box.y - goalMargin },
+    { x, y: box.y + box.h + goalMargin },
+  ]);
+  for (let cx = goalMargin; cx <= width - goalMargin; cx += 5)
+    for (let cy = goalMargin; cy <= height - goalMargin; cy += 5)
+      candidates.push({ x: cx, y: cy });
+  let best = projected;
+  let bestDistance = Infinity;
+  for (const candidate of candidates) {
+    if (!clearOfBlocks(candidate, boxes)) continue;
+    const distance = Math.hypot(candidate.x - goal.x, candidate.y - goal.y);
+    if (distance < bestDistance) {
+      best = candidate;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }

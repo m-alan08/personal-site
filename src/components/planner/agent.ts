@@ -32,6 +32,8 @@ export interface Footprint extends Point {
   age: number;
 }
 
+const idleReach = 2.2;
+
 const ease = (t: number) => t * t * (3 - 2 * t);
 
 export class Agent {
@@ -67,7 +69,7 @@ export class Agent {
     return (
       this.footprints.length > 0 ||
       this.feet.some((foot) => foot.swing) ||
-      this.untidy() > 1.5
+      this.untidy() > idleReach + 0.1
     );
   }
 
@@ -125,7 +127,7 @@ export class Agent {
     });
     if (this.feet.some((foot) => foot.swing)) return;
     const moving = Math.hypot(this.velocity.x, this.velocity.y) > 2;
-    const threshold = quick ? 3 : moving ? 6 : 2.2;
+    const threshold = quick ? 3 : moving ? 6 : idleReach;
     const errors = this.feet.map((foot, index) =>
       Math.hypot(foot.x - targets[index].x, foot.y - targets[index].y),
     );

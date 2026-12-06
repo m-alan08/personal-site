@@ -322,11 +322,14 @@ class NavEnv(gym.Env):
         if box_distance(self.goal[0], self.goal[1], candidate[index]) < RADIUS + 3:
             return
         field = GeodesicField(self.goal, candidate)
-        separate(self.state, candidate)
-        if field.distance((self.state["x"], self.state["y"])) < math.inf:
+        state = dict(self.state)
+        separate(state, candidate)
+        distance = field.distance((state["x"], state["y"]))
+        if distance < math.inf:
+            self.state = state
             self.boxes = candidate
             self.field = field
-            self.previous = field.distance((self.state["x"], self.state["y"]))
+            self.previous = distance
 
     def step(self, action):
         draws = self.rng.random(4)

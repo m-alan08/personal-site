@@ -1,3 +1,4 @@
+import { plannerCopy } from "../../content/planner";
 import { Agent } from "./agent";
 import {
   advance,
@@ -60,6 +61,8 @@ export function mountFigure(stage: HTMLElement, base: string) {
   const route = pick<SVGPathElement>(svg, "[data-route]");
   const target = pick<SVGGElement>(svg, "[data-target]");
   const pulse = pick<SVGCircleElement>(svg, "[data-pulse]");
+  const ring = pick<SVGCircleElement>(svg, "[data-target-ring]");
+  const status = stage.parentElement?.querySelector("[data-planner-status]");
   const impulse = pick<SVGLineElement>(svg, "[data-impulse]");
   const printsLayer = pick<SVGGElement>(svg, "[data-prints]");
   const legsLayer = pick<SVGGElement>(svg, "[data-legs]");
@@ -105,6 +108,8 @@ export function mountFigure(stage: HTMLElement, base: string) {
 
   let arrived = false;
   let previewAge = Infinity;
+  let selected = -1;
+  let showSelection = false;
 
   const pushing = () => Math.hypot(state.px, state.py) > 3;
 
@@ -152,6 +157,10 @@ export function mountFigure(stage: HTMLElement, base: string) {
       zoneNodes[index].setAttribute("x", fixed(box.x - clearance));
       zoneNodes[index].setAttribute("y", fixed(box.y - clearance));
     });
+    boxNodes.forEach((node, index) =>
+      node.classList.toggle("stroke-ink", showSelection && selected === index),
+    );
+    ring.setAttribute("opacity", showSelection && selected < 0 ? "1" : "0");
     target.style.opacity = blocked(goal, boxes) ? "0.45" : "1";
     target.setAttribute(
       "transform",
@@ -319,9 +328,35 @@ export function mountFigure(stage: HTMLElement, base: string) {
     wake();
   };
 
+  const hideSelection = () => {
+    showSelection = false;
+    drawBoxes();
+  };
+
+  const select = (index: number) => {
+    selected = index;
+    showSelection = true;
+    if (status)
+      status.textContent =
+        index < 0
+          ? plannerCopy.targetSelected
+          : plannerCopy.blockSelected.replace("{n}", String(index + 1));
+    drawBoxes();
+  };
+
+  const moveBox = (index: number, x: number, y: number) => {
+    const box = boxes[index];
+    box.x = Math.max(0, Math.min(field.width - box.w, x));
+    box.y = Math.max(0, Math.min(field.height - box.h, y));
+    preview();
+  };
+
+  stage.addEventListener("blur", hideSelection);
+
   stage.addEventListener("pointerdown", (event) => {
     const p = toField(event);
     engaged = true;
+    if (showSelection) hideSelection();
     const onTarget = Math.hypot(p.x - goal.x, p.y - goal.y) < 20;
     const onAgent = !onTarget && Math.hypot(p.x - state.x, p.y - state.y) < 22;
     const boxIndex =
@@ -362,12 +397,7 @@ export function mountFigure(stage: HTMLElement, base: string) {
     if (!dragging) return;
     const p = toField(event);
     if (dragging.kind === "goal") clampGoal(p);
-    else {
-      const box = boxes[dragging.index];
-      box.x = Math.max(0, Math.min(field.width - box.w, p.x - dragging.dx));
-      box.y = Math.max(0, Math.min(field.height - box.h, p.y - dragging.dy));
-      preview();
-    }
+    else moveBox(dragging.index, p.x - dragging.dx, p.y - dragging.dy);
     wake();
   });
 
@@ -397,9 +427,17 @@ export function mountFigure(stage: HTMLElement, base: string) {
       ArrowDown: { x: 0, y: 12 },
     };
     const move = moves[event.key];
-    if (move) {
+    if (event.key === "Enter") {
       event.preventDefault();
-      clampGoal({ x: goal.x + move.x, y: goal.y + move.y });
+      select(selected + 1 < boxes.length ? selected + 1 : -1);
+    } else if (move) {
+      event.preventDefault();
+      if (!showSelection) select(selected);
+      if (selected < 0) clampGoal({ x: goal.x + move.x, y: goal.y + move.y });
+      else {
+        const box = boxes[selected];
+        moveBox(selected, box.x + move.x, box.y + move.y);
+      }
       wake();
     } else if (event.key === " ") {
       event.preventDefault();
