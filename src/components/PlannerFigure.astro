@@ -17,9 +17,6 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
 >
   <figcaption class="absolute inset-x-0 bottom-full mb-2 text-label text-muted">
     <span class="block">{copy.hint}</span>
-    <span class="block" data-method="learned">
-      {copy.method}
-    </span>
     <span class="block" data-method="scripted" hidden>
       {copy.scripted}
     </span>
