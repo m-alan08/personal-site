@@ -36,8 +36,8 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
       aria-hidden="true"
     >
       <defs>
-        <radialGradient id="planner-fade" cx="50%" cy="50%" r="60%">
-          <stop offset="55%" stop-color="#fff" />
+        <radialGradient id="planner-fade" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#fff" />
           <stop offset="100%" stop-color="#000" />
         </radialGradient>
         <mask id="planner-mask">
@@ -71,6 +71,7 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
         fill="none"
         stroke-width="1.5"
         stroke-dasharray="4 5"
+        opacity="0.5"
       >
         {boxes.map((box) => (
           <rect
