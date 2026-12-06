@@ -12,7 +12,7 @@ interface Props {
   enhanceImages: boolean;
 }
 const { project, badges, enhanceImages } = Astro.props;
-const kindOrder = ["repository", "demo", "writeup", "source"];
+const kindOrder = ["website", "repository", "demo", "writeup", "source"];
 const kindRank = (href: string) => {
   const kind = project.links?.find((link) => link.href === href)?.kind;
   return kind ? kindOrder.indexOf(kind) : kindOrder.length;

@@ -197,7 +197,7 @@ export function mountFigure(stage: HTMLElement, base: string) {
       if (!print) return node.setAttribute("opacity", "0");
       node.setAttribute("cx", fixed(print.x));
       node.setAttribute("cy", fixed(print.y));
-      node.setAttribute("opacity", (0.7 * (1 - print.age / 3.2)).toFixed(2));
+      node.setAttribute("opacity", (0.4 * (1 - print.age / 3.2)).toFixed(2));
     });
   };
 

@@ -9,10 +9,14 @@ interface Props {
 }
 const { project, caseStudy = true } = Astro.props;
 const linkOrder = ["repository", "demo"];
-const external = (project.links ?? [])
-  .filter((link) => linkOrder.includes(link.kind))
-  .sort((a, b) => linkOrder.indexOf(a.kind) - linkOrder.indexOf(b.kind))
-  .slice(0, 1);
+const links = project.links ?? [];
+const external = [
+  ...links.filter((link) => link.kind === "website"),
+  ...links
+    .filter((link) => linkOrder.includes(link.kind))
+    .sort((a, b) => linkOrder.indexOf(a.kind) - linkOrder.indexOf(b.kind))
+    .slice(0, 1),
+];
 ---
 
 <ul class="relative z-10 m-0 flex list-none flex-wrap gap-2 p-0" role="list">

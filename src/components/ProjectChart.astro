@@ -20,6 +20,7 @@ const path = (values: number[]) =>
   values
     .map((value, index) => `${index ? "L" : "M"}${x(index)} ${y(value)}`)
     .join(" ");
+const drawDelay = (index: number) => 250 + index * 220;
 const valueAt = (values: number[]) => values[highlightIndex] ?? 0;
 const endLabels = [...ordered]
   .sort((a, b) => valueAt(b.values) - valueAt(a.values))
@@ -29,7 +30,7 @@ const endLabels = [...ordered]
   }));
 ---
 
-<figure class="m-0 min-w-0">
+<figure class="m-0 min-w-0" data-reveal>
   <ChartPanel
     label={chart.yLabel}
     caption={`${chart.caption}. ${chart.xLabel} on the x axis; the dashed line marks ${chart.highlight.label}.`}
@@ -70,9 +71,13 @@ const endLabels = [...ordered]
               stroke-opacity="0.25"
               stroke-dasharray="2 4"
               vector-effect="non-scaling-stroke"
+              data-fade
+              style={{ "--d": `${drawDelay(ordered.length)}ms` }}
             />
-            {ordered.map((series) => (
+            {ordered.map((series, index) => (
               <path
+                data-draw
+                style={{ "--d": `${drawDelay(index)}ms` }}
                 d={path(series.values)}
                 fill="none"
                 stroke={
@@ -100,6 +105,8 @@ const endLabels = [...ordered]
         >
           {endLabels.map(({ series, text }) => (
             <li
+              data-fade
+              style={{ "--d": `${drawDelay(ordered.length) + 900}ms` }}
               class:list={[
                 "whitespace-nowrap tabular-nums",
                 isHighlight(series.label) ? "text-accent" : "text-ink/75",
