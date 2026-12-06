@@ -49,9 +49,9 @@
         "episodes": 200,
         "success_rate": 1.0,
         "collision_rate": 0.81,
-        "contact_steps_per_episode": 21.085,
-        "steps_to_goal_mean": 143.185,
-        "seconds_to_goal_mean": 9.545666666666667,
+        "contact_steps_per_episode": 21.06,
+        "steps_to_goal_mean": 143.235,
+        "seconds_to_goal_mean": 9.549000000000001,
         "path_efficiency_mean": null
       },
       "scripted": {

@@ -47,7 +47,7 @@ PPO with a clipped surrogate and GAE, in `train.py`. PPO was chosen because the 
 | Critic                   | separate, same shape with one output    |
 | Initial log standard dev | -0.5, state independent                 |
 
-Training took 13 minutes on an Apple M5 MacBook Pro CPU with 4 threads. `runs/ppo-seed7/` holds the config, the per-iteration log and the checkpoint.
+Training took 13 minutes on an Apple M5 MacBook Pro CPU with 4 threads. `runs/ppo-seed7/` holds the config, the per-iteration log and the checkpoint. The checkpoint was trained before a fix to rejected block moves, which used to displace the robot even when the move was refused. Retraining with the current environment will not reproduce it exactly. Re-evaluating it after the fix changed only the browser_layout learned results, by less than the rounding in the table below.
 
 ## Evaluation
 
