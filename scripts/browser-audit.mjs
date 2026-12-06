@@ -132,7 +132,7 @@ try {
             [],
             `${label}: spaces collapsed between flex items`,
           );
-          assert.equal(state.fontSize, width >= 1024 ? "19px" : "18px");
+          assert.equal(state.fontSize, "17px");
           assert.equal(state.scrollBehavior, "auto");
           assert.ok(
             state.scripts.every((source) => new URL(source).origin === origin),

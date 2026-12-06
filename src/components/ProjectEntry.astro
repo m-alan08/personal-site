@@ -51,7 +51,7 @@ const evidence = highlight
         <HyphenSafeText text={project.title} />
       </a>
     </h3>
-    <p class="m-0 text-label uppercase text-muted">
+    <p class="m-0 font-mono text-label uppercase text-muted">
       {project.progress && (
         <span class="text-accent">{project.progress} · </span>
       )}
@@ -62,7 +62,9 @@ const evidence = highlight
     </p>
     {evidence && (
       <p class="m-0 max-w-reading text-ink">
-        <span class="text-label uppercase text-muted">{evidence.label}: </span>
+        <span class="font-mono text-label uppercase text-muted">
+          {evidence.label}:{" "}
+        </span>
         <HyphenSafeText text={evidence.text} />
       </p>
     )}

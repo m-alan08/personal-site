@@ -10,11 +10,11 @@ const { title, detail, tone = "plain" } = Astro.props;
 
 <div
   class:list={[
-    "rounded-md border px-4 py-3",
+    "rounded-xl border px-4 py-3",
     tone === "adaptive" ? "border-accent/60" : "border-line",
   ]}
 >
-  <p class="m-0 font-semibold leading-snug text-ink">
+  <p class="m-0 font-medium leading-snug text-ink">
     <HyphenSafeText text={title} />
   </p>
   {detail && (

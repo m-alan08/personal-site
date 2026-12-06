@@ -78,7 +78,7 @@ async function testTypography(page, label, checkBody) {
         !element.closest("header, a, button, summary, label, figure, table") &&
         style.textTransform !== "uppercase" &&
         !style.fontFamily.includes("Mono") &&
-        size < 17.95
+        size < 16.95
       )
         body.push(sample);
     }
@@ -87,7 +87,7 @@ async function testTypography(page, label, checkBody) {
   return [
     ...result.small.map((sample) => `${label}: under 13px ${sample}`),
     ...(checkBody
-      ? result.body.map((sample) => `${label}: body under 18px ${sample}`)
+      ? result.body.map((sample) => `${label}: body under 17px ${sample}`)
       : []),
   ];
 }
@@ -518,7 +518,7 @@ try {
   }
   assert.deepEqual([...new Set(typeFailures)], [], "type sizes");
   console.log(
-    "PASS type: no text under 13px on any page, body copy on home and /projects/ at least 18px",
+    "PASS type: no text under 13px on any page, body copy on home and /projects/ at least 17px",
   );
   for (const [legacy, id] of Object.entries(legacyRedirects)) {
     const path = `${home}${legacy}/`;

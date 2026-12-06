@@ -13,7 +13,7 @@ const { scene, project } = Astro.props;
 ---
 
 <div class="[&>*:not(p)]:mt-3! [&_h3]:text-h3">
-  <p class="text-label uppercase text-muted">{scene.tag}</p>
+  <p class="font-mono text-label uppercase text-muted">{scene.tag}</p>
   {scene.kind === "video" && (
     <LoopVideo clip={scene.clip} caption={scene.caption} />
   )}

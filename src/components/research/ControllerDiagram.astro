@@ -12,7 +12,7 @@ import DownArrow from "./DownArrow.astro";
   </p>
   <div role="img" aria-label={farcCopy.architectureAlt} class="mt-6">
     <div aria-hidden="true">
-      <div class="rounded-lg border border-line bg-canvas/60 p-4 sm:p-5">
+      <div class="rounded-xl border border-line bg-canvas/60 p-4 sm:p-5">
         <p class="m-0 mb-4 font-mono text-label text-muted">
           Controller: sees observation, goal and its own past commands
         </p>
@@ -40,7 +40,7 @@ import DownArrow from "./DownArrow.astro";
         />
         <DownArrow />
         <div class="grid gap-3 sm:grid-cols-2">
-          <div class="rounded-lg border border-dashed border-control p-3">
+          <div class="rounded-xl border border-dashed border-control p-3">
             <p class="m-0 mb-2 font-mono text-label text-muted">If reliable</p>
             <DiagramNode
               tone="frozen"
@@ -53,7 +53,7 @@ import DownArrow from "./DownArrow.astro";
               detail="Predicted state the next command will meet"
             />
           </div>
-          <div class="rounded-lg border border-dashed border-control p-3">
+          <div class="rounded-xl border border-dashed border-control p-3">
             <p class="m-0 mb-2 font-mono text-label text-muted">
               If suspended or unreliable
             </p>
@@ -76,7 +76,7 @@ import DownArrow from "./DownArrow.astro";
         />
       </div>
       <DownArrow />
-      <div class="rounded-lg border border-dashed border-control p-4 sm:p-5">
+      <div class="rounded-xl border border-dashed border-control p-4 sm:p-5">
         <p class="m-0 mb-4 font-mono text-label text-muted">
           Evaluator only: hidden from the controller
         </p>

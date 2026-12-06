@@ -1,0 +1,215 @@
+{
+  "total": {
+    "Inter": 32693,
+    "Bricolage Grotesque 96pt ExtraBold SemiBold": 1545,
+    "JetBrains Mono": 7195,
+    "Bricolage Grotesque 96pt ExtraBold": 263,
+    "Inter Medium": 1691
+  },
+  "weights": [
+    "Bricolage Grotesque 600",
+    "Bricolage Grotesque 700",
+    "Inter 400",
+    "Inter 500",
+    "JetBrains Mono 400"
+  ],
+  "pages": [
+    {
+      "path": "/personal-site/",
+      "renderedGlyphsByFamily": {
+        "Inter": 2331,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 74,
+        "JetBrains Mono": 199,
+        "Bricolage Grotesque 96pt ExtraBold": 12
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 700",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/projects/",
+      "renderedGlyphsByFamily": {
+        "Inter": 5931,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 226,
+        "JetBrains Mono": 878,
+        "Bricolage Grotesque 96pt ExtraBold": 8,
+        "Inter Medium": 715
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/projects/failure-aware-robot-control/",
+      "renderedGlyphsByFamily": {
+        "Inter": 10783,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 433,
+        "JetBrains Mono": 3146,
+        "Bricolage Grotesque 96pt ExtraBold": 49,
+        "Inter Medium": 662
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/projects/quantrl-fetch/",
+      "renderedGlyphsByFamily": {
+        "Inter": 2990,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 148,
+        "JetBrains Mono": 1612,
+        "Bricolage Grotesque 96pt ExtraBold": 65,
+        "Inter Medium": 47
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/projects/ari-ai/",
+      "renderedGlyphsByFamily": {
+        "Inter": 2222,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 225,
+        "JetBrains Mono": 365,
+        "Bricolage Grotesque 96pt ExtraBold": 10,
+        "Inter Medium": 17
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/projects/armlab/",
+      "renderedGlyphsByFamily": {
+        "Inter": 2758,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 126,
+        "JetBrains Mono": 285,
+        "Bricolage Grotesque 96pt ExtraBold": 51
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/projects/vla-finetuning-scaling/",
+      "renderedGlyphsByFamily": {
+        "Inter": 1264,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 72,
+        "JetBrains Mono": 149,
+        "Bricolage Grotesque 96pt ExtraBold": 34,
+        "Inter Medium": 10
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/projects/constellation/",
+      "renderedGlyphsByFamily": {
+        "Inter": 3425,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 203,
+        "JetBrains Mono": 501,
+        "Bricolage Grotesque 96pt ExtraBold": 13,
+        "Inter Medium": 14
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/writing/",
+      "renderedGlyphsByFamily": {
+        "Inter": 666,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 19,
+        "JetBrains Mono": 38,
+        "Bricolage Grotesque 96pt ExtraBold": 7,
+        "Inter Medium": 200
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    },
+    {
+      "path": "/personal-site/404.html",
+      "renderedGlyphsByFamily": {
+        "Inter": 323,
+        "Bricolage Grotesque 96pt ExtraBold SemiBold": 19,
+        "JetBrains Mono": 22,
+        "Bricolage Grotesque 96pt ExtraBold": 14,
+        "Inter Medium": 26
+      },
+      "loadedFontFaces": [
+        "Bricolage Grotesque 700",
+        "Bricolage Grotesque 600",
+        "Inter 400",
+        "Inter 500",
+        "JetBrains Mono 400",
+        "Bricolage Grotesque Fallback 600",
+        "Inter Fallback 400 500",
+        "JetBrains Mono Fallback 400"
+      ]
+    }
+  ]
+}

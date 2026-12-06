@@ -42,10 +42,10 @@ const hasMedia = Boolean(project.preview || project.image);
         </li>
       ))}
     </ul>
-    <h1 class="mt-6 text-balance text-h1 text-ink">
+    <h1 class="mt-6 text-balance text-h1 text-ink max-sm:[&_.whitespace-nowrap]:whitespace-normal">
       <HyphenSafeText text={project.title} />
     </h1>
-    <p class="mt-5 max-w-reading text-h3 font-normal text-muted">
+    <p class="mt-5 max-w-reading text-body text-muted">
       <HyphenSafeText text={project.summary} />
     </p>
     {links.length > 0 && (
@@ -60,7 +60,7 @@ const hasMedia = Boolean(project.preview || project.image);
               href={link.href}
               {...newTabAttrs(link.href)}
               class:list={[
-                "inline-flex min-h-11 items-center rounded-md border px-5 text-small font-medium transition-colors duration-150 motion-reduce:transition-none",
+                "inline-flex min-h-11 items-center rounded-xl border px-5 text-small font-medium transition-colors duration-150 motion-reduce:transition-none",
                 index === 0
                   ? "border-ink bg-ink text-canvas hover:border-accent hover:bg-accent"
                   : "border-control text-ink hover:border-ink hover:text-accent",

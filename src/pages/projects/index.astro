@@ -30,9 +30,7 @@ const groups = [
   wide
 >
   <div class="flex items-center justify-between gap-8 md:-mb-[4.4rem] md:pt-12">
-    <h1 class="text-[clamp(4.5rem,0.5rem+9vw,9.5rem)] leading-[0.95] text-ink">
-      {site.allProjects}
-    </h1>
+    <h1 class="text-projects-title text-ink">{site.allProjects}</h1>
     <PlannerFigure />
   </div>
   {groups.map((group, groupIndex) => (
@@ -43,7 +41,7 @@ const groups = [
     >
       <h2
         id={`${group.id}-heading`}
-        class="border-b border-line pb-3 text-eyebrow uppercase text-muted"
+        class="border-b border-line pb-3 font-mono text-eyebrow uppercase text-muted"
       >
         {group.title}
       </h2>
