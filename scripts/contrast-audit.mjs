@@ -1,13 +1,15 @@
 import { chromium } from "playwright-core";
 import sharp from "sharp";
 import { browserOptions } from "./test-server.mjs";
+import { siteBase } from "../src/data/hosting.ts";
 
 const origin = process.env.QA_ORIGIN || "http://127.0.0.1:4322";
 const scanHeight = 1400;
+const base = siteBase.replace(/\/$/, "");
 const pages = [
-  "/personal-site/",
-  "/personal-site/projects/",
-  "/personal-site/projects/quantrl-fetch/",
+  `${base}/`,
+  `${base}/projects/`,
+  `${base}/projects/quantrl-fetch/`,
 ];
 const widths = [390, 1440];
 const minimum = 4.5;
