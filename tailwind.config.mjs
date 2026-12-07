@@ -72,6 +72,7 @@ export default {
         hairline: "var(--hairline)",
         control: "var(--control)",
         accent: "var(--accent)",
+        underline: "var(--underline)",
         glow: "rgb(var(--glow) / <alpha-value>)",
         "chart-blue": "var(--chart-blue)",
         "chart-gold": "var(--chart-gold)",

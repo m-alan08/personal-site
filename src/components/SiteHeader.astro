@@ -5,7 +5,7 @@ import { activeNavigation, navigation } from "../data/navigation";
 import ArrowIcon from "./ArrowIcon.astro";
 const active = activeNavigation(Astro.url.pathname);
 const linkClass =
-  "inline-flex min-h-11 min-w-11 items-center justify-center px-3 font-mono text-label text-muted decoration-accent decoration-2 underline-offset-8 transition-colors duration-150 hover:text-accent motion-reduce:transition-none aria-[current]:text-ink aria-[current]:underline";
+  "inline-flex min-h-11 min-w-11 items-center justify-center px-3 font-mono text-label text-muted decoration-underline decoration-2 underline-offset-8 transition-colors duration-150 hover:text-accent motion-reduce:transition-none aria-[current]:text-ink aria-[current]:underline";
 ---
 
 <header
