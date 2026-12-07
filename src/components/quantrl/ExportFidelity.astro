@@ -1,0 +1,97 @@
+---
+import { quantrlCopy } from "../../content/quantrlFetch";
+import {
+  coremlReachW4,
+  fp16PushQat4,
+  int8Fidelity,
+} from "../../data/quantrlResults";
+import HyphenSafeText from "../HyphenSafeText.astro";
+import { fill, percent, scientific } from "./format";
+const copy = quantrlCopy.deployment.fidelity;
+const runtimes = quantrlCopy.deployment.why.runtimes;
+const flips = fp16PushQat4.runs.map((run) => run.wins + run.losses);
+const fixed = (value: number) => value.toFixed(2);
+const cards = [
+  {
+    value: copy.int8Value,
+    label: fill(copy.int8Label, {
+      cases: int8Fidelity.cases,
+      error: scientific(int8Fidelity.maxActionError),
+      target: scientific(int8Fidelity.protocolTarget),
+    }),
+    accent: true,
+  },
+  {
+    value: fill(copy.fp16Value, {
+      low: Math.min(...flips),
+      high: Math.max(...flips),
+      episodes: fp16PushQat4.episodes,
+    }),
+    label: fill(copy.fp16Label, {
+      error: fixed(fp16PushQat4.maxActionError),
+    }),
+    runs: true,
+  },
+  {
+    value: fill(copy.coremlValue, {
+      error: fixed(coremlReachW4.maxActionError),
+    }),
+    label: fill(copy.coremlLabel, {
+      error: fixed(coremlReachW4.maxActionError),
+    }),
+  },
+];
+---
+
+<div class="mt-12">
+  <h3 class="text-h3 text-ink">{copy.title}</h3>
+  <ul
+    role="list"
+    class="m-0 mt-6 grid list-none gap-0 border-t border-line p-0"
+  >
+    {cards.map((card) => (
+      <li class="grid min-w-0 gap-x-10 gap-y-2 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)]">
+        <p
+          class:list={[
+            "m-0 font-display text-h3 font-semibold tabular-nums",
+            card.accent ? "text-chart-blue" : "text-ink",
+          ]}
+        >
+          {card.value}
+        </p>
+        <div class="min-w-0">
+          <p class="m-0 max-w-reading text-muted">
+            <HyphenSafeText text={card.label} />
+          </p>
+          {card.runs && (
+            <div class="mt-4">
+              <p class="m-0 font-mono text-label text-muted">
+                {fill(copy.fp16Runs, {
+                  reference: percent(fp16PushQat4.referenceSuccess, 0),
+                })}
+              </p>
+              <ul
+                role="list"
+                class="m-0 mt-3 grid list-none grid-cols-2 gap-x-6 gap-y-4 p-0 sm:grid-cols-4"
+              >
+                {fp16PushQat4.runs.map((run) => (
+                  <li class="min-w-0">
+                    <span class="block whitespace-nowrap text-small text-ink">
+                      {runtimes[run.runtime]}
+                    </span>
+                    <span class="block font-display text-xl font-semibold text-ink tabular-nums">
+                      {percent(run.success, 0)}
+                    </span>
+                    <span class="block whitespace-nowrap font-mono text-label text-muted tabular-nums">
+                      +{run.wins} / &minus;{run.losses}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>

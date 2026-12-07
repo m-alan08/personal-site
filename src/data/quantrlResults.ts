@@ -501,3 +501,83 @@ export const coremlPushW4 = {
   medianUs: 33.208,
   fp32MedianUs: 33.583,
 };
+
+export const batchSizes = [1, 8, 64] as const;
+
+export type BatchSize = (typeof batchSizes)[number];
+
+export const batchLatencyUs: Record<
+  QuantrlTask,
+  Record<DeployBackend, Record<BatchSize, number>>
+> = {
+  reach: {
+    ort_fp32: { 1: 9.167, 8: 15.792, 64: 41.667 },
+    ort_int8: { 1: 8.292, 8: 12.375, 64: 47.8125 },
+    ort_packed4: { 1: 12.417, 8: 24.292, 64: 105.2085 },
+  },
+  push: {
+    ort_fp32: { 1: 11.542, 8: 21.584, 64: 62.375 },
+    ort_int8: { 1: 11.042, 8: 16.833, 64: 80.4375 },
+    ort_packed4: { 1: 19.833, 8: 42.208, 64: 190.4795 },
+  },
+};
+
+export type FidelityRuntime = "torch" | "ort" | "mlx" | "coreml";
+
+export const int8Fidelity = {
+  cases: 12,
+  successChangePp: 0,
+  pairedFlips: 0,
+  maxActionError: 4.76837158203125e-7,
+  protocolTarget: 1e-4,
+};
+
+export const fp16PushQat4 = {
+  episodes: 100,
+  referenceSuccess: 0.61,
+  maxActionError: 0.929835557937622,
+  runs: [
+    { runtime: "torch", success: 0.72, wins: 23, losses: 12 },
+    { runtime: "ort", success: 0.68, wins: 22, losses: 15 },
+    { runtime: "mlx", success: 0.69, wins: 20, losses: 12 },
+    { runtime: "coreml", success: 0.63, wins: 19, losses: 17 },
+  ] satisfies {
+    runtime: FidelityRuntime;
+    success: number;
+    wins: number;
+    losses: number;
+  }[],
+};
+
+export const coremlReachW4 = {
+  success: 1.0,
+  maxActionError: 0.992602527141571,
+};
+
+export type SpreadRuntime = "ort" | "torchscript" | "torch" | "coreml" | "mlx";
+
+export const reachFp32Batch1Us: { runtime: SpreadRuntime; us: number }[] = [
+  { runtime: "ort", us: 7.167 },
+  { runtime: "torchscript", us: 9.458 },
+  { runtime: "torch", us: 11.209 },
+  { runtime: "coreml", us: 32.146 },
+  { runtime: "mlx", us: 200.9585 },
+];
+
+export const actorShapes: Record<
+  QuantrlTask,
+  { layers: number[]; macs: number; fp32Nodes: number; int8Nodes: number }
+> = {
+  reach: {
+    layers: [13, 256, 256, 4],
+    macs: 69888,
+    fp32Nodes: 15,
+    int8Nodes: 27,
+  },
+  push: {
+    layers: [28, 256, 256, 256, 4],
+    macs: 139264,
+    fp32Nodes: 20,
+    int8Nodes: 36,
+  },
+};

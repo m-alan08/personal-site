@@ -9,7 +9,6 @@ import pushIntegerExportPoster from "../assets/projects/quantrl/push-integer-exp
 import pushCoremlPoster from "../assets/projects/quantrl/push-coreml-w4-poster.png";
 import precisionFigure from "../assets/projects/quantrl/precision-methods.png";
 import distillationFigure from "../assets/projects/quantrl/distillation-methods.png";
-import batchFigure from "../assets/projects/quantrl/batch-sensitivity.png";
 import parityFigure from "../assets/projects/quantrl/export-task-parity.png";
 
 export const quantrlSlug = "quantrl-fetch";
@@ -75,12 +74,6 @@ export const quantrlFigures = {
     alt: "Published V1 figure: held-out success for PTQ, QAT continuation, KD and KD plus RL at 3 and 4 bits on FetchReach and at 4 and 5 bits on FetchPush, with individual seed dots and seed-bootstrap whiskers.",
     caption:
       "Published figure. Fixed-budget comparison: 3 seeds × 100 held-out episodes per point. Dots include individual seeds; whiskers are seed-bootstrap intervals with only three seeds. KD adds offline compute; QAT and KD + RL each add 1,000 online transitions.",
-  },
-  batch: {
-    src: batchFigure,
-    alt: "Published V1 figure: median call latency against batch size 1, 8 and 64 for ONNX FP32, INT8 and packed W4 on FetchReach and FetchPush. Packed W4 is slowest at every batch size; INT8 is fastest at batch 8 and slower than FP32 at batch 64.",
-    caption:
-      "Published figure. Supplemental ONNX group; 900 calls per configuration pooled from 3 repeats. INT8 runs about 1.13 to 1.28× faster than its FP32 control at batch 8 and loses that advantage at batch 64. Packed W4 is slowest at every batch size.",
   },
   parity: {
     src: parityFigure,
@@ -341,7 +334,49 @@ export const quantrlCopy = {
       "Supplemental ONNX Runtime group: same QAT4 source policy, one CPU thread. Dots are the medians of 3 repeats of 300 calls each. In the primary group the order flips, with FP32 faster than INT8, so no dependable batch-1 win is shown either way.",
     primaryLabel: "Primary group, FP32 against INT8",
     against: "against",
-    figuresTitle: "Batch size changes the picture",
+    why: {
+      title: "Why smaller is not faster here",
+      runtimeLabel: "Same FP32 FetchReach policy, batch-1 median by runtime",
+      runtimes: {
+        ort: "ONNX Runtime",
+        torchscript: "TorchScript",
+        torch: "PyTorch",
+        coreml: "Core ML",
+        mlx: "MLX",
+      },
+      runtimeTakeaway:
+        "Changing the runtime moved the same policy's latency {ratio}×. Changing ONNX Runtime from FP32 to INT8 moved QAT4 latency by under a microsecond in every timing group.",
+      macsLabel:
+        "Multiply-accumulates per action: FetchReach {reach}, FetchPush {push}. At this size, fixed per-call costs limit what faster arithmetic can save.",
+      nodesLabel:
+        "CPU kernel nodes when the FetchReach graph moves from fused FP32 to INT8 ({push} for FetchPush): extra casts, scaling, and unfused bias and activation steps.",
+      host: "Measured on an Apple M5 with ONNX Runtime 1.32.0. The causal share of each cost was not isolated.",
+    },
+    batch: {
+      title: "Batch size changes the picture",
+      intro:
+        "Speed of each ONNX export relative to the FP32 export of the same QAT4 policy, from median call latency. Above 1.00× is faster than FP32; below is slower.",
+      exportLabel: "Export",
+      batchLabel: "Batch",
+      tableCaption: "speed relative to FP32, with median call latency in µs",
+      takeaway:
+        "In this group INT8 is about 1.28× faster than FP32 at batch 8 on both tasks, then loses the lead at batch 64. Packed W4 is slower at every batch size.",
+      note: "A single robot cannot batch its own next action, so batch 1 is the control case. Larger batches matter when many robots or environments share one model. Task success was evaluated at batch 1 only.",
+    },
+    fidelity: {
+      title: "Did the exports still behave like the source?",
+      int8Value: "0 points",
+      int8Label:
+        "Change in task success across all {cases} INT8 exports, with no episode changing outcome. The largest action difference was {error}, under the {target} target for exact exports.",
+      fp16Value: "{low} to {high} of {episodes}",
+      fp16Label:
+        "FetchPush W4 episodes that changed outcome when the policy was cast to FP16. Action differences reached {error}. FP16 approximates the policy rather than copying it, even where success rose.",
+      fp16Runs:
+        "Success by runtime against {reference} for the source, with episodes gained and lost",
+      coremlValue: "100%, yet {error}",
+      coremlLabel:
+        "Core ML W4 kept every FetchReach episode successful while its actions differed from the source by up to {error}. Task success alone is not numerical parity.",
+    },
   },
   limitations: {
     intro:
