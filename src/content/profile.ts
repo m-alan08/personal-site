@@ -44,7 +44,9 @@ export const profile = {
     [
       "Outside research, I'm CTO of ",
       { label: "Ari AI", href: "https://ari-ai-lake.vercel.app/" },
-      " and co-founder of Ascent Math.",
+      " and co-founder of ",
+      { label: "Ascent Math", href: "https://www.joinascentmath.com/" },
+      ".",
     ],
   ] satisfies RichText[],
   previouslyLabel: "Previously, I:",
