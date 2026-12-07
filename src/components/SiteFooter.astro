@@ -31,7 +31,7 @@ const emails = socialLinks.filter((link) => link.kind === "email" && link.href);
             <li>
               <a
                 href={email.href}
-                class="inline-flex min-h-11 items-center text-ink underline decoration-accent/60 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-accent motion-reduce:transition-none"
+                class="inline-flex min-h-11 items-center text-ink underline decoration-underline decoration-[1.5px] underline-offset-[5px] transition-colors duration-150 hover:decoration-2 motion-reduce:transition-none"
               >
                 <span class="sr-only">{email.label}: </span>
                 {email.display}

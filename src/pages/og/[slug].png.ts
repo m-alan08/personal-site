@@ -23,7 +23,7 @@ const colors = {
   ink: "#ececea",
   muted: "#9b9b9f",
   line: "#242427",
-  accent: "#ef5a52",
+  accent: "#6f9bd6",
 };
 const fonts = {
   display: resolve("src/assets/fonts/Soria.ttf"),

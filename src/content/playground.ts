@@ -1,7 +1,7 @@
 export const playgroundCopy = {
   title: "Try my trained arm policy",
   intro:
-    "A SAC + HER policy I trained for quantrl-fetch runs in this tab. Click or drag to place the red target, and the network picks every move of the arm.",
+    "A SAC + HER policy I trained for quantrl-fetch runs in this tab. Click or drag to place the blue target, and the network picks every move of the arm.",
   caseStudyLabel: "quantrl-fetch case study",
   stageLabel:
     "Robot arm playground. Click or drag to place the target and the robot reaches for it.",
