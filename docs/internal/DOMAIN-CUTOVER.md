@@ -1,6 +1,8 @@
 # Custom domain cutover checklist
 
-This is the plan for moving the site from `https://m-alan08.github.io/personal-site/` to a domain of your own. Nothing here has been done. No domain has been bought, no DNS record exists, and no repository setting has changed.
+This is the plan for moving the site from `https://m-alan08.github.io/personal-site/` to a domain of your own.
+
+Status, December 2026: the domain is `alanmozhoor.com`, bought on Cloudflare. The DNS records in step 2 are in place and GitHub shows the domain as verified. The pull request from `overnight/domain-cutover` now builds for `https://alanmozhoor.com` at the root path. The rest of this file is the original plan, kept as written.
 
 Everywhere below, **EXAMPLE.COM is a placeholder.** Replace it with the real domain once you have one. The ready pull request on the `overnight/domain-cutover` branch uses `https://example.com` in the same way and is labeled DO NOT MERGE until then.
 
