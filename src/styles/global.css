@@ -148,7 +148,8 @@
   --control: #4a4a4f;
   --accent: #6f9bd6;
   --underline: #9ec5f5;
-  --glow: 24 52 128;
+  --glow: 40 92 225;
+  --glow-strength: 1.8;
   --chart-blue: #8ab4f8;
   --chart-gold: #e8c468;
   --raised: #1b1b1e;
@@ -204,37 +205,37 @@ body {
   background-image:
     radial-gradient(
       ellipse 46% 16rem at 50% -4rem,
-      rgb(var(--glow) / 0.4) 0%,
-      rgb(var(--glow) / 0.3) 14%,
-      rgb(var(--glow) / 0.21) 28%,
-      rgb(var(--glow) / 0.14) 42%,
-      rgb(var(--glow) / 0.085) 55%,
-      rgb(var(--glow) / 0.045) 67%,
-      rgb(var(--glow) / 0.02) 78%,
-      rgb(var(--glow) / 0.007) 88%,
+      rgb(var(--glow) / calc(0.4 * var(--glow-strength))) 0%,
+      rgb(var(--glow) / calc(0.3 * var(--glow-strength))) 14%,
+      rgb(var(--glow) / calc(0.21 * var(--glow-strength))) 28%,
+      rgb(var(--glow) / calc(0.14 * var(--glow-strength))) 42%,
+      rgb(var(--glow) / calc(0.085 * var(--glow-strength))) 55%,
+      rgb(var(--glow) / calc(0.045 * var(--glow-strength))) 67%,
+      rgb(var(--glow) / calc(0.02 * var(--glow-strength))) 78%,
+      rgb(var(--glow) / calc(0.007 * var(--glow-strength))) 88%,
       transparent 100%
     ),
     radial-gradient(
       ellipse 82% 30rem at 50% -9rem,
-      rgb(var(--glow) / 0.22) 0%,
-      rgb(var(--glow) / 0.16) 15%,
-      rgb(var(--glow) / 0.11) 30%,
-      rgb(var(--glow) / 0.07) 44%,
-      rgb(var(--glow) / 0.04) 57%,
-      rgb(var(--glow) / 0.02) 69%,
-      rgb(var(--glow) / 0.009) 80%,
-      rgb(var(--glow) / 0.003) 90%,
+      rgb(var(--glow) / calc(0.22 * var(--glow-strength))) 0%,
+      rgb(var(--glow) / calc(0.16 * var(--glow-strength))) 15%,
+      rgb(var(--glow) / calc(0.11 * var(--glow-strength))) 30%,
+      rgb(var(--glow) / calc(0.07 * var(--glow-strength))) 44%,
+      rgb(var(--glow) / calc(0.04 * var(--glow-strength))) 57%,
+      rgb(var(--glow) / calc(0.02 * var(--glow-strength))) 69%,
+      rgb(var(--glow) / calc(0.009 * var(--glow-strength))) 80%,
+      rgb(var(--glow) / calc(0.003 * var(--glow-strength))) 90%,
       transparent 100%
     ),
     radial-gradient(
       ellipse 115% 46rem at 50% -14rem,
-      rgb(var(--glow) / 0.088) 0%,
-      rgb(var(--glow) / 0.0605) 16%,
-      rgb(var(--glow) / 0.0385) 32%,
-      rgb(var(--glow) / 0.0248) 47%,
-      rgb(var(--glow) / 0.0143) 60%,
-      rgb(var(--glow) / 0.0072) 72%,
-      rgb(var(--glow) / 0.0028) 84%,
+      rgb(var(--glow) / calc(0.088 * var(--glow-strength))) 0%,
+      rgb(var(--glow) / calc(0.0605 * var(--glow-strength))) 16%,
+      rgb(var(--glow) / calc(0.0385 * var(--glow-strength))) 32%,
+      rgb(var(--glow) / calc(0.0248 * var(--glow-strength))) 47%,
+      rgb(var(--glow) / calc(0.0143 * var(--glow-strength))) 60%,
+      rgb(var(--glow) / calc(0.0072 * var(--glow-strength))) 72%,
+      rgb(var(--glow) / calc(0.0028 * var(--glow-strength))) 84%,
       transparent 94%
     ),
     linear-gradient(to bottom, var(--chrome), transparent);
@@ -258,27 +259,27 @@ body {
 .atmo-pool {
   background-image: radial-gradient(
     ellipse 62% 12rem at 50% -3rem,
-    rgb(var(--glow) / 0.11),
+    rgb(var(--glow) / calc(0.11 * var(--glow-strength))),
     transparent 72%
   );
 }
 .atmo-portrait {
   background-image: radial-gradient(
     closest-side,
-    rgb(var(--glow) / 0.42) 0%,
-    rgb(var(--glow) / 0.36) 40%,
-    rgb(var(--glow) / 0.27) 54%,
-    rgb(var(--glow) / 0.18) 65%,
-    rgb(var(--glow) / 0.11) 75%,
-    rgb(var(--glow) / 0.055) 84%,
-    rgb(var(--glow) / 0.02) 92%,
+    rgb(var(--glow) / calc(0.42 * var(--glow-strength))) 0%,
+    rgb(var(--glow) / calc(0.36 * var(--glow-strength))) 40%,
+    rgb(var(--glow) / calc(0.27 * var(--glow-strength))) 54%,
+    rgb(var(--glow) / calc(0.18 * var(--glow-strength))) 65%,
+    rgb(var(--glow) / calc(0.11 * var(--glow-strength))) 75%,
+    rgb(var(--glow) / calc(0.055 * var(--glow-strength))) 84%,
+    rgb(var(--glow) / calc(0.02 * var(--glow-strength))) 92%,
     transparent 100%
   );
 }
 .atmo-footer {
   background-image: radial-gradient(
     ellipse 66% 9rem at 50% 116%,
-    rgb(var(--glow) / 0.13),
+    rgb(var(--glow) / calc(0.13 * var(--glow-strength))),
     transparent 72%
   );
 }
