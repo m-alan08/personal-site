@@ -4,7 +4,7 @@ import LegacyAnchor from "../LegacyAnchor.astro";
 import RichText from "../RichText.astro";
 import SocialIcons from "../SocialIcons.astro";
 import TextLink from "../TextLink.astro";
-import portrait from "../../assets/portrait.jpg";
+import portrait from "../../assets/portrait-cutout.png";
 import { profile } from "../../content/profile";
 import { labels } from "../../content/site";
 import { resumeHref } from "../../data/resume";
@@ -65,17 +65,32 @@ import { resumeHref } from "../../data/resume";
         aria-hidden="true"
         class="atmo-portrait pointer-events-none absolute -inset-10 -z-10 lg:-inset-y-14 xl:-inset-x-14"
       ></div>
-      <Image
-        src={portrait}
-        alt={profile.portraitAlt}
-        width={320}
-        height={320}
-        densities={[1, 2]}
-        format="webp"
-        loading="eager"
-        fetchpriority="high"
-        class="aspect-square w-full rounded-2xl border border-hairline object-cover"
-      />
+      <div class="relative aspect-square w-full">
+        <div class="absolute inset-x-0 top-[15%] bottom-0 overflow-hidden rounded-2xl border border-accent bg-surface">
+          <Image
+            src={portrait}
+            alt={profile.portraitAlt}
+            width={320}
+            height={320}
+            densities={[1, 2]}
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+            class="absolute bottom-0 left-0 aspect-square w-full"
+          />
+        </div>
+        <Image
+          src={portrait}
+          alt=""
+          aria-hidden="true"
+          width={320}
+          height={320}
+          densities={[1, 2]}
+          format="webp"
+          loading="eager"
+          class="pointer-events-none absolute inset-0 aspect-square w-full [clip-path:inset(0_0_84.5%_0)]"
+        />
+      </div>
     </div>
   </div>
 </section>
