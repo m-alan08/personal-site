@@ -11,15 +11,18 @@ import HowItWorks from "../HowItWorks.astro";
 import HyphenSafeText from "../HyphenSafeText.astro";
 import PipelineStepper from "../PipelineStepper.astro";
 import ArtifactLinks from "./ArtifactLinks.astro";
+import BatchTable from "./BatchTable.astro";
 import ClipComparison from "./ClipComparison.astro";
 import CoremlStats from "./CoremlStats.astro";
 import DeploymentChart from "./DeploymentChart.astro";
 import DistillComparison from "./DistillComparison.astro";
+import ExportFidelity from "./ExportFidelity.astro";
 import FigureZoom from "./FigureZoom.astro";
 import OutcomeSummary from "./OutcomeSummary.astro";
 import PrecisionChart from "./PrecisionChart.astro";
 import PrecisionLayers from "./PrecisionLayers.astro";
 import QuantrlHeader from "./QuantrlHeader.astro";
+import WhyNotFaster from "./WhyNotFaster.astro";
 interface Props {
   project: Project;
 }
@@ -123,12 +126,9 @@ const section = (id: string) => {
       <CaseStudySection {...section("deployment")}>
         <PrecisionLayers />
         <DeploymentChart />
-        <h3 class="mt-12 text-h3 text-ink">
-          {quantrlCopy.deployment.figuresTitle}
-        </h3>
-        <div class="mt-6 grid gap-10">
-          <FigureZoom figure={quantrlFigures.batch} />
-        </div>
+        <WhyNotFaster />
+        <BatchTable />
+        <ExportFidelity />
       </CaseStudySection>
       <CaseStudySection {...section("limitations")}>
         <div class="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-12">

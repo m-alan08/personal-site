@@ -1,0 +1,94 @@
+---
+import { quantrlCopy } from "../../content/quantrlFetch";
+import { actorShapes, reachFp32Batch1Us } from "../../data/quantrlResults";
+import HyphenSafeText from "../HyphenSafeText.astro";
+import { fill } from "./format";
+const copy = quantrlCopy.deployment.why;
+const count = (value: number) => value.toLocaleString("en-US");
+const fastest = Math.min(...reachFp32Batch1Us.map((entry) => entry.us));
+const slowest = Math.max(...reachFp32Batch1Us.map((entry) => entry.us));
+const micro = (value: number) => `${value.toFixed(2)} µs`;
+const shape = (layers: number[]) => layers.join("→");
+const facts = [
+  {
+    value: `${count(actorShapes.reach.macs)} / ${count(actorShapes.push.macs)}`,
+    label: fill(copy.macsLabel, {
+      reach: `(${shape(actorShapes.reach.layers)})`,
+      push: `(${shape(actorShapes.push.layers)})`,
+    }),
+  },
+  {
+    value: `${actorShapes.reach.fp32Nodes} → ${actorShapes.reach.int8Nodes}`,
+    label: fill(copy.nodesLabel, {
+      push: `${actorShapes.push.fp32Nodes} → ${actorShapes.push.int8Nodes}`,
+    }),
+  },
+];
+const describe = reachFp32Batch1Us
+  .map((entry) => `${copy.runtimes[entry.runtime]} ${micro(entry.us)}`)
+  .join(", ");
+---
+
+<div class="mt-12">
+  <h3 class="text-h3 text-ink">{copy.title}</h3>
+  <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12">
+    <figure class="m-0 min-w-0" data-reveal>
+      <p class="m-0 font-mono text-label text-muted">{copy.runtimeLabel}</p>
+      <div role="img" aria-label={`${copy.runtimeLabel}: ${describe}.`}>
+        <ul
+          role="list"
+          class="m-0 mt-5 grid list-none gap-4 p-0"
+          aria-hidden="true"
+        >
+          {reachFp32Batch1Us.map((entry, index) => (
+            <li class="grid grid-cols-[7.5rem_minmax(0,1fr)_5.5rem] items-center gap-3">
+              <span class="whitespace-nowrap text-small text-ink">
+                {copy.runtimes[entry.runtime]}
+              </span>
+              <span class="block h-3 rounded-full bg-line">
+                <span
+                  class:list={[
+                    "block h-full min-w-1 rounded-full",
+                    entry.us === fastest ? "bg-chart-blue" : "bg-ink/50",
+                  ]}
+                  data-grow
+                  style={{
+                    width: `${(entry.us / slowest) * 100}%`,
+                    "--d": `${150 + index * 140}ms`,
+                  }}
+                ></span>
+              </span>
+              <span class="whitespace-nowrap text-right font-mono text-label text-muted tabular-nums">
+                {micro(entry.us)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption class="mt-5 max-w-reading text-ink">
+        <HyphenSafeText
+          text={fill(copy.runtimeTakeaway, {
+            ratio: Math.round(slowest / fastest),
+          })}
+        />
+      </figcaption>
+    </figure>
+    <div class="min-w-0">
+      <dl class="m-0">
+        {facts.map((fact) => (
+          <div class="border-t border-line py-5 first:pt-0 first:border-t-0 lg:first:border-t lg:first:pt-5">
+            <dt class="font-display text-xl font-semibold text-ink tabular-nums">
+              {fact.value}
+            </dt>
+            <dd class="m-0 mt-1 max-w-reading text-small text-muted">
+              <HyphenSafeText text={fact.label} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="m-0 border-t border-line pt-4 font-mono text-label text-muted">
+        {copy.host}
+      </p>
+    </div>
+  </div>
+</div>

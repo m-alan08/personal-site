@@ -37,3 +37,35 @@ export function percent(value: number, digits = 1): string {
 export function kib(bytes: number): string {
   return (bytes / 1024).toFixed(2);
 }
+
+export function fill(
+  template: string,
+  values: Record<string, string | number>,
+): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
+}
+
+export function scientific(value: number): string {
+  const [mantissa = "", exponent = ""] = value.toExponential(1).split("e");
+  const power = String(Number(exponent))
+    .split("")
+    .map((character) => superscripts[character] ?? character)
+    .join("");
+  return `${mantissa.replace(/\.0$/, "")} × 10${power}`;
+}
+
+const superscripts: Record<string, string> = {
+  "-": "\u207b",
+  "0": "\u2070",
+  "1": "\u00b9",
+  "2": "\u00b2",
+  "3": "\u00b3",
+  "4": "\u2074",
+  "5": "\u2075",
+  "6": "\u2076",
+  "7": "\u2077",
+  "8": "\u2078",
+  "9": "\u2079",
+};
