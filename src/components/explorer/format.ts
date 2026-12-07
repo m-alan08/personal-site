@@ -33,7 +33,7 @@ export function seedRange(measurement: Measurement): string {
 }
 
 export function seedText(measurement: Measurement): string {
-  return `${explorerLabels.lowestSeed} ${measurement[1]}%, ${explorerLabels.highestSeed} ${measurement[2]}%`;
+  return `${explorerLabels.interval} ${measurement[1]}% to ${measurement[2]}%`;
 }
 
 export function bitLabel(bits: BitWidth): string {

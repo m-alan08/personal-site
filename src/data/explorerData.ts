@@ -13,7 +13,6 @@ export interface ExplorerMethod {
 export interface ExplorerDataset {
   task: TaskId;
   label: string;
-  source: string;
   sourceTable: string;
   results: Record<MethodId, Record<BitWidth, Measurement | null>>;
 }
@@ -28,16 +27,15 @@ export const datasets: ExplorerDataset[] = [
   {
     task: "fetch-reach",
     label: "FetchReach",
-    source: "https://github.com/m-alan08/quantrl-fetch#key-results",
-    sourceTable: "Three ways to get a low-bit actor on FetchReach",
+    sourceTable: "Corrected V1 precision results on FetchReach",
     results: {
       ptq: {
         fp32: [100.0, 100, 100],
         "8": [100.0, 100, 100],
         "6": [100.0, 100, 100],
-        "5": [97.7, 95, 99],
-        "4": [82.0, 79, 86],
-        "3": [43.0, 38, 47],
+        "5": [98.0, 95, 100],
+        "4": [88.0, 84, 91],
+        "3": [36.0, 34, 39],
         "2": [0.0, 0, 0],
       },
       "qat-finetune": {
@@ -46,52 +44,51 @@ export const datasets: ExplorerDataset[] = [
         "6": [100.0, 100, 100],
         "5": [100.0, 100, 100],
         "4": [100.0, 100, 100],
-        "3": [50.3, 42, 60],
-        "2": [0.3, 0, 1],
+        "3": [44.3, 40, 49],
+        "2": [0.7, 0, 2],
       },
       "qat-scratch": {
         fp32: [100.0, 100, 100],
         "8": [100.0, 100, 100],
         "6": [100.0, 100, 100],
         "5": [100.0, 100, 100],
-        "4": [96.0, 95, 97],
-        "3": [32.3, 30, 35],
-        "2": [0.7, 0, 1],
+        "4": [99.0, 98, 100],
+        "3": [25.0, 22, 29],
+        "2": [1.7, 0, 4],
       },
     },
   },
   {
     task: "fetch-push",
     label: "FetchPush",
-    source: "https://github.com/m-alan08/quantrl-fetch#key-results",
-    sourceTable: "Three ways to get a low-bit actor on FetchPush",
+    sourceTable: "Corrected V1 precision results on FetchPush",
     results: {
       ptq: {
         fp32: [98.3, 98, 99],
-        "8": [98.7, 98, 99],
-        "6": [95.0, 93, 97],
-        "5": [82.7, 74, 90],
-        "4": [14.7, 2, 22],
-        "3": [8.0, 8, 8],
+        "8": [99.0, 98, 100],
+        "6": [98.0, 96, 100],
+        "5": [86.7, 81, 95],
+        "4": [20.7, 12, 34],
+        "3": [7.3, 7, 8],
         "2": [8.0, 8, 8],
       },
       "qat-finetune": {
         fp32: [98.3, 98, 99],
-        "8": [98.3, 97, 99],
-        "6": [98.0, 96, 100],
-        "5": [83.7, 74, 94],
-        "4": [10.7, 9, 14],
+        "8": [97.3, 97, 98],
+        "6": [98.7, 98, 99],
+        "5": [96.3, 94, 100],
+        "4": [38.7, 31, 48],
         "3": [8.0, 8, 8],
         "2": [8.0, 8, 8],
       },
       "qat-scratch": {
         fp32: [98.3, 98, 99],
-        "8": [100.0, 100, 100],
-        "6": [99.3, 99, 100],
-        "5": [96.3, 95, 98],
-        "4": [39.3, 32, 53],
-        "3": [7.3, 7, 8],
-        "2": [6.7, 6, 8],
+        "8": [99.7, 99, 100],
+        "6": [98.3, 96, 100],
+        "5": [98.7, 98, 100],
+        "4": [74.0, 67, 78],
+        "3": [8.7, 8, 9],
+        "2": [8.0, 8, 8],
       },
     },
   },
@@ -107,8 +104,7 @@ export const explorerLabels = {
   notMeasured: "Not measured",
   fp32Label: "fp32 (not quantized)",
   bitsSuffix: "bits",
-  lowestSeed: "Lowest seed",
-  highestSeed: "highest seed",
+  interval: "Seed-bootstrap interval",
   successSuffix: "success rate",
 };
 
@@ -116,14 +112,15 @@ export const explorerCopy = {
   label: "Interactive",
   title: "How few bits does a robot arm policy need?",
   intro:
-    "Pick a task, a quantization method and a bit width to see how often my quantized actor completes the task in quantrl-fetch. Each value is the success rate in percent on the same 100 evaluation episodes, as the mean over 3 training seeds. Weights and activations use the same bit width, and fp32 is the unquantized baseline.",
+    "Pick a task, a quantization method and a bit width to see how often my quantized actor completes the task in QuantRL-Fetch. Each value is the success rate in percent on the same 100 evaluation episodes, as the mean over 3 training seeds, from the corrected V1 results. Weights and activations use the same bit width, and fp32 is the unquantized baseline.",
   taskLegend: "Task",
   methodLegend: "Method",
   bitsLabel: "Bit width",
   bitsHeading: "Bits",
   successLabel: "Success rate",
-  tableNote: "Mean over 3 seeds, lowest and highest seed in parentheses.",
+  tableNote:
+    "Mean over 3 training seeds, descriptive seed-bootstrap interval in parentheses.",
   chartCaption:
     "Success rate at every bit width for the selected task. The bright line is the selected method and the grey lines are the other two.",
-  sourceLabel: "Source: quantrl-fetch key results on GitHub",
+  sourceLabel: "Source: QuantRL-Fetch V1 research report",
 };

@@ -1,0 +1,67 @@
+---
+import { quantrlCopy } from "../../content/quantrlFetch";
+import { quantrlScale } from "../../data/quantrlResults";
+import HyphenSafeText from "../HyphenSafeText.astro";
+const copy = quantrlCopy.outcomes;
+const count = (value: number) => value.toLocaleString("en-US");
+const scale = [
+  {
+    value: count(quantrlScale.combinedRollouts),
+    label: quantrlCopy.scale.rollouts,
+  },
+  { value: count(quantrlScale.timedCalls), label: quantrlCopy.scale.calls },
+  {
+    value: count(quantrlScale.checkpoints),
+    label: quantrlCopy.scale.checkpoints,
+  },
+  {
+    value: count(quantrlScale.testsPassed),
+    label: quantrlCopy.scale.tests,
+  },
+];
+---
+
+<div class="mt-8 border-t border-accent pt-6">
+  <div class="grid gap-x-12 gap-y-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end">
+    <p class="m-0 flex flex-wrap items-baseline gap-x-4 font-display text-display text-ink tabular-nums">
+      <span class="text-muted">{copy.primary.before}</span>
+      <span aria-hidden="true" class="text-accent">
+        →
+      </span>
+      <span class="sr-only">{copy.primary.to}</span>
+      <span>{copy.primary.after}</span>
+    </p>
+    <div class="max-w-reading lg:pb-2">
+      <p class="m-0 text-ink">
+        <HyphenSafeText text={copy.primary.label} />
+      </p>
+      <p class="m-0 mt-2 font-mono text-label text-muted">
+        {copy.primary.note}
+      </p>
+    </div>
+  </div>
+  <dl class="m-0 mt-10 grid gap-x-12 sm:grid-cols-2">
+    {copy.findings.map((finding) => (
+      <div class="min-w-0 border-t border-line py-5">
+        <dt class="font-display text-xl font-semibold text-ink tabular-nums">
+          {finding.value}
+        </dt>
+        <dd class="m-0 mt-1 max-w-reading text-small text-muted">
+          <HyphenSafeText text={finding.label} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>
+<div class="mt-6 border-t border-line pt-6">
+  <p class="m-0 font-mono text-label uppercase text-muted">{copy.scaleTitle}</p>
+  <dl class="m-0 mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+    {scale.map((item) => (
+      <div class="min-w-0">
+        <dt class="font-mono text-ink tabular-nums">{item.value}</dt>
+        <dd class="m-0 mt-1 text-small text-muted">{item.label}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mt-5 max-w-reading text-small text-muted">{copy.scaleNote}</p>
+</div>

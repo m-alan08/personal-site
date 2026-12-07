@@ -1,4 +1,5 @@
 import { localPath } from "../data/links";
+import { quantrlReportPath } from "./quantrlFetch";
 export interface KeyResult {
   kind: "result";
   value: string;
@@ -75,12 +76,13 @@ export const caseStudyExtras: Record<string, CaseStudyExtras> = {
     highlight: {
       kind: "result",
       value: "100%",
-      label: "FetchReach success with a 4-bit actor after QAT fine-tuning",
+      label:
+        "FetchReach success at W4A4 after QAT fine-tuning, against 88.0% for post-training quantization",
       context:
-        "Post-training quantization alone reaches 82.0% at 4 bits, against 100% for the fp32 policy.",
+        "Mean of 3 training seeds × 100 evaluation episodes, corrected V1 grid.",
       source: {
-        label: "Key results",
-        href: "https://github.com/m-alan08/quantrl-fetch#key-results",
+        label: "V1 research report",
+        href: quantrlReportPath,
       },
     },
   },

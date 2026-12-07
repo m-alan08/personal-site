@@ -1,0 +1,49 @@
+---
+import { quantrlCopy } from "../../content/quantrlFetch";
+import { coremlPushW4 } from "../../data/quantrlResults";
+import { percent } from "./format";
+const copy = quantrlCopy.limitations;
+const centimeters = (meters: number) => `${(meters * 100).toFixed(2)} cm`;
+const stats = [
+  {
+    value: `${percent(coremlPushW4.referenceSuccess, 0)} → ${percent(coremlPushW4.success, 0)}`,
+    label: copy.stats.success,
+    strong: true,
+  },
+  {
+    value: `${coremlPushW4.pairedLosses} / ${coremlPushW4.pairedWins}`,
+    label: copy.stats.paired,
+  },
+  {
+    value: `${centimeters(coremlPushW4.referenceFinalDistanceM)} → ${centimeters(coremlPushW4.finalDistanceM)}`,
+    label: copy.stats.distance,
+  },
+  {
+    value: `${(coremlPushW4.fp32Bytes / coremlPushW4.bytes).toFixed(2)}× · ${coremlPushW4.medianUs.toFixed(2)} µs / ${coremlPushW4.fp32MedianUs.toFixed(2)} µs`,
+    label: copy.stats.size,
+  },
+];
+---
+
+<div class="min-w-0">
+  <p class="m-0 font-mono text-label uppercase text-muted">{copy.statsTitle}</p>
+  <dl class="m-0 mt-2">
+    {stats.map((stat) => (
+      <div class="border-b border-line py-4 last:border-b-0">
+        <dt class="sr-only">{stat.label}</dt>
+        <dd
+          class:list={[
+            "m-0 font-display text-ink tabular-nums",
+            stat.strong ? "text-h2" : "text-xl font-semibold",
+          ]}
+        >
+          {stat.value}
+        </dd>
+        <dd class="m-0 mt-1 text-small text-muted" aria-hidden="true">
+          {stat.label}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mt-4 text-small text-muted">{copy.coremlNote}</p>
+</div>

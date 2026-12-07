@@ -1,0 +1,80 @@
+---
+import type { Project } from "../../data/projects";
+import { caseStudyLabels } from "../../content/caseStudyPage";
+import {
+  quantrlClips,
+  quantrlCopy,
+  quantrlLinks,
+} from "../../content/quantrlFetch";
+import HyphenSafeText from "../HyphenSafeText.astro";
+import LoopVideo from "../LoopVideo.astro";
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const links = [
+  { label: quantrlCopy.linkLabels.repository, href: quantrlLinks.repository },
+  { label: quantrlCopy.linkLabels.release, href: quantrlLinks.release },
+  { label: quantrlCopy.linkLabels.report, href: quantrlLinks.report },
+];
+---
+
+<header class="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+  <div class="min-w-0">
+    <ul
+      role="list"
+      aria-label={caseStudyLabels.badges}
+      class="flex flex-wrap gap-2"
+    >
+      {quantrlCopy.badges.map((badge) => (
+        <li class="rounded-full border border-hairline bg-raised px-3 py-1 text-small text-muted">
+          {badge}
+        </li>
+      ))}
+    </ul>
+    <h1 class="mt-6 text-h1 text-ink">{project.title}</h1>
+    <p class="mt-3 max-w-reading font-display text-h3 text-muted">
+      {quantrlCopy.subtitle}
+    </p>
+    <ul
+      role="list"
+      aria-label={caseStudyLabels.links}
+      class="mt-8 flex flex-wrap gap-3"
+    >
+      {links.map((link, index) => (
+        <li>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              "inline-flex min-h-11 items-center rounded-xl border px-5 text-small font-medium transition-colors duration-150 motion-reduce:transition-none",
+              index === 0
+                ? "border-ink bg-ink text-canvas hover:border-accent hover:bg-accent"
+                : "border-control text-ink hover:border-ink hover:text-accent",
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="order-3 min-w-0 lg:order-2 lg:pt-14">
+    <p class="m-0 font-mono text-label uppercase text-muted">
+      {quantrlCopy.questionLabel}
+    </p>
+    <p class="m-0 mt-3 max-w-reading text-xl leading-snug text-ink">
+      <HyphenSafeText text={quantrlCopy.question} />
+    </p>
+    <p class="m-0 mt-5 max-w-reading text-muted">
+      <HyphenSafeText text={quantrlCopy.intro} />
+    </p>
+  </div>
+  <div class="order-2 min-w-0 lg:order-3 lg:col-span-2">
+    <LoopVideo
+      clip={quantrlClips.reachQat.clip}
+      caption={quantrlCopy.heroCaption}
+    />
+  </div>
+</header>

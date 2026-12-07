@@ -6,6 +6,8 @@ import { labels } from "../../content/site";
 import { localLinks } from "../../data/links";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CaseStudy from "../../components/CaseStudy.astro";
+import QuantrlCaseStudy from "../../components/quantrl/QuantrlCaseStudy.astro";
+import { quantrlSlug } from "../../content/quantrlFetch";
 import ArrowIcon from "../../components/ArrowIcon.astro";
 import ProjectPager from "../../components/ProjectPager.astro";
 export const getStaticPaths = (() =>
@@ -38,6 +40,10 @@ const { project, previous, next } = Astro.props;
       {labels.backToProjects}
     </a>
   </p>
-  <CaseStudy project={project} />
+  {project.slug === quantrlSlug ? (
+    <QuantrlCaseStudy project={project} />
+  ) : (
+    <CaseStudy project={project} />
+  )}
   <ProjectPager previous={previous} next={next} />
 </BaseLayout>

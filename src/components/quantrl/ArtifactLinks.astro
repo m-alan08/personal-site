@@ -1,0 +1,30 @@
+---
+import { quantrlCopy, quantrlLinks } from "../../content/quantrlFetch";
+import ArrowIcon from "../ArrowIcon.astro";
+import TextLink from "../TextLink.astro";
+const copy = quantrlCopy.artifacts;
+const hrefs: Record<string, string> = quantrlLinks;
+---
+
+<ul role="list" class="m-0 mt-8 grid list-none border-t border-line p-0">
+  {copy.items.map((item) => (
+    <li class="border-b border-line">
+      <a
+        href={hrefs[item.key]}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group grid min-h-11 gap-1 py-5 transition-colors duration-150 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8 motion-reduce:transition-none"
+      >
+        <span class="text-ink transition-colors duration-150 group-hover:text-accent motion-reduce:transition-none">
+          {item.label}
+        </span>
+        <span class="text-small text-muted">{item.detail}</span>
+        <ArrowIcon class="hidden -rotate-45 text-muted group-hover:text-ink sm:block" />
+      </a>
+    </li>
+  ))}
+</ul>
+<p class="mt-5 max-w-reading text-small text-muted">
+  {copy.releaseCopy}{" "}
+  <TextLink href={quantrlLinks.releaseReport}>{copy.releaseCopyLabel}</TextLink>
+</p>
