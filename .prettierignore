@@ -10,3 +10,4 @@ scripts/fixtures/
 training/planner-policy/runs/
 training/planner-policy/results/
 training/planner-policy/results-range200/
+public/research/
