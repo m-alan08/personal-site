@@ -2,6 +2,7 @@ import type { ImageMetadata } from "astro";
 import quantrlFetchImage from "../assets/projects/quantrl-fetch.png";
 import ariLiveDefense from "../assets/projects/ari-live-defense.png";
 import ariLanding from "../assets/projects/ari-landing.jpg";
+import ascentLanding from "../assets/projects/ascent-landing.jpg";
 import farcRecovery from "../assets/projects/farc-recovery.png";
 import constellationImage from "../assets/projects/constellation.png";
 import constellationPoster from "../assets/projects/constellation-poster.png";
@@ -70,7 +71,7 @@ export interface ProjectLink {
   kind: "website" | "repository" | "demo" | "writeup" | "source";
 }
 export interface Project {
-  category: "Research" | "Robotics" | "Hackathon";
+  category: "Research" | "Robotics" | "Hackathon" | "Startup";
   event: ProjectEvent | null;
   role: string;
   problem: string;
@@ -654,6 +655,65 @@ export const projects: Project[] = [
     ],
     contribution: "Matching, ranking models and match explanations.",
     order: 5,
+  },
+  {
+    slug: "ascent-math",
+    preview: {
+      video: localPath("media/ascent-landing-scroll.webm"),
+      type: "video/webm",
+      aspect: "16 / 10",
+      poster: ascentLanding,
+      label:
+        "Screen recording of the public Ascent Math website: the A friendlier way to learn math hero, then a scroll through the four tutoring tiers to the Book a session form and back to the top",
+    },
+    image: {
+      src: ascentLanding,
+      alt: "Ascent Math landing page: the headline A friendlier way to learn math, a short introduction, Book a tutoring session and Browse study paths buttons",
+      fit: "cover",
+    },
+    title: "Ascent Math",
+    category: "Startup",
+    event: null,
+    summary:
+      "A math tutoring business I co-founded with Adam Issac. I built the operations software that runs scheduling, customer records, lead intake and follow-ups.",
+    question: "",
+    ownership: "Team project",
+    status: "Co-founded May 2026",
+    scope: "Team project. I'm co-founder and head of engineering.",
+    technology: [],
+    repository: "",
+    writeup: [
+      "Ascent Math is a math tutoring business I co-founded with Adam Issac. We tutor over Zoom, from K-5 through multivariable calculus, and the website offers free self-paced study paths for grades 6 to 8.",
+      "I built its operations software for scheduling, customer records, lead intake and automated follow-ups. It automates 85% of administrative work, and the platform grew 3x month over month to 100+ students.",
+    ],
+    role: "I'm co-founder and head of engineering. I built the operations software for scheduling, customer records, lead intake and automated follow-ups, and I tutor students.",
+    problem: "",
+    approach: [
+      "Lead intake from the booking form on the website.",
+      "Scheduling for tutoring sessions.",
+      "Customer records for each student.",
+      "Automated follow-ups.",
+    ],
+    lessons: [],
+    limitations: [],
+    diagram: null,
+    sources: [
+      {
+        label: "Ascent Math website",
+        href: "https://www.joinascentmath.com/",
+      },
+    ],
+    devpost: "",
+    interactive: "none",
+    links: [
+      {
+        label: "Website",
+        href: "https://www.joinascentmath.com/",
+        kind: "website",
+      },
+    ],
+    contribution: "Co-founder: operations software and tutoring.",
+    order: 7,
   },
 ];
 

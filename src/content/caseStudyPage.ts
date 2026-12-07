@@ -1,3 +1,4 @@
+import { localPath } from "../data/links";
 export interface KeyResult {
   kind: "result";
   value: string;
@@ -42,6 +43,20 @@ export const caseStudyLabels = {
 };
 
 export const caseStudyExtras: Record<string, CaseStudyExtras> = {
+  "ascent-math": {
+    highlight: {
+      kind: "result",
+      value: "85%",
+      label:
+        "of administrative work automated by the operations software I built",
+      context:
+        "The platform grew 3x month over month to 100+ students. Both figures are from my resume.",
+      source: {
+        label: "Resume",
+        href: localPath("resume.pdf"),
+      },
+    },
+  },
   "failure-aware-robot-control": {
     highlight: {
       kind: "result",

@@ -65,3 +65,10 @@ The Currently exploring section in `src/data/exploring.ts` has two threads: worl
 - Project titles: the request called the projects "Failure-Aware Hierarchical Robot Control", "Quantization-Aware Reinforcement Learning" and "SmolVLA Post-Training". The site keeps the existing titles ("Failure-Aware Robot Control", "Quantization-aware RL for robotic arm control", "Robot arm vision policy: RL post-training") until Alan confirms a rename. Slugs are unchanged either way.
 - Writing: the page lists the X series and the public project write-ups. No individual X post URLs are on file, so no dated posts are listed. Reading threads in `src/data/exploring.ts` are not shown as writing.
 - Previously list: uses resume entries (The Pert Group, Georgia Southern University) and Constellation. Ascent Math is described as current, not previous.
+
+## Ascent Math project (December 2026)
+
+- The Ascent Math project uses only facts already on the site or resume: co-founded with Adam Issac in May 2026, operations software for scheduling, customer records, lead intake and automated follow-ups, 85% of administrative work automated, and 3x month over month growth to 100+ students. Please confirm.
+- The Ascent Math website hero says 30+ students tutored, while the resume says the platform grew to 100+ students. Which number should the site use, and do they count different things?
+- The technology stack for the Ascent Math operations software is not listed anywhere, so the case study leaves the stack out. Add it to `technology` if you want it shown.
+- The site recording shows the summer math prep banner that is live on joinascentmath.com today.
