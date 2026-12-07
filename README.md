@@ -4,12 +4,12 @@ The personal website and project portfolio of Alan Mozhoor, a mathematics and co
 
 - **Live site:** [example.com](https://example.com/)
 - **What is on it:** an about section, project case studies, what I'm currently exploring, writing, experience, and links to GitHub, X, LinkedIn, the resume and email.
-- **Stack:** [Astro](https://astro.build/) static output, Tailwind CSS, strict TypeScript, self-hosted Soria, Instrument Serif and Geist Mono fonts, deployed to GitHub Pages by GitHub Actions. No backend, analytics or third-party scripts.
+- **Stack:** [Astro](https://astro.build/) static output, Tailwind CSS, strict TypeScript, self-hosted Bricolage Grotesque, Inter and JetBrains Mono fonts, deployed to GitHub Pages by GitHub Actions. No backend, analytics or third-party scripts.
 - **Run it locally:** with Node 22.23.3, run `npm install` then `npm run dev`, and open the URL Astro prints.
 
 ## About this repository
 
-A static, dark-only Astro personal homepage for my work on reinforcement learning for robotics, efficient policy deployment, and related projects. It uses Tailwind CSS, strict TypeScript, and three self-hosted fonts (Soria for headings, Instrument Serif for text and Geist Mono for technical text). Its only client JavaScript is the small, lazy script for the bit-width explorer; small, lazy scripts are allowed when a feature needs one. There are no third-party scripts, embeds, analytics, or tracking.
+A static, dark-only Astro personal homepage for my work on reinforcement learning for robotics, efficient policy deployment, and related projects. It uses Tailwind CSS, strict TypeScript, and three self-hosted fonts (Bricolage Grotesque for headings, Inter for text and JetBrains Mono for labels). Its only client JavaScript is the small, lazy script for the bit-width explorer; small, lazy scripts are allowed when a feature needs one. There are no third-party scripts, embeds, analytics, or tracking.
 
 ## Setup
 
@@ -50,10 +50,10 @@ Facts that are missing or unconfirmed are listed in [docs/internal/content-open-
 ## Content
 
 - `src/content/profile.ts`: introduction, about copy, writing links, and experience.
-- `src/data/exploring.ts`: the Currently exploring threads, their status, updated date and readings.
+- `src/data/exploring.ts`: the exploring threads listed under Writing, their status, updated date and readings.
 - `src/content/site.ts`: site metadata, section labels, and shared labels.
 - `src/data/sections.ts`: home page section order used by navigation.
-- `src/data/redirects.ts`: legacy `/about/`, `/contact/`, `/resume/` and `/projects/` redirects to home page anchors.
+- `src/data/redirects.ts`: legacy `/about/`, `/contact/` and `/resume/` redirects to home page anchors.
 - `src/data/links.ts`: GitHub, X, LinkedIn, personal and Georgia Tech email, resume file, and the derived `socialLinks` list.
 - `src/data/explorerData.ts`: quantrl-fetch success rates for the bit-width explorer, copied cell by cell from the README key results tables, with a `source` URL per dataset. Missing cells are `null` and show as "Not measured".
 - `src/data/projects.ts`: the uniform project shape, categories, events, case studies, ownership, verified tools, diagrams, and sources.
@@ -61,17 +61,17 @@ Facts that are missing or unconfirmed are listed in [docs/internal/content-open-
 - `src/components/`: shared Astro components.
 - `src/layouts/BaseLayout.astro`: head tags and page landmarks.
 
-The home page is a single page with About, Projects, Currently exploring, Writing, Experience and Contact sections. Each project also has a case study at `/projects/<slug>/`. Projects with `featured: false` appear in a compact list below the featured ones, sorted by `order`.
+After the hero, the home page has the robot playground, Now and previously, Selected projects, Writing and a footer with contact. Selected projects shows the three finished featured projects as single rows. `/projects/` lists every project, each with a closed How it works toggle, and each project also has a case study at `/projects/<slug>/`.
 
 All project additions go in `projects.ts`. Do not invent credentials, results, or links. Unconfirmed content is tracked in `docs/internal/content-open-questions.md`.
 
 ## Currently exploring
 
-The Currently exploring section (`#exploring`) renders the threads in `src/data/exploring.ts`. Old `#research` links land on it through an invisible anchor. Each thread is an open question with a status (`Reading`, `Looking for gaps` or `Sketching`), an `updated` date and a `readings` list. A thread's reading list only appears once it has entries, and every reading needs a real title, authors, year and URL from Alan.
+The Writing section (`#writing`) lists each thread in `src/data/exploring.ts` as one line after the writing links. Old `#exploring` and `#research` links land on it through invisible anchors. Each thread is an open question with a status (`Reading`, `Looking for gaps` or `Sketching`), an `updated` date and a `readings` list. A thread's reading list only appears once it has entries, and every reading needs a real title, authors, year and URL from Alan.
 
 `npm run build` fails if any thread's `updated` date is missing, not a `YYYY-MM-DD` date, in the future, or more than 120 days old. The error names the thread. To refresh it, review the thread (question, status, directions and readings), edit anything that changed, then set its `updated` field in `src/data/exploring.ts` to today's date and rebuild.
 
-The home page has one interactive component, the bit-width explorer in `src/components/sections/Explorer.astro`, placed after Currently exploring. The server renders a static table of every result, so it works without JavaScript. When the section scrolls into view, a small lazy script replaces the table with a slider, task and method toggles, and an inline SVG chart. It has no navigation entry.
+The bit-width explorer in `src/components/ExplorerPanel.astro` sits inside a closed toggle on the quantrl-fetch row of `/projects/`. The server renders a static table of every result, each cell reading mean then lowest to highest seed in parentheses, so it works without JavaScript. Once the browser is idle, a small lazy script replaces the table with a slider, task and method toggles, and an inline SVG chart. On the home page, the robot playground shows only the stage, the precision menu and the distance readout. Its other controls and the comparison table sit in a closed How it works toggle.
 
 ## Static hosting
 
@@ -90,7 +90,7 @@ For Vercel, build with the confirmed production origin and a root base, then ser
 - `robots.txt` is generated by `src/pages/robots.txt.ts`. It allows all crawlers and points to the sitemap at the configured origin and base, for example `Sitemap: https://m-alan08.github.io/personal-site/sitemap.xml`.
 - `sitemap.xml` lists the home page and every project case study.
 - Each indexed page gets a unique title and description, a canonical URL, Open Graph and Twitter card tags, and Person, WebSite and WebPage JSON-LD from `src/data/structuredData.ts`. The home page description is the one-liner `description` in `src/content/site.ts`. Project pages use the project `summary` from `src/data/projects.ts`.
-- `src/pages/og/[slug].png.ts` renders one 1200x630 PNG share image per page with sharp, using the Geist TTF files in `src/assets/fonts/` (converted from the Latin subset of `@fontsource-variable`, licensed under the SIL Open Font License). Project images show the project title and, when the project has a `headline` in `projects.ts`, that headline result. Otherwise they show the summary.
+- `src/pages/og/[slug].png.ts` renders one 1200x630 PNG share image per page with sharp, using TTF files in `src/assets/fonts/`, all licensed under the SIL Open Font License: Soria for the name and titles, Instrument Serif (a Latin subset) for descriptions and results, and Geist Mono for the address. Soria has no hyphen, so titles fall back to Instrument Serif for that character, as on the site. Project images show the project title and, when the project has a `headline` in `projects.ts`, that headline result. Otherwise they show the summary.
 - `public/favicon.svg` is the AM monogram. `src/pages/apple-touch-icon.png.ts` renders the 180x180 Apple touch icon from it at build time.
 - `npm test` runs `scripts/check-seo.mjs` first. It parses every JSON-LD block, checks titles, descriptions, canonical, Open Graph and Twitter tags, share image dimensions and weight (under 150KB), the icons and `robots.txt`, and prints a table of every page.
 
@@ -160,7 +160,9 @@ With the production preview running, `npm run audit:lighthouse` audits every ind
 
 ## Smoke tests
 
-After `npm run build`, `npm test` runs the search and sharing check described above, then serves dist on an ephemeral loopback port and uses Playwright to test every generated page and the 404. It checks HTTP responses, one h1, browser errors, the six section anchors in order (`about`, `projects`, `exploring`, `writing`, `experience`, `contact`) and navigation, the old `#research` anchor landing on `#exploring`, project case study links, and the four legacy redirects. It also drives the robot playground: the policy weights must not load before a visitor shows intent, a click must end in a reach, a target under the table must be refused, and the 100-target benchmark in the browser must match the exported result. Before the browser tests, `scripts/test-policy.mjs` checks the browser actor against PyTorch reference actions for every precision. An existing Chrome installation works locally. Otherwise install the pinned package's browser with `npx playwright-core install chromium`; CI also installs its system dependencies.
+After `npm run build`, `npm test` runs the search and sharing check described above, then serves dist on an ephemeral loopback port and uses Playwright to test every generated page and the 404. It checks HTTP responses, one h1, browser errors, the four navigation links, the home section order after the hero with the removed sections absent, at most one h2 per block, fewer words after the hero than the recorded baseline, every project on `/projects/`, every How it works toggle closed by default and showing its chart, table or steps when opened, the old anchors (`about`, `exploring`, `research` and the rest) landing on the nearest section, the three legacy redirects, body copy on the home page and `/projects/` at 18px or more, no text under 13px on any page, and the hero HTML and computed styles matching `scripts/fixtures/home-baseline.json`. It also drives the robot playground: the policy weights must not load before a visitor shows intent, a click must end in a reach, a target under the table must be refused, and the 100-target benchmark in the browser must match the exported result. Before the browser tests, `scripts/test-policy.mjs` checks the browser actor against PyTorch reference actions for every precision. An existing Chrome installation works locally. Otherwise install the pinned package's browser with `npx playwright-core install chromium`; CI also installs its system dependencies.
+
+Last, `scripts/test-guards.mjs` fails with a plain-English message when an em or en dash appears in `src` or `docs`, when authored source gains a code comment, when an external link in `src/data` or `src/content` is malformed, when the hero loses its name, intro, buttons or portrait, when anything other than the portrait enters the right third of the hero at 1440px, or when a header section link points to a missing anchor.
 
 ## Robot playground policy
 
@@ -168,4 +170,4 @@ The playground section runs the FetchReach SAC + HER actor from [quantrl-fetch](
 
 ## License
 
-The code is released under the [MIT License](LICENSE). Soria, Instrument Serif and the Geist fonts are under the SIL Open Font License; the Soria and Geist licenses are in `src/assets/fonts/`, and Instrument Serif ships its license in `@fontsource/instrument-serif`.
+The code is released under the [MIT License](LICENSE). Bricolage Grotesque, Inter and JetBrains Mono are under the SIL Open Font License and ship their licenses in their `@fontsource` packages. The share image fonts (Soria, Instrument Serif and Geist Mono) are also under the SIL Open Font License, with their licenses in `src/assets/fonts/`.

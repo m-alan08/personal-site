@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import LoopVideo from "./LoopVideo.astro";
+import type { Project } from "../data/projects";
+interface Props {
+  project: Project;
+  eager?: boolean;
+  sizes?: string;
+}
+const {
+  project,
+  eager = false,
+  sizes = "(min-width: 1024px) 40rem, 100vw",
+} = Astro.props;
+const preview = project.preview;
+const media = preview
+  ? undefined
+  : project.cardImage
+    ? { src: project.cardImage.src, alt: project.cardImage.alt, fit: "cover" }
+    : project.image;
+const paper = !project.cardImage && project.image?.tone === "paper";
+const frame = "relative overflow-hidden rounded-xl border border-hairline";
+---
+
+{preview && <LoopVideo clip={preview} />}
+
+{media && (
+  <div class:list={[frame, "aspect-[16/10]", paper ? "bg-paper" : "bg-raised"]}>
+    <Image
+      src={media.src}
+      alt={media.alt}
+      widths={[480, 640, 960, 1280]}
+      sizes={sizes}
+      format="webp"
+      quality={78}
+      loading={eager ? "eager" : "lazy"}
+      class:list={[
+        "block size-full",
+        media.fit === "contain" ? "object-contain" : "object-cover object-top",
+      ]}
+    />
+  </div>
+)}

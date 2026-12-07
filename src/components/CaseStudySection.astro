@@ -1,4 +1,7 @@
 ---
+import type { Project } from "../data/projects";
+import type { Scene } from "../content/caseStudyScenes";
+import CaseStudyScene from "./CaseStudyScene.astro";
 import HyphenSafeText from "./HyphenSafeText.astro";
 interface Props {
   id: string;
@@ -6,38 +9,130 @@ interface Props {
   title: string;
   paragraphs: string[];
   list?: boolean;
+  body?: boolean;
+  wide?: boolean;
+  scene?: Scene;
+  project: Project;
 }
-const { id, number, title, paragraphs, list = false } = Astro.props;
+const {
+  id,
+  number,
+  title,
+  paragraphs,
+  list = false,
+  body = false,
+  wide = false,
+  scene,
+  project,
+} = Astro.props;
+const hasWide = wide;
+const hasText = paragraphs.length > 0;
+const layout = scene
+  ? hasText || body
+    ? "aside"
+    : "stacked"
+  : !hasWide && (!body || id === "sources")
+    ? "split"
+    : "column";
 ---
 
 <section
   id={id}
   aria-labelledby={`${id}-heading`}
   class="border-t border-line pt-10 first:border-t-0 first:pt-0"
+  data-stage-section
 >
-  <p aria-hidden="true" class="text-label tabular-nums text-muted">
-    {String(number).padStart(2, "0")}
-  </p>
-  <h2 id={`${id}-heading`} class="mt-2 text-h2 text-ink">
-    {title}
-  </h2>
-  {paragraphs.length > 0 &&
-    (list ? (
-      <ul role="list" class="mt-5 max-w-reading space-y-3">
-        {paragraphs.map((paragraph) => (
-          <li class="relative pl-6 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
-            <HyphenSafeText text={paragraph} />
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <div class="mt-5 max-w-reading space-y-4">
-        {paragraphs.map((paragraph) => (
-          <p>
-            <HyphenSafeText text={paragraph} />
-          </p>
-        ))}
+  <div
+    class:list={[
+      "grid gap-8",
+      layout === "aside" &&
+        "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12 xl:gap-14",
+      (layout === "split" || layout === "stacked") &&
+        "gap-5 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-12",
+    ]}
+  >
+    <div class:list={["min-w-0", layout === "split" && "contents lg:block"]}>
+      <p
+        aria-hidden="true"
+        class="font-mono text-label tabular-nums text-muted"
+      >
+        {String(number).padStart(2, "0")}
+      </p>
+      <h2 id={`${id}-heading`} class="mt-2 text-h2 text-ink">
+        {title}
+      </h2>
+      {layout !== "split" && (
+        <Fragment>
+          {hasText &&
+            (list ? (
+              <ul
+                role="list"
+                class:list={[
+                  "mt-5 grid max-w-reading gap-3",
+                  layout === "column" &&
+                    "xl:max-w-none xl:grid-cols-2 xl:gap-x-12",
+                ]}
+              >
+                {paragraphs.map((paragraph) => (
+                  <li class="relative pl-6 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
+                    <HyphenSafeText text={paragraph} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="mt-5 max-w-reading space-y-4">
+                {paragraphs.map((paragraph) => (
+                  <p>
+                    <HyphenSafeText text={paragraph} />
+                  </p>
+                ))}
+              </div>
+            ))}
+          <slot />
+        </Fragment>
+      )}
+    </div>
+    {layout === "split" && (
+      <div class="min-w-0 lg:pt-8">
+        {hasText &&
+          (list ? (
+            <ul role="list" class="m-0 grid gap-3 p-0">
+              {paragraphs.map((paragraph) => (
+                <li class="relative max-w-reading pl-6 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
+                  <HyphenSafeText text={paragraph} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div class="max-w-reading space-y-4">
+              {paragraphs.map((paragraph) => (
+                <p>
+                  <HyphenSafeText text={paragraph} />
+                </p>
+              ))}
+            </div>
+          ))}
+        <div class="[&>*:first-child]:mt-0">
+          <slot />
+        </div>
       </div>
-    ))}
-  <slot />
+    )}
+    {scene && (
+      <div
+        class:list={[
+          "min-w-0",
+          layout === "aside" && "lg:sticky lg:top-24 lg:self-start lg:pt-8",
+          layout === "stacked" && "lg:pt-8",
+        ]}
+        data-scene
+      >
+        <CaseStudyScene scene={scene} project={project} />
+      </div>
+    )}
+  </div>
+  {hasWide && (
+    <div class="min-w-0">
+      <slot name="wide" />
+    </div>
+  )}
 </section>

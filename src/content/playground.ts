@@ -1,10 +1,10 @@
 export const playgroundCopy = {
-  label: "Live policy",
-  title: "Give it somewhere to reach",
+  title: "Try my trained arm policy",
   intro:
-    "This arm is driven by the SAC + HER policy from quantrl-fetch, running in your browser. Click or drag to place the red target. Every step, the network reads the arm's position, velocity and the target, then outputs the next move.",
+    "A SAC + HER policy I trained for quantrl-fetch runs in this tab. Click or drag to place the red target, and the network picks every move of the arm.",
+  caseStudyLabel: "quantrl-fetch case study",
   stageLabel:
-    "Robot arm playground. Click or drag to place the target. With the keyboard, use the arrow keys to move the target and the robot reaches for it.",
+    "Robot arm playground. Click or drag to place the target and the robot reaches for it.",
   noScript: "The policy needs JavaScript to run.",
   hint: "give me somewhere to reach",
   status: {
@@ -23,7 +23,7 @@ export const playgroundCopy = {
     latency: "Decision time",
     running: "Running",
   },
-  explore: "Explore the controller",
+  explore: "How it works",
   controllerLegend: "Controller",
   controllers: {
     policy: "Learned policy (SAC + HER)",

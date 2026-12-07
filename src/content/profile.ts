@@ -1,63 +1,65 @@
+import { localPath } from "../data/links";
+
 export interface WritingLink {
   title: string;
   href: string;
   note: string;
 }
 
-export interface Experience {
-  role: string;
-  organization: string;
-  period: string;
-  summary: string;
-  metrics?: string[];
-  href?: string;
-}
+export type RichText = (string | { label: string; href: string })[];
+
+const project = (slug: string) => localPath(`projects/${slug}/`);
 
 export const profile = {
   name: "Alan Mozhoor",
   portraitAlt: "Headshot of Alan Mozhoor in a navy suit and tie",
-  aboutPhotoAlt: "Alan Mozhoor smiling on a beach at sunset",
-  tagline: "Georgia Tech · RL for robotics",
-  headline:
-    "I train reinforcement learning policies for robotics and measure how few bits they need before they stop working.",
+  tagline: "Georgia Tech · Robot learning",
   intro: [
-    "I study math and computer science at Georgia Tech. The question under most of my projects: when a robot has a fast learned controller and a slower planner or VLA model, which one should make which call?",
-  ],
-  availability:
-    "Open to research collaborations and robotics machine learning roles.",
-  currentLabel: "What I'm working on",
+    ["I study computer science and math at Georgia Tech."],
+    [
+      "Currently, I'm working on ",
+      {
+        label: "failure-aware robot control",
+        href: project("failure-aware-robot-control"),
+      },
+      ", ",
+      {
+        label: "RL post-training",
+        href: project("armlab"),
+      },
+      ", and ",
+      {
+        label: "VLA fine-tuning",
+        href: project("vla-finetuning-scaling"),
+      },
+      ". I also document my robot-learning journey on ",
+      { label: "X", href: "https://x.com/alanmozhoor" },
+      ".",
+    ],
+  ] satisfies RichText[],
   current: [
-    {
-      label: "Research",
-      text: "quantrl-fetch, my study of how few bits a robot arm policy needs. Quantization sweeps are done; post-training is next.",
-    },
-    {
-      label: "Startup",
-      text: "Ari AI, where I'm CTO. It reproduces exploits in a sandbox and checks patches before a developer looks at them.",
-    },
-    {
-      label: "Team",
-      text: "The RL post-training teacher pipeline for a SmolVLA robot arm policy.",
-    },
-    {
-      label: "Teaching",
-      text: "Ascent Math, a math tutoring business I co-founded.",
-    },
-  ],
-  about: [
-    "Most of my solo work is reinforcement learning for manipulation. For quantrl-fetch I wrote Soft Actor-Critic and Hindsight Experience Replay from scratch in PyTorch, then cut the actor's precision bit by bit to find where a simulated Fetch arm stops finishing its task.",
-    "On a team robot arm project, I built the success-guided sampling teacher for RL post-training of a SmolVLA policy and helped set up our SO-101 arm. At Ari AI I designed the defense policy for its simulated network defense lab.",
-  ],
-  aboutCurrentLabel: "Currently",
-  aboutCurrent:
-    "Starting RL post-training for quantrl-fetch now that the quantization sweeps are done, and leading the technical work at Ari AI as CTO.",
-  focusLabel: "Focus areas",
-  focus: [
-    "RL for manipulation",
-    "VLA fine-tuning",
-    "Quantization",
-    "Security agents",
-  ],
+    [
+      "I'm especially interested in pairing reinforcement learning with higher-level agentic control, and in how robots can recognize failures, recover, and adapt.",
+    ],
+    [
+      "Outside research, I'm CTO of ",
+      { label: "Ari AI", href: "https://ari-ai-lake.vercel.app/" },
+      " and co-founder of Ascent Math.",
+    ],
+  ] satisfies RichText[],
+  previouslyLabel: "Previously, I:",
+  previously: [
+    [
+      "Explored policy quantization for robotic control through ",
+      { label: "quantrl-fetch", href: project("quantrl-fetch") },
+      ".",
+    ],
+    ["Built an AI voice agent at The Pert Group."],
+    ["Conducted machine learning research at Georgia Southern University."],
+    ["Developed matching and ranking models for Constellation at HackGT 13."],
+  ] satisfies RichText[],
+  availability:
+    "Open to research collaborations and robotics ML opportunities.",
   education: {
     school: "Georgia Institute of Technology",
     shortName: "Georgia Tech",
@@ -67,14 +69,22 @@ export const profile = {
   },
 };
 
-export const writing: { intro: string; links: WritingLink[] } = {
-  intro:
-    "I learn in public. My X series works through reinforcement learning for robotics: RL algorithms, robot learning, vision-language-action models, world models, agentic control and research papers.",
+export const writing: { links: WritingLink[] } = {
   links: [
     {
-      title: "Learning RL for robotics, on X",
+      title: "Learning RL for robotics",
       href: "https://x.com/alanmozhoor",
-      note: "The ongoing post series on my X profile.",
+      note: "My ongoing post series on X about what I'm learning.",
+    },
+    {
+      title: "Failure-Aware Robot Control: V1 release report",
+      href: "https://github.com/m-alan08/failure-aware-robot-control/blob/main/release/public/portfolio_v1_release_report.md",
+      note: "Measured demonstrations, the engineering evaluation and their limits.",
+    },
+    {
+      title: "Failure-Aware Robot Control: held-out confirmations",
+      href: "https://github.com/m-alan08/failure-aware-robot-control/blob/main/docs/PHASE_G4_RESULTS.md",
+      note: "Pre-registered held-out results for the supervisory controller.",
     },
     {
       title: "quantrl-fetch results and method",
@@ -83,46 +93,3 @@ export const writing: { intro: string; links: WritingLink[] } = {
     },
   ],
 };
-
-export const experience: Experience[] = [
-  {
-    role: "Co-founder and head of engineering",
-    organization: "Ascent Math",
-    period: "May 2026 to present",
-    summary:
-      "I co-founded this math tutoring business and built its operations software for scheduling, customer records, lead intake and automated follow-ups.",
-    metrics: [
-      "Automates 85% of administrative work",
-      "Platform grew 3x month over month to 100+ students",
-    ],
-    href: "https://www.joinascentmath.com",
-  },
-  {
-    role: "CTO",
-    organization: "Ari AI",
-    period: "October 2026 to present",
-    summary:
-      "Ari AI started at HackATL and kept going, and was submitted to Y Combinator. I lead the technical work, including the multi-agent security pipeline and the simulated RL defense lab.",
-    href: "https://ari-ai-lake.vercel.app",
-  },
-  {
-    role: "Automation developer",
-    organization: "The Pert Group LLC",
-    period: "November 2025 to August 2026",
-    summary:
-      "I built an AI voice agent with Python, Twilio, the OpenAI API and Make that takes inquiries, order intake and follow-ups and turns LLM output into structured order data.",
-    metrics: [
-      "Handles 150+ interactions a month",
-      "Completes 83.7% of tasks without a person",
-      "Cut handling time by 65%",
-    ],
-  },
-  {
-    role: "Applied mathematics and machine learning research",
-    organization: "Georgia Southern University",
-    period: "June 2025 to July 2025",
-    summary:
-      "I trained a TensorFlow CNN to tell tinea from circular eczema in skin images and presented the work in a university-hosted research program.",
-    metrics: ["About 96% validation accuracy"],
-  },
-];

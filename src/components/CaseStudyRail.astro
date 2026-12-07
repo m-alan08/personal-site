@@ -11,7 +11,7 @@ const { sections } = Astro.props;
   data-case-study-rail
   class="hidden lg:sticky lg:top-24 lg:block lg:self-start"
 >
-  <p aria-hidden="true" class="text-eyebrow uppercase text-muted">
+  <p aria-hidden="true" class="font-mono text-eyebrow uppercase text-muted">
     {caseStudyLabels.onThisPage}
   </p>
   <ol role="list" class="mt-3 border-l border-line">
@@ -21,7 +21,7 @@ const { sections } = Astro.props;
           href={`#${section.id}`}
           class="-ml-px flex min-h-11 items-baseline gap-3 border-l border-transparent pl-4 text-small text-muted transition-colors duration-150 hover:text-ink aria-[current=true]:border-accent aria-[current=true]:text-accent motion-reduce:transition-none"
         >
-          <span class="text-label tabular-nums">
+          <span class="font-mono text-label tabular-nums">
             {String(index + 1).padStart(2, "0")}
           </span>
           {section.title}
@@ -57,6 +57,8 @@ const { sections } = Astro.props;
           ? linked
           : (sections.filter(isOnScreen).at(-1) ?? active);
     }
+    for (const section of sections)
+      section.toggleAttribute("data-active", section === active);
     for (const link of links) {
       if (link.hash === `#${active?.id}`)
         link.setAttribute("aria-current", "true");

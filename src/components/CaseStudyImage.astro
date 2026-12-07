@@ -26,7 +26,7 @@ const portrait = image.src.height > image.src.width;
 <figure class:list={["m-0", className]}>
   <div
     class:list={[
-      "rounded-lg border border-line",
+      "rounded-xl border border-line",
       image.tone === "paper" ? "bg-paper p-4 sm:p-6" : "bg-surface p-2",
     ]}
   >
@@ -41,7 +41,7 @@ const portrait = image.src.height > image.src.width;
       fetchpriority={eager ? "high" : "auto"}
       style={{ maxWidth: `${image.src.width}px` }}
       class:list={[
-        "mx-auto block h-auto w-full rounded-md",
+        "mx-auto block h-auto w-full rounded-xl",
         portrait && "sm:max-w-md!",
         enhance && "brightness-105 contrast-125 saturate-110",
       ]}

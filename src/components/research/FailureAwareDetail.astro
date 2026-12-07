@@ -1,0 +1,122 @@
+---
+import {
+  farcContrasts,
+  farcCopy,
+  farcDemos,
+  farcLinks,
+  farcReproducibility,
+} from "../../content/failureAwareControl";
+import HowItWorks from "../HowItWorks.astro";
+import HyphenSafeText from "../HyphenSafeText.astro";
+import TextLink from "../TextLink.astro";
+import DemoBars from "./DemoBars.astro";
+import ForestPlot from "./ForestPlot.astro";
+import SmokeTable from "./SmokeTable.astro";
+interface Props {
+  part: "architecture" | "results" | "reproducibility";
+}
+const { part } = Astro.props;
+---
+
+{part === "architecture" && (
+  <>
+    <div class="mt-10 grid max-w-reading gap-6">
+      {farcCopy.components.map((component) => (
+        <div>
+          <h3 class="text-h3 text-ink">{component.title}</h3>
+          <p class="mt-2 text-muted">
+            <HyphenSafeText text={component.text} />
+          </p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 max-w-reading">
+      <h3 class="text-h3 text-ink">{farcCopy.boundaryTitle}</h3>
+      <ul role="list" class="mt-3 space-y-2 text-muted">
+        {farcCopy.boundary.map((line) => (
+          <li>
+            <HyphenSafeText text={line} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </>
+)}
+{part === "results" && (
+  <>
+    <div class="mt-6">
+      <h3 class="text-h3 text-ink">{farcCopy.evidenceTitle}</h3>
+      <p class="mt-2 max-w-reading text-muted">
+        <HyphenSafeText text={farcCopy.evidenceIntro} />
+      </p>
+      <ForestPlot
+        contrasts={farcContrasts}
+        alt={farcCopy.forestAlt}
+        axis={farcCopy.forestAxis}
+        caption={farcCopy.forestCaption}
+      />
+      <div class="mt-4 max-w-reading">
+        <HowItWorks summary={farcCopy.evidenceDetails}>
+          <ul role="list" class="grid gap-2 text-muted">
+            {farcCopy.comparators.map((line) => (
+              <li>
+                <HyphenSafeText text={line} />
+              </li>
+            ))}
+          </ul>
+        </HowItWorks>
+      </div>
+    </div>
+    <div class="mt-12">
+      <h3 class="text-h3 text-ink">{farcCopy.demosTitle}</h3>
+      <p class="mt-2 max-w-reading text-muted">
+        <HyphenSafeText text={farcCopy.demosIntro} />
+      </p>
+      <div class="mt-6 grid gap-8 rounded-xl border border-line bg-canvas/60 p-4 sm:p-6">
+        {farcDemos.map((demo) => (
+          <DemoBars demo={demo} />
+        ))}
+      </div>
+      <p class="mt-3 max-w-reading text-small text-muted">
+        <HyphenSafeText text={farcCopy.demosNote} />{" "}
+        <TextLink href={farcLinks.selection}>
+          {farcCopy.selectionLabel}
+        </TextLink>
+      </p>
+    </div>
+    <div class="mt-12">
+      <h3 class="text-h3 text-ink">{farcCopy.smokeTitle}</h3>
+      <p class="mt-2 max-w-reading text-muted">
+        <HyphenSafeText text={farcCopy.smokeIntro} />
+      </p>
+      <SmokeTable />
+      <p class="mt-3 max-w-reading text-small text-muted">
+        <HyphenSafeText text={farcCopy.smokeNote} />
+      </p>
+    </div>
+  </>
+)}
+{part === "reproducibility" && (
+  <>
+    <p class="mt-5 max-w-reading">
+      <HyphenSafeText text={farcCopy.reproIntro} />
+    </p>
+    <ul
+      role="list"
+      class="mt-5 grid max-w-reading gap-3 xl:max-w-none xl:grid-cols-2 xl:gap-x-12"
+    >
+      {farcReproducibility.map((line) => (
+        <li class="relative pl-6 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
+          <HyphenSafeText text={line} />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-5 max-w-reading text-muted">
+      <HyphenSafeText text={farcCopy.reproNote} />
+    </p>
+    <h3 class="mt-10 text-h3 text-ink">{farcCopy.accessTitle}</h3>
+    <p class="mt-2 max-w-reading text-muted">
+      <HyphenSafeText text={farcCopy.access} />
+    </p>
+  </>
+)}

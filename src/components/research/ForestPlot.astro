@@ -1,0 +1,109 @@
+---
+import type { Contrast } from "../../content/failureAwareControl";
+import HyphenSafeText from "../HyphenSafeText.astro";
+interface Props {
+  contrasts: Contrast[];
+  alt: string;
+  axis: string;
+  caption: string;
+}
+const { contrasts, alt, axis, caption } = Astro.props;
+const min = -10;
+const max = 50;
+const ticks = [-10, 0, 10, 20, 30, 40, 50];
+const position = (value: number) => `${((value - min) / (max - min)) * 100}%`;
+const signed = (value: number) =>
+  `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value)}`;
+const rowDelay = (index: number) => 200 + index * 160;
+const interval = (contrast: Contrast) =>
+  `[${signed(contrast.low)}, ${signed(contrast.high)}]`;
+---
+
+<figure class="m-0 mt-6" data-reveal>
+  <div
+    role="img"
+    aria-label={alt}
+    class="rounded-xl border border-line bg-canvas/60 p-4 sm:p-6"
+  >
+    <ul role="list" class="m-0 grid list-none gap-4 p-0" aria-hidden="true">
+      {contrasts.map((contrast, index) => (
+        <li class="grid gap-1 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:items-center md:gap-4">
+          <p class="m-0 text-small text-ink">
+            <HyphenSafeText text={contrast.label} />
+            <span class="block font-mono text-label text-muted tabular-nums">
+              {signed(contrast.value)} {interval(contrast)}
+            </span>
+          </p>
+          <div class="relative h-6">
+            <span
+              class="absolute inset-y-[-0.5rem] w-px border-l border-dashed border-ink/40"
+              style={{ left: position(0) }}
+            ></span>
+            <span
+              class:list={[
+                "absolute top-1/2 h-px -translate-y-1/2",
+                contrast.value < 0 ? "bg-accent" : "bg-ink/50",
+              ]}
+              data-grow
+              style={{
+                left: position(contrast.low),
+                width: `calc(${position(contrast.high)} - ${position(contrast.low)})`,
+                "--origin": `${((contrast.value - contrast.low) / (contrast.high - contrast.low)) * 100}%`,
+                "--d": `${rowDelay(index) + 900}ms`,
+              }}
+            ></span>
+            {[contrast.low, contrast.high].map((end) => (
+              <span
+                class:list={[
+                  "absolute top-1/2 h-2.5 w-px -translate-x-1/2 -translate-y-1/2",
+                  contrast.value < 0 ? "bg-accent" : "bg-ink/50",
+                ]}
+                data-fade
+                style={{
+                  left: position(end),
+                  "--d": `${rowDelay(index) + 1300}ms`,
+                }}
+              ></span>
+            ))}
+            <span
+              class:list={[
+                "absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2",
+                contrast.value < 0
+                  ? "rotate-45 border border-accent bg-canvas"
+                  : "rounded-full bg-ink",
+              ]}
+              data-slide
+              style={{
+                left: position(contrast.value),
+                "--from": position(0),
+                "--d": `${rowDelay(index)}ms`,
+              }}
+            ></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div
+      class="mt-2 grid md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-4"
+      aria-hidden="true"
+    >
+      <span></span>
+      <div class="relative h-5">
+        {ticks.map((tick) => (
+          <span
+            class="absolute top-0 -translate-x-1/2 font-mono text-label text-muted tabular-nums"
+            style={{ left: position(tick) }}
+          >
+            {signed(tick)}
+          </span>
+        ))}
+      </div>
+    </div>
+    <p class="m-0 mt-4 font-mono text-label text-muted" aria-hidden="true">
+      {axis}. Filled points are gains; the red diamond is a loss.
+    </p>
+  </div>
+  <figcaption class="mt-3 max-w-reading text-small text-muted">
+    {caption}
+  </figcaption>
+</figure>

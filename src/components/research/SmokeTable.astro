@@ -1,0 +1,45 @@
+---
+import { farcCopy, farcSmoke } from "../../content/failureAwareControl";
+---
+
+<div
+  class="mt-6 overflow-x-auto rounded-xl border border-line bg-canvas/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+  role="region"
+  aria-label={farcCopy.smokeTitle}
+  tabindex="0"
+>
+  <table class="w-full min-w-[28rem] border-collapse text-left text-small">
+    <caption class="caption-bottom px-4 py-3 text-left text-muted">
+      {farcCopy.smokeCaption}
+    </caption>
+    <thead>
+      <tr class="border-b border-line">
+        {farcCopy.smokeColumns.map((column, index) => (
+          <th
+            scope="col"
+            class:list={[
+              "px-3 py-3 font-mono text-label font-normal text-muted sm:px-4",
+              index > 0 && "text-right",
+            ]}
+          >
+            {column}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {farcSmoke.map((row) => (
+        <tr class="border-b border-line last:border-b-0">
+          <th scope="row" class="px-3 py-3 font-normal text-ink sm:px-4">
+            {row.condition}
+          </th>
+          {row.rates.map((rate) => (
+            <td class="px-3 py-3 text-right font-mono text-ink tabular-nums sm:px-4">
+              {rate}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

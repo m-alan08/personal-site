@@ -7,6 +7,12 @@ export const links = {
   resumeFile: "resume.pdf",
 };
 
+export function newTabAttrs(href: string) {
+  return /^https?:\/\/|\.pdf$/.test(href)
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
+}
+
 export function localPath(path = ""): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 }
@@ -14,6 +20,8 @@ export function localPath(path = ""): string {
 export const localLinks = {
   home: localPath(),
   projects: localPath("projects/"),
+  writing: localPath("writing/"),
+  livePolicy: `${localPath()}#live-policy`,
   resume: localPath("resume/"),
   notFound: localPath("404.html"),
   favicon: localPath("favicon.svg"),

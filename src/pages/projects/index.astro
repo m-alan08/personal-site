@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PlannerFigure from "../../components/PlannerFigure.astro";
+import ProjectEntry from "../../components/ProjectEntry.astro";
+import { site } from "../../content/site";
+import { orderedProjects } from "../../data/projects";
+const finished = orderedProjects.filter((project) => !project.progress);
+const groups = [
+  {
+    id: "robotics",
+    title: site.projectGroups.robotics,
+    projects: finished.filter((project) => project.category !== "Hackathon"),
+  },
+  {
+    id: "in-progress",
+    title: site.projectGroups.inProgress,
+    projects: orderedProjects.filter((project) => project.progress),
+  },
+  {
+    id: "builds",
+    title: site.projectGroups.builds,
+    projects: finished.filter((project) => project.category === "Hackathon"),
+  },
+];
+---
+
+<BaseLayout
+  title={site.allProjects}
+  description={site.allProjectsDescription}
+  wide
+>
+  <div class="flex items-center justify-between gap-8 md:-mb-[4.4rem] md:pt-12">
+    <h1 class="text-projects-title text-ink">{site.allProjects}</h1>
+    <PlannerFigure />
+  </div>
+  {groups.map((group, groupIndex) => (
+    <section
+      aria-labelledby={`${group.id}-heading`}
+      class="mt-12"
+      data-project-group={group.id}
+    >
+      <h2
+        id={`${group.id}-heading`}
+        class="border-b border-line pb-3 font-mono text-eyebrow uppercase text-muted"
+      >
+        {group.title}
+      </h2>
+      <div class="mt-10" data-project-list>
+        {group.projects.map((project, index) => (
+          <ProjectEntry
+            project={project}
+            eager={groupIndex === 0 && index === 0}
+          />
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

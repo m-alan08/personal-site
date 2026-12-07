@@ -132,7 +132,7 @@ try {
             [],
             `${label}: spaces collapsed between flex items`,
           );
-          assert.equal(state.fontSize, width >= 1024 ? "19px" : "18px");
+          assert.equal(state.fontSize, "17px");
           assert.equal(state.scrollBehavior, "auto");
           assert.ok(
             state.scripts.every((source) => new URL(source).origin === origin),
@@ -292,13 +292,16 @@ try {
     "wheel scrolling stays native",
   );
   await page.emulateMedia({ media: "print", colorScheme: "dark" });
-  for (const selector of ["header", "footer"])
-    assert.equal(
-      await page
-        .locator(selector)
-        .evaluate((element) => getComputedStyle(element).display),
-      "none",
-    );
+  assert.equal(
+    await page
+      .locator("header")
+      .evaluate((element) => getComputedStyle(element).display),
+    "none",
+  );
+  assert.ok(
+    await page.locator('footer a[href^="mailto:"]').first().isVisible(),
+    "the printed page keeps the contact email",
+  );
   assert.equal(
     await page
       .locator("body")

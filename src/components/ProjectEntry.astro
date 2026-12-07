@@ -1,0 +1,96 @@
+---
+import type { Project } from "../data/projects";
+import { projectLink } from "../data/links";
+import { playgroundCopy } from "../content/playground";
+import { explorerCopy } from "../data/explorerData";
+import { caseStudyExtras, caseStudyLabels } from "../content/caseStudyPage";
+import ExplorerPanel from "./ExplorerPanel.astro";
+import HowItWorks from "./HowItWorks.astro";
+import HyphenSafeText from "./HyphenSafeText.astro";
+import ProjectChart from "./ProjectChart.astro";
+import ProjectLinks from "./ProjectLinks.astro";
+import ProjectThumb from "./ProjectThumb.astro";
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const meta = [project.status, project.event?.dates].filter(Boolean).join(", ");
+const hasMedia = Boolean(project.preview || project.image);
+const hasExplorer = project.slug === "quantrl-fetch";
+const highlight = caseStudyExtras[project.slug]?.highlight;
+const evidence = highlight
+  ? highlight.kind === "result"
+    ? {
+        label: caseStudyLabels.keyResult,
+        text: `${highlight.value} ${highlight.label}`,
+      }
+    : { label: caseStudyLabels.status, text: highlight.text }
+  : undefined;
+---
+
+<article
+  id={project.slug}
+  data-project-entry
+  class:list={[
+    "grid scroll-mt-8 gap-6 border-t border-hairline py-12 first:border-t-0 first:pt-0 sm:scroll-mt-20 lg:gap-x-12",
+    hasMedia && "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
+  ]}
+>
+  {hasMedia && (
+    <div class="min-w-0">
+      <ProjectThumb project={project} eager={eager} />
+    </div>
+  )}
+  <div class="grid min-w-0 content-start gap-3 lg:pt-2">
+    <h3 class="m-0 text-h3 text-ink">
+      <a
+        href={projectLink(project.slug)}
+        class="inline-block py-2 transition-colors duration-150 hover:text-accent motion-reduce:transition-none"
+      >
+        <HyphenSafeText text={project.title} />
+      </a>
+    </h3>
+    <p class="m-0 font-mono text-label uppercase text-muted">
+      {project.progress && (
+        <span class="text-accent">{project.progress} · </span>
+      )}
+      {meta}
+    </p>
+    <p class="m-0 max-w-reading text-muted">
+      <HyphenSafeText text={project.summary} />
+    </p>
+    {evidence && (
+      <p class="m-0 max-w-reading text-ink">
+        <span class="font-mono text-label uppercase text-muted">
+          {evidence.label}:{" "}
+        </span>
+        <HyphenSafeText text={evidence.text} />
+      </p>
+    )}
+    <div class="mt-2">
+      <ProjectLinks project={project} />
+    </div>
+  </div>
+  <div class="grid lg:col-span-2">
+    <HowItWorks summary={playgroundCopy.explore} data-how-it-works>
+      <ol class="grid max-w-reading list-decimal gap-3 pl-6 text-muted">
+        {project.approach.map((step) => (
+          <li>
+            <HyphenSafeText text={step} />
+          </li>
+        ))}
+      </ol>
+      {project.cardChart && (
+        <div data-how-chart class="mt-6 max-w-[40rem]">
+          <ProjectChart chart={project.cardChart} />
+        </div>
+      )}
+    </HowItWorks>
+    {hasExplorer && (
+      <HowItWorks summary={explorerCopy.title} data-how-it-works>
+        <ExplorerPanel />
+      </HowItWorks>
+    )}
+  </div>
+</article>

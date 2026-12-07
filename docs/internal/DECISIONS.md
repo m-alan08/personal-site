@@ -135,3 +135,37 @@
 
 - The Explorer used to mount when it scrolled within 200px of the viewport. Swapping the static tables for the interactive chart shrinks the section by about 530px at 390px, so a smooth anchor jump from the menu to Writing, Experience or Contact passed through it, triggered the swap mid-scroll and overshot the heading by about 500px. A first Tab pass also skipped its controls, which were still `hidden`.
 - The Explorer now mounts in an idle callback after load (a 2 second timeout, `setTimeout` where `requestIdleCallback` is missing). The chart module is still a lazy dynamic import, the static tables stay as the no JavaScript fallback, and the swap finishes before a visitor can navigate.
+
+## Overnight run
+
+- No visual or copy pull request was opened because the audit found no defect to fix; the remaining first impression issues (Experience timeline, repeated "currently" content, share image font) need Alan's decision because they delete or restyle content.
+- The hero's empty right third is now enforced by `scripts/test-guards.mjs`: at 1440px only the portrait and its glow may sit there.
+- The portrait glow from PR #90 is a seventh glow location; the six item list in design notes was left as written and the mismatch reported.
+- The custom domain move keeps apex as the main address with `www` as a `CNAME`, and is staged as a placeholder pull request so no URL changes until a domain is owned.
+
+## About trim and portrait glow
+
+- About's "Currently" box is removed at Alan's request because "What I'm working on" under the Playground already says the same thing. The Focus areas chips stay in About's right column.
+- The crimson halo behind the hero portrait (`atmo-portrait`, PR #90) is now the seventh allowed glow location in `docs/design-notes.md`, at Alan's request.
+
+## Share image fonts
+
+- Share images now match the site: Soria for the name and project titles, Instrument Serif for descriptions and results, Geist Mono for the address. Alan picked this after seeing side by side previews of all six images. Sizes went up slightly because both fonts are narrow, and every image still fits above the footer rule.
+
+## Case study at a glance card
+
+- Case study pages get a third column from 1024px: a sticky "At a glance" card built only from existing project data. It leads with the key result (or the status line when there is no result yet), then the question, scope, my part, stack and links. Alan picked this over a facts-only card after side by side previews, because the right side of every project page was empty.
+- Results figures and the pipeline stepper now sit in the narrower middle column on desktop (about 478px wide at 1440px instead of 846px). Alan saw this tradeoff before choosing. Below 1024px the card is hidden and pages are unchanged.
+
+## External links and print
+
+- Every link that leaves the site now opens in a new tab with `rel="noopener noreferrer"`, at Alan's request, through one helper (`newTabAttrs` in `src/data/links.ts`). The resume PDF opens in a new tab too, at Alan's request. Email links and other links within the site still open in place. `npm test` fails if a built page has an external link without it.
+- The whole case study is one `article`, and the print rule that keeps articles on one page pushed it past a nearly blank first page. The rule now skips the top level `main > article`, so printing starts with the case study on page one. Cards and list items still stay together.
+
+## Simpler home page
+
+- After the hero the home page keeps four blocks and the footer: the playground, Now and previously, Selected projects and Writing. About, the current work strip, Experience, Currently exploring, the explorer and the Contact section are gone from it. Their facts live in Now and previously, Writing, the footer and `/projects/`.
+- `playground.ts` stays untouched, so the controls it needs (controller toggle, replay, the 100 target run, depth slider, steps and decision time readouts, comparison table) stay in the page inside the closed How it works toggle.
+- `/projects/` becomes a real page instead of a redirect. Old `#about`, `#exploring` and `#research` links resolve through invisible anchors.
+- Body copy after the hero is 18px or more, and no text on any page is under 13px. The hero keeps its smaller label and availability sizes because it must not change.
+- Experience summaries and metrics, thread questions and readings, and writing notes stay in the data files even though the home page no longer shows them, since they are source facts rather than layout.

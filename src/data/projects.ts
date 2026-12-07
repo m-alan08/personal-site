@@ -1,14 +1,16 @@
 import type { ImageMetadata } from "astro";
 import quantrlFetchImage from "../assets/projects/quantrl-fetch.png";
-import quantrlFetchResults from "../assets/projects/quantrl-fetch-results.png";
-import ariAiConsole from "../assets/projects/ari-ai-console.png";
-import ariAiDefenseLab from "../assets/projects/ari-ai-defense-lab.png";
+import ariLiveDefense from "../assets/projects/ari-live-defense.png";
+import ariLanding from "../assets/projects/ari-landing.jpg";
+import farcRecovery from "../assets/projects/farc-recovery.png";
 import constellationImage from "../assets/projects/constellation.png";
 import constellationPoster from "../assets/projects/constellation-poster.png";
 import constellationShowcase from "../assets/projects/constellation-showcase.png";
 import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
-import ariAiCard from "../assets/projects/ari-ai-console-card.webp";
+import { farcSources } from "../content/failureAwareControl";
+import { mediaCredits } from "../content/site";
+import { localLinks, localPath } from "./links";
 
 export interface ProjectImage {
   src: ImageMetadata;
@@ -22,6 +24,16 @@ export interface ProjectCardImage {
   caption: string;
   frame?: "screen" | "bleed";
 }
+export interface ProjectPreview {
+  video: string;
+  type: "video/mp4" | "video/webm";
+  poster: ImageMetadata;
+  label: string;
+  aspect: string;
+  crop?: { width: number; offset: number };
+  credit?: string;
+}
+export type ProjectProgress = "In progress" | "Ongoing" | "Planned experiment";
 export interface ProjectChartSeries {
   label: string;
   values: number[];
@@ -55,7 +67,7 @@ export interface Pipeline {
 export interface ProjectLink {
   label: string;
   href: string;
-  kind: "repository" | "demo" | "writeup" | "source";
+  kind: "website" | "repository" | "demo" | "writeup" | "source";
 }
 export interface Project {
   category: "Research" | "Robotics" | "Hackathon";
@@ -82,16 +94,93 @@ export interface Project {
   writeup: string[];
   links?: ProjectLink[];
   contribution?: string;
-  featured?: boolean;
   order?: number;
-  tier?: "in-progress";
   image?: ProjectImage;
   gallery?: ProjectImage[];
   cardImage?: ProjectCardImage;
   cardChart?: ProjectCardChart;
+  preview?: ProjectPreview;
+  progress?: ProjectProgress;
 }
 
 export const projects: Project[] = [
+  {
+    category: "Research",
+    event: null,
+    role: "I did the research alone: experiment design, pre-registration, the controller, evaluation and the V1 packaging. The frozen policies come from my quantization project.",
+    problem:
+      "A policy trained under nominal dynamics can fail when the robot it runs on behaves differently. Actuator latency is a simple case: the policy issues a command for the state it sees, and the command lands a few steps later. I asked whether a frozen SAC+HER policy can recover from actuator delay through online system identification and contact-aware compensation, with no further policy training. The policy, its weights and its normalizer stay fixed; only the control architecture around it changes.",
+    approach: [
+      "Estimate the actuator delay online from the commands the controller issued and the gripper motion it observed.",
+      "When the estimate is reliable, predict the gripper and object state through the queue of delayed actions with a frozen learned contact model, and give the policy that predicted state.",
+      "Watch for changes in the delay with a CUSUM detector, switch compensation off when it goes stale, and switch it back on after re-identification.",
+    ],
+    lessons: [
+      "Changing what a frozen policy sees recovered far more under persistent delay than any recovery action or retraining arm I tried.",
+      "Pre-registered gates made the negative results usable: warning-triggered recovery, residual corrections, three retraining variants and residual RL were each ruled out by a gate set before the run.",
+      "A safety comparison against the plain policy matters as much as the headline: under transient delay, compensation still loses to doing nothing.",
+    ],
+    limitations: [
+      "Intermittent delay can make compensation worse than the frozen baseline, and the held-out transient non-inferiority test against frozen SAC failed.",
+      "Observations are simulator-state poses and velocities, not validated camera perception.",
+      "Delay is modeled as integer pure transport delay. Real servo jitter, asynchronous execution, packet loss and sensing add problems this model does not cover.",
+      "The contact model was trained in this simulator. No physical hardware transfer has been shown.",
+      "Reaching the goal in 50 steps says nothing about safe contact forces or collision avoidance, and no general robustness claim is supported.",
+      "Future directions, not done: SO-101/102 integration with calibrated observation adapters, timestamp-aware execution, physical actuator identification, real contact modeling and hardware safety validation.",
+    ],
+    diagram: null,
+    sources: farcSources,
+    devpost: "",
+    interactive: "none",
+    slug: "failure-aware-robot-control",
+    preview: {
+      video: localPath("media/farc-persistent-recovery.mp4"),
+      type: "video/mp4",
+      aspect: "960 / 472",
+      crop: { width: 200, offset: 50 },
+      credit: mediaCredits.fetch,
+      poster: farcRecovery,
+      label:
+        "Looping FetchPush simulation under a persistent three-step actuator delay: the disturbed baseline policy misses the goal and ends at 15.8 cm, labeled FAILURE, while Candidate C compensates and ends at 3.5 cm, labeled SUCCESS",
+    },
+    title: "Failure-Aware Robot Control",
+    summary:
+      "Can a frozen RL policy recover from actuator delay without retraining? Online actuator identification, learned contact prediction and supervisory switching recover a FetchPush SAC policy in simulation.",
+    question:
+      "Can a frozen policy recover from actuator delay without retraining?",
+    ownership: "Solo project",
+    status: "V1 released; simulation only",
+    scope:
+      "Independent simulation research and a reproducible engineering release. Not peer reviewed and not tested on hardware.",
+    technology: [
+      "Python",
+      "PyTorch",
+      "MuJoCo",
+      "Gymnasium Robotics",
+      "SAC",
+      "HER",
+      "NumPy",
+      "pytest",
+      "GitHub Actions",
+    ],
+    repository: "https://github.com/m-alan08/failure-aware-robot-control",
+    writeup: [],
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/m-alan08/failure-aware-robot-control",
+        kind: "repository",
+      },
+      {
+        label: "Release report",
+        href: "https://github.com/m-alan08/failure-aware-robot-control/blob/main/release/public/portfolio_v1_release_report.md",
+        kind: "writeup",
+      },
+    ],
+    contribution:
+      "Everything: hypotheses, controller, experiments, statistics and release.",
+    order: 1,
+  },
   {
     category: "Research",
     event: null,
@@ -176,19 +265,20 @@ export const projects: Project[] = [
         },
       ],
     },
+    preview: {
+      video: localPath("media/quantrl-fetch-ptq4-vs-qat4.mp4"),
+      type: "video/mp4",
+      aspect: "728 / 360",
+      credit: mediaCredits.fetch,
+      poster: quantrlFetchImage,
+      label:
+        "Looping FetchReach clip: a 4-bit post-training quantized policy beside a 4-bit quantization-aware fine-tuned policy reaching the same goal",
+    },
     image: {
       src: quantrlFetchImage,
       alt: "FetchReach simulation of the robot arm, comparing a 4-bit post-training quantized policy with a 4-bit quantization-aware fine-tuned policy",
       fit: "contain",
     },
-    gallery: [
-      {
-        src: quantrlFetchResults,
-        alt: "FetchReach results plot: success rate and final distance against bit width for PTQ, QAT fine-tuning, and QAT from scratch, averaged over 3 training seeds",
-        fit: "contain",
-        tone: "paper",
-      },
-    ],
     title: "Quantization-aware RL for robotic arm control",
     summary:
       "How few bits does a robot arm policy need? Quantization-aware fine-tuning brings a 4-bit actor back to full FetchReach success; 3 bits breaks every method.",
@@ -224,28 +314,35 @@ export const projects: Project[] = [
         href: "https://github.com/m-alan08/quantrl-fetch#key-results",
         kind: "writeup",
       },
+      {
+        label: "Try the live policy",
+        href: localLinks.livePolicy,
+        kind: "demo",
+      },
     ],
     contribution:
       "Everything: algorithms, quantization, experiments and analysis.",
-    featured: true,
-    order: 1,
+    order: 2,
   },
   {
     slug: "ari-ai",
-    cardImage: {
-      src: ariAiCard,
-      alt: "Ari AI landing page headline, Find the flaw. Prove the fix., above an illustrated pipeline strip labeled not a recorded run",
-      caption: "Ari AI landing page; the pipeline strip is an illustration",
+    preview: {
+      video: localPath("media/ari-landing-scroll.webm"),
+      type: "video/webm",
+      aspect: "16 / 10",
+      poster: ariLanding,
+      label:
+        "Screen recording of the public ARI website: the ARI wordmark over animated contour lines, then a slow scroll through the problem and how it works sections and back to the top",
     },
     image: {
-      src: ariAiConsole,
-      alt: "Ari AI landing page with the headline Find the flaw. Prove the fix. above its seven-stage pipeline from understand to monitor",
+      src: ariLanding,
+      alt: "ARI landing page: the ARI wordmark over dark animated contour lines, with Go to projects and How It Works buttons",
       fit: "cover",
     },
     gallery: [
       {
-        src: ariAiDefenseLab,
-        alt: "Ari AI Defense Lab network view replaying a recorded run, with the defender slowing traffic to the API server",
+        src: ariLiveDefense,
+        alt: "Ari Live Defense map in the current console, labelled sample layout: internet, gateway, API, identity, payments and database components with health states and dashed dependency lines",
         fit: "contain",
       },
     ],
@@ -257,6 +354,7 @@ export const projects: Project[] = [
     question: "Can an agent show that a fix actually works?",
     ownership: "Team project",
     status: "In development",
+    progress: "Ongoing",
     scope: "Team project. I'm the CTO.",
     technology: [
       "Python",
@@ -309,7 +407,11 @@ export const projects: Project[] = [
     devpost: "",
     interactive: "none",
     links: [
-      { label: "Demo", href: "https://ari-ai-lake.vercel.app", kind: "demo" },
+      {
+        label: "Website",
+        href: "https://ari-ai-lake.vercel.app/",
+        kind: "website",
+      },
       {
         label: "Repository",
         href: "https://github.com/adamissac/ari-ai",
@@ -317,8 +419,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "CTO: defense policy and security pipeline.",
-    featured: true,
-    order: 2,
+    order: 3,
   },
   {
     category: "Robotics",
@@ -372,6 +473,7 @@ export const projects: Project[] = [
     question: "Where should post-training spend its effort?",
     ownership: "Team project",
     status: "Teacher pipeline built; distillation next",
+    progress: "In progress",
     scope:
       "I own the SGS sampler, PPO teacher, simulation environments and evaluation, and helped set up the SO-101 arm.",
     technology: ["Python", "JAX", "MuJoCo", "MJX", "MuJoCo Warp", "SmolVLA"],
@@ -383,9 +485,7 @@ export const projects: Project[] = [
     ],
     contribution:
       "SGS sampler, PPO teacher, simulation environments and evaluation.",
-    featured: true,
-    order: 3,
-    tier: "in-progress",
+    order: 4,
   },
   {
     category: "Research",
@@ -417,6 +517,7 @@ export const projects: Project[] = [
     question: "How much does VLA pretraining help with little data?",
     ownership: "Solo project",
     status: "Environment setup; experiments next",
+    progress: "Planned experiment",
     scope: "Environment setup in progress; experiments come next.",
     technology: ["Python", "PyTorch", "LIBERO", "SmolVLA", "pi0", "ACT"],
     repository: "https://github.com/m-alan08/vla-finetuning-scaling",
@@ -431,8 +532,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Experiment design.",
-    featured: false,
-    order: 5,
+    order: 6,
   },
   {
     slug: "constellation",
@@ -553,7 +653,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Matching, ranking models and match explanations.",
-    order: 4,
+    order: 5,
   },
 ];
 

@@ -6,3 +6,7 @@ AGENTS.md
 package-lock.json
 public/models/
 scripts/policy/*.json
+scripts/fixtures/
+training/planner-policy/runs/
+training/planner-policy/results/
+training/planner-policy/results-range200/

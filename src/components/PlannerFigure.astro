@@ -1,0 +1,230 @@
+---
+import { plannerCopy as copy } from "../content/planner";
+import { clearance, field } from "./planner/plan";
+import { localPath } from "../data/links";
+
+const boxes = [
+  { x: 168, y: 28, w: 40, h: 96 },
+  { x: 286, y: 106, w: 64, h: 32 },
+];
+const gridX = Array.from({ length: field.width / 20 + 1 }, (_, i) => i * 20);
+const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
+---
+
+<figure
+  class="relative z-10 hidden w-[24rem] shrink-0 md:block lg:w-[30rem] xl:w-[34rem] 2xl:w-[38rem]"
+  data-planner
+>
+  <figcaption class="absolute inset-x-0 bottom-full mb-2 text-center text-small text-muted">
+    <span class="block">{copy.hint}</span>
+    <span class="block" data-method="scripted" hidden>
+      {copy.scripted}
+    </span>
+  </figcaption>
+  <p class="sr-only" aria-live="polite" data-planner-status></p>
+  <div
+    data-planner-stage
+    data-model-base={localPath("models/planner-nav/")}
+    tabindex="0"
+    role="group"
+    aria-label={copy.stageLabel}
+    class="relative cursor-crosshair touch-pan-y outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+  >
+    <svg
+      viewBox={`0 0 ${field.width} ${field.height}`}
+      class="block h-auto w-full overflow-visible"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="planner-fade" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#fff" />
+          <stop offset="100%" stop-color="#000" />
+        </radialGradient>
+        <mask id="planner-mask">
+          <rect
+            width={field.width}
+            height={field.height}
+            fill="url(#planner-fade)"
+          />
+        </mask>
+        <radialGradient id="planner-halo">
+          <stop
+            offset="0%"
+            style="stop-color: rgb(var(--glow)); stop-opacity: 0.55"
+          />
+          <stop
+            offset="100%"
+            style="stop-color: rgb(var(--glow)); stop-opacity: 0"
+          />
+        </radialGradient>
+      </defs>
+      <g class="stroke-hairline" stroke-width="1" mask="url(#planner-mask)">
+        {gridX.map((x) => (
+          <line x1={x} y1="0" x2={x} y2={field.height} />
+        ))}
+        {gridY.map((y) => (
+          <line x1="0" y1={y} x2={field.width} y2={y} />
+        ))}
+      </g>
+      <g
+        class="stroke-line"
+        fill="none"
+        stroke-width="1.5"
+        stroke-dasharray="4 5"
+        opacity="0.5"
+      >
+        {boxes.map((box) => (
+          <rect
+            data-zone
+            x={box.x - clearance}
+            y={box.y - clearance}
+            width={box.w + 2 * clearance}
+            height={box.h + 2 * clearance}
+            rx={clearance}
+          />
+        ))}
+      </g>
+      <g data-prints></g>
+      <path
+        data-route
+        d=""
+        fill="none"
+        class="stroke-muted transition-opacity duration-300"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-dasharray="0.5 7"
+      ></path>
+      <g class="fill-raised stroke-control" stroke-width="2.5">
+        {boxes.map((box) => (
+          <rect
+            data-box
+            x={box.x}
+            y={box.y}
+            width={box.w}
+            height={box.h}
+            rx="6"
+            class="cursor-grab touch-none transition-colors duration-150 hover:stroke-muted in-data-dragging:cursor-grabbing"
+          />
+        ))}
+      </g>
+      <g
+        data-target
+        transform="translate(388 58)"
+        class="cursor-grab touch-none"
+      >
+        <circle r="22" fill="transparent" />
+        <circle
+          data-target-ring
+          r="17"
+          fill="none"
+          class="stroke-ink"
+          stroke-width="1.5"
+          opacity="0"
+          pointer-events="none"
+        />
+        <circle
+          data-pulse
+          r="11"
+          fill="none"
+          class="stroke-accent"
+          stroke-width="2"
+          opacity="0"
+          pointer-events="none"
+        />
+        <circle
+          r="11"
+          fill="none"
+          class="stroke-accent"
+          stroke-width="2.5"
+          pointer-events="none"
+        />
+        <circle r="3" class="fill-accent" pointer-events="none" />
+      </g>
+      <g data-legs pointer-events="none"></g>
+      <g
+        data-body
+        pointer-events="none"
+        transform="translate(56 118) rotate(-11)"
+      >
+        <rect
+          x="-16"
+          y="-9"
+          width="32"
+          height="18"
+          rx="6"
+          class="fill-raised stroke-control"
+          stroke-width="2.5"
+        />
+        <rect
+          x="-10"
+          y="-1.5"
+          width="15"
+          height="3"
+          rx="1.5"
+          class="fill-line"
+        />
+        <rect
+          x="12"
+          y="-7"
+          width="10"
+          height="14"
+          rx="5"
+          class="fill-raised stroke-control"
+          stroke-width="2.5"
+        />
+        <circle cx="17" cy="0" r="7" fill="url(#planner-halo)" />
+        <circle cx="17" cy="0" r="2.2" class="fill-glow" />
+      </g>
+      <line
+        data-impulse
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="0"
+        class="stroke-accent"
+        stroke-width="2"
+        stroke-linecap="round"
+        style="opacity: 0"
+      ></line>
+    </svg>
+  </div>
+</figure>
+
+<style>
+  [data-pulse] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  :global(.planner-pulse) {
+    animation: planner-pulse 0.9s ease-out;
+  }
+  @keyframes planner-pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>("[data-planner-stage]");
+  const wide = matchMedia("(min-width: 48rem)");
+  const start = () => {
+    if (!stage || !wide.matches) return;
+    wide.removeEventListener("change", start);
+    if (new URLSearchParams(location.search).get("controller") === "scripted")
+      document
+        .querySelectorAll<HTMLElement>("[data-method]")
+        .forEach((node) => (node.hidden = node.dataset.method !== "scripted"));
+    import("./planner/figure").then(({ mountFigure }) =>
+      mountFigure(stage, stage.dataset.modelBase ?? ""),
+    );
+  };
+  wide.addEventListener("change", start);
+  start();
+</script>

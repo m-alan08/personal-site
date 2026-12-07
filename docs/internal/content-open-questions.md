@@ -43,3 +43,25 @@ The Currently exploring section in `src/data/exploring.ts` has two threads: worl
   - RL: "Reinforcement learning for robotics. Goal-conditioned off-policy methods such as SAC with HER for manipulation, plus online RL post-training after imitation learning to win back performance lost to quantization or limited fine-tuning."
   - VLA: "Vision-language-action models. How pretrained VLA policies such as SmolVLA and pi0 adapt to new tasks from a few demonstrations, and which parts of the model to fine-tune or freeze."
   - Efficiency: "Efficient, hardware-aware policies. Quantization, smaller architectures and inference cost, judged by closed-loop behavior within the memory, latency and precision limits of microcontrollers and FPGAs." Thread 1's "Cut computational cost" direction covers part of this, not the microcontroller and FPGA detail.
+
+## Overnight audit (November 15, 2026)
+
+- Experience: keep the timeline chart above the list, or remove it so the list stands alone? PR #58 removed it and was closed without merging.
+- Home page: "What I'm working on" and About's "Currently" both say the quantization sweeps are done and that you are CTO of Ari AI. Keep both, or drop one? The Agentic orchestration card also repeats the hero intro sentence word for word. Answered: Alan chose to remove About's "Currently" box.
+- Share images: move them to Soria and Instrument Serif to match the site, or keep Geist? Soria has no hyphen, so titles with hyphens would need a fallback.
+- Design notes: add the portrait glow from PR #90 as a seventh allowed glow location? Answered: yes, added as the seventh.
+
+## Failure-Aware Robot Control (December 5, 2026)
+
+- Home page: the project is first, and Selected projects now shows four equal cards in a two-column grid. The first card no longer gets the accent color on its headline number, so no card is styled differently. Confirm the four-card layout, or say which project should leave the home page to keep three.
+- Release: v1.0.0 is published with the runtime bundle, SHA-256 sums and two numerical figures. The site links the release page but does not host or embed any of its files. The repository README on `main` still says no V1 release is published; that sentence is out of date.
+- Figures: the site draws its own charts from the published numbers instead of using the release PNGs. The two release figures could replace or join them; they are covered by the owner grant in `release/notes/MODEL_WEIGHTS_LICENSE.md`.
+- Robot footage: withheld in the repository pending third-party Fetch mesh clearance. Nothing rendered is on the site.
+- Reproducibility: the 72-table reproduction ran on the same machine and account as the original results. The site says so. An independent-machine run would let the site drop that caveat.
+
+## Multi-page restructure (December 5, 2026)
+
+- Home page copy is drafted from the site's own data and Alan's draft. Please confirm each current-work line is still accurate: the SmolVLA post-training pipeline (status "teacher pipeline built; distillation next"), the VLA fine-tuning study (status "environment setup"), Ari AI CTO and Ascent Math co-founder (both "present" on the resume). The quantrl-fetch roadmap still lists post-training as next; the home page describes quantrl-fetch as earlier work and does not say whether that phase is active.
+- Project titles: the request called the projects "Failure-Aware Hierarchical Robot Control", "Quantization-Aware Reinforcement Learning" and "SmolVLA Post-Training". The site keeps the existing titles ("Failure-Aware Robot Control", "Quantization-aware RL for robotic arm control", "Robot arm vision policy: RL post-training") until Alan confirms a rename. Slugs are unchanged either way.
+- Writing: the page lists the X series and the public project write-ups. No individual X post URLs are on file, so no dated posts are listed. Reading threads in `src/data/exploring.ts` are not shown as writing.
+- Previously list: uses resume entries (The Pert Group, Georgia Southern University) and Constellation. Ascent Math is described as current, not previous.

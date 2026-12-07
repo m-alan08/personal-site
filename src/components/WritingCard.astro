@@ -2,6 +2,7 @@
 import ArrowIcon from "./ArrowIcon.astro";
 import HyphenSafeText from "./HyphenSafeText.astro";
 import { labels } from "../content/site";
+import { newTabAttrs } from "../data/links";
 interface Props {
   title: string;
   href: string;
@@ -21,9 +22,10 @@ const platform =
 <li>
   <a
     href={href}
+    {...newTabAttrs(href)}
     class="group grid min-h-11 gap-x-6 gap-y-1 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-baseline"
   >
-    <span class="text-label text-muted">{platform}</span>
+    <span class="font-mono text-label uppercase text-muted">{platform}</span>
     <span class="min-w-0">
       <span class="font-medium text-ink transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent motion-reduce:transition-none">
         <HyphenSafeText text={title} />
@@ -35,7 +37,9 @@ const platform =
       )}
     </span>
     <span class="flex items-center gap-4 self-center">
-      {date && <span class="text-label tabular-nums text-muted">{date}</span>}
+      {date && (
+        <span class="font-mono text-label tabular-nums text-muted">{date}</span>
+      )}
       <ArrowIcon class="group-hover:translate-x-1 group-focus-visible:translate-x-1" />
     </span>
   </a>

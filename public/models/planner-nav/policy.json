@@ -1,0 +1,110 @@
+{
+  "weights": "actor.bin",
+  "bytes": 23304,
+  "sha256": "3f1d57bf870d501b2812f0fadbdd772b67608461fad73cd10297e15e75ced1da",
+  "layers": [
+    [
+      23,
+      64
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      64,
+      2
+    ]
+  ],
+  "activation": "tanh",
+  "parameters": 5826,
+  "observation": "23 values: 16 range readings, goal in body frame, goal distance, body-frame velocity, previous action",
+  "action": "turn rate and forward speed, each in [-1, 1]",
+  "training": {
+    "algorithm": "PPO (clipped surrogate, GAE)",
+    "seed": 7,
+    "steps": 6000000
+  },
+  "evaluation": {
+    "nominal": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 0.965,
+        "collision_rate": 0.32,
+        "contact_steps_per_episode": 13.99,
+        "steps_to_goal_mean": 105.84455958549223,
+        "seconds_to_goal_mean": 7.056303972366149,
+        "path_efficiency_mean": 0.9044050860461341
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 1.0,
+        "collision_rate": 0.34,
+        "contact_steps_per_episode": 3.83,
+        "steps_to_goal_mean": 105.535,
+        "seconds_to_goal_mean": 7.035666666666667,
+        "path_efficiency_mean": 0.9943485412052453
+      }
+    },
+    "events": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 0.98,
+        "collision_rate": 0.37,
+        "contact_steps_per_episode": 12.615,
+        "steps_to_goal_mean": 111.6938775510204,
+        "seconds_to_goal_mean": 7.446258503401361,
+        "path_efficiency_mean": null
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 1.0,
+        "collision_rate": 0.385,
+        "contact_steps_per_episode": 4.32,
+        "steps_to_goal_mean": 110.475,
+        "seconds_to_goal_mean": 7.364999999999999,
+        "path_efficiency_mean": null
+      }
+    },
+    "browser_layout": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 1.0,
+        "collision_rate": 0.81,
+        "contact_steps_per_episode": 21.085,
+        "steps_to_goal_mean": 143.185,
+        "seconds_to_goal_mean": 9.545666666666667,
+        "path_efficiency_mean": null
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 1.0,
+        "collision_rate": 0.775,
+        "contact_steps_per_episode": 10.465,
+        "steps_to_goal_mean": 130.525,
+        "seconds_to_goal_mean": 8.701666666666666,
+        "path_efficiency_mean": null
+      }
+    },
+    "four_boxes_unseen": {
+      "learned": {
+        "episodes": 200,
+        "success_rate": 0.92,
+        "collision_rate": 0.605,
+        "contact_steps_per_episode": 32.68,
+        "steps_to_goal_mean": 119.3804347826087,
+        "seconds_to_goal_mean": 7.958695652173914,
+        "path_efficiency_mean": 0.8817114568366206
+      },
+      "scripted": {
+        "episodes": 200,
+        "success_rate": 0.99,
+        "collision_rate": 0.58,
+        "contact_steps_per_episode": 7.895,
+        "steps_to_goal_mean": 113.52525252525253,
+        "seconds_to_goal_mean": 7.568350168350168,
+        "path_efficiency_mean": 0.9914943497749561
+      }
+    }
+  }
+}
