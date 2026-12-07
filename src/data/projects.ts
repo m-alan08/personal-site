@@ -10,6 +10,7 @@ import constellationShowcase from "../assets/projects/constellation-showcase.png
 import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
 import { farcSources } from "../content/failureAwareControl";
+import { quantrlLinks } from "../content/quantrlFetch";
 import { mediaCredits } from "../content/site";
 import { localLinks, localPath } from "./links";
 
@@ -84,6 +85,8 @@ export interface Project {
   interactive: "connections" | "none";
   slug: string;
   title: string;
+  subtitle?: string;
+  tags?: string[];
   summary: string;
   headline?: string;
   question: string;
@@ -185,61 +188,66 @@ export const projects: Project[] = [
   {
     category: "Research",
     event: null,
-    role: "I built it alone: SAC, HER, fake quantization and the evaluation scripts, all from scratch in PyTorch.",
+    role: "I did the research alone: SAC, HER and quantization from scratch in PyTorch, the distillation study, the deployment exports, the benchmarks and the V1 release.",
     problem:
-      "Low-precision networks are cheaper to store and run, which matters for robot policies on embedded hardware. Whether a quantized actor still controls the arm well has to be measured in closed loop, not inferred from weight error.",
+      "Low-precision networks are cheaper to store and can be cheaper to run, which matters for robot policies on small hardware. Whether a quantized policy still controls the arm, and whether a smaller file actually runs faster, has to be measured in closed loop and on real runtimes.",
     approach: [
-      "Train an fp32 SAC actor with HER on MuJoCo Fetch tasks. Keep the critics at fp32 and apply fake quantization to the actor only.",
-      "Compare three paths at each bit width: post-training quantization (PTQ), quantization-aware fine-tuning from the fp32 policy (QAT fine-tune), and quantization-aware training from scratch (QAT scratch). Report success rate across seeds, with an fp32 continued-training control so gains are not just extra training.",
-      "Repeat the sweep on FetchPush, a harder contact task where precision matters more.",
+      "Train FP32 SAC + HER policies on FetchReach and FetchPush, then quantize the actor three ways: post-training quantization (PTQ), QAT fine-tuning and QAT from scratch. Compare success at each bit width over 3 training seeds.",
+      "Distill the FP32 teacher into a quantized student and continue it with 1,000 SAC + HER transitions, against QAT continuation with the same online budget.",
+      "Export policies to ONNX Runtime, Core ML, MLX and PyTorch, then measure package size, executed arithmetic, latency on an Apple M5 and closed-loop success on matched held-out episodes.",
     ],
     lessons: [
-      "FetchReach: fp32 reaches 100% success. At 4 bits, PTQ reaches 82.0%, QAT fine-tune 100%, and QAT scratch 96.0%. At 3 bits every method lands between 32.3% and 50.3%, and 2 bits fails.",
-      "FetchPush: QAT scratch at 5 bits reaches 96.3%. Lower bit widths degrade sharply, so the usable precision depends on the task.",
-      "Fake quantization models accuracy effects only. It says nothing yet about speed, memory traffic, or energy on real hardware.",
+      "QAT recovers low-bit performance in a task-dependent way: FetchReach holds at 4 bits, FetchPush needs 5.",
+      "Distillation plus RL post-training gave mixed results and did not consistently beat QAT.",
+      "Smaller files are not faster calls. Storage, executed arithmetic, latency and task success have to be measured separately.",
     ],
     limitations: [
-      "Simulation only. Quantization is simulated in fp32 arithmetic, so no hardware latency or energy result is claimed.",
-      "Next, phase 5: distill the fp32 policy into a quantized behavior cloning student, then test whether online RL post-training recovers low-bit performance.",
+      "Simulation only, in MuJoCo FetchReach and FetchPush. No physical robot and no SO-101 or SO-102 deployment.",
+      "Small SAC actor networks with two or three hidden layers of 256 units. Results may not transfer to larger models.",
+      "Three training seeds, and the deployment study used training seed 0 only.",
+      "Historical training budgets differ between methods, so method comparisons are not at equal compute.",
+      "Evaluation reuses the same episode seeds across policies and backends: 17,100 rollouts cover 400 task and seed identifiers.",
+      "Timings are specific to one Apple M5 on macOS 26.5 and the tested runtimes.",
+      "No energy was measured, so no energy saving is claimed.",
+      "No native INT4 arithmetic: ONNX packed W4 dequantizes to FP32 during execution.",
     ],
     diagram: {
-      title: "Actor precision pipeline",
+      title: "Teacher and student pipeline",
       description:
-        "Simulation pipeline for comparing quantization methods on Fetch tasks. Post-training recovery is the next stage.",
+        "The FP32 policy teaches a quantized copy of itself, then online RL tries to recover what imitation missed.",
       nodes: [
-        { title: "Fetch simulation", detail: "MuJoCo + Gymnasium Robotics" },
-        { title: "SAC + HER", detail: "PyTorch training, fp32 critics" },
+        { title: "FP32 teacher", detail: "Trained SAC + HER policy" },
         {
-          title: "Actor fake quantization",
-          detail: "PTQ, QAT fine-tune, QAT scratch",
+          title: "Quantized student",
+          detail: "Same architecture, initialized from the teacher",
         },
         {
-          title: "Closed-loop evaluation",
-          detail: "Success rate across seeds",
+          title: "Knowledge distillation",
+          detail: "Action MSE on 20 teacher episodes, 500 updates",
         },
         {
-          title: "RL post-training",
-          detail: "Planned: BC student, online recovery",
+          title: "SAC + HER post-training",
+          detail: "1,000 online transitions",
+        },
+        {
+          title: "Held-out evaluation",
+          detail: "3 seeds × 100 episodes per policy",
         },
       ],
-      note: "The last stage is next on the roadmap. Everything here runs in simulation.",
+      note: "QAT continuation with the same 1,000 online transitions is the matched control.",
     },
     sources: [
-      {
-        label: "Key results",
-        href: "https://github.com/m-alan08/quantrl-fetch#key-results",
-      },
-      {
-        label: "Roadmap",
-        href: "https://github.com/m-alan08/quantrl-fetch/blob/main/ROADMAP.md",
-      },
+      { label: "V1 research report", href: quantrlLinks.report },
+      { label: "V1.0.0 release", href: quantrlLinks.release },
+      { label: "Verification report", href: quantrlLinks.verification },
     ],
     devpost: "",
     interactive: "none",
     slug: "quantrl-fetch",
     cardChart: {
-      alt: "FetchReach results chart: success rate against actor bit width for PTQ, QAT fine-tuning, and QAT from scratch, mean of 3 training seeds. All three stay near 100% down to 5 bits. At 4 bits QAT fine-tuning holds 100%, QAT from scratch reaches 96%, and PTQ drops to 82%. At 3 bits all three fall to between 32% and 50%, and at 2 bits all reach 0%.",
-      caption: "FetchReach success rate by actor bit width, mean of 3 seeds",
+      alt: "FetchReach results chart from the corrected V1 grid: success rate against actor bit width for PTQ, QAT fine-tuning and QAT from scratch, mean of 3 training seeds. All three stay at or near 100% down to 5 bits. At 4 bits QAT fine-tuning holds 100%, QAT from scratch reaches 99%, and PTQ drops to 88%. At 3 bits all three fall to between 25% and 44%, and at 2 bits all are at or below 2%.",
+      caption:
+        "FetchReach success rate by actor bit width, corrected V1 grid, mean of 3 seeds",
       xLabel: "Actor bit width",
       yLabel: "Success rate",
       ticks: ["fp32", "8", "6", "5", "4", "3", "2"],
@@ -248,19 +256,19 @@ export const projects: Project[] = [
       series: [
         {
           label: "PTQ",
-          values: [1, 1, 1, 0.977, 0.82, 0.43, 0],
+          values: [1, 1, 1, 0.98, 0.88, 0.36, 0],
           style: "dashed",
           tone: "blue",
         },
         {
           label: "QAT fine-tune",
-          values: [1, 1, 1, 1, 1, 0.503, 0.003],
+          values: [1, 1, 1, 1, 1, 0.443, 0.007],
           style: "solid",
           tone: "ink",
         },
         {
           label: "QAT from scratch",
-          values: [1, 1, 1, 1, 0.96, 0.323, 0.007],
+          values: [1, 1, 1, 1, 0.99, 0.25, 0.017],
           style: "dotted",
           tone: "gold",
         },
@@ -273,23 +281,32 @@ export const projects: Project[] = [
       credit: mediaCredits.fetch,
       poster: quantrlFetchImage,
       label:
-        "Looping FetchReach clip: a 4-bit post-training quantized policy beside a 4-bit quantization-aware fine-tuned policy reaching the same goal",
+        "Looping FetchReach clip over four episodes: a 4-bit post-training quantized policy fails three of them, and the same policy after 4-bit quantization-aware fine-tuning succeeds on all four",
     },
     image: {
       src: quantrlFetchImage,
       alt: "FetchReach simulation of the robot arm, comparing a 4-bit post-training quantized policy with a 4-bit quantization-aware fine-tuned policy",
       fit: "contain",
     },
-    title: "Quantization-aware RL for robotic arm control",
+    title: "QuantRL-Fetch",
+    subtitle: "Low-precision reinforcement learning for robotic control",
+    tags: [
+      "Reinforcement Learning",
+      "Quantization",
+      "Robot Learning",
+      "SAC + HER",
+      "ML Systems",
+    ],
     summary:
-      "How few bits does a robot arm policy need? Quantization-aware fine-tuning brings a 4-bit actor back to full FetchReach success; 3 bits breaks every method.",
+      "An empirical investigation into quantization, knowledge distillation and low-precision deployment of reinforcement-learned robotic policies, examining trade-offs between task performance, model compression and inference efficiency.",
     headline:
-      "On FetchReach, 4-bit QAT fine-tuning recovers 100% success, where PTQ alone reaches 82.0%.",
-    question: "How few bits does a robot arm policy need?",
+      "On FetchReach at 4 bits, QAT fine-tuning reaches 100% success where post-training quantization reaches 88.0%.",
+    question:
+      "How do precision, training method and deployment execution affect a learned robot controller?",
     ownership: "Solo project",
-    status: "Quantization sweeps done; post-training next",
+    status: "V1.0.0 released; simulation only",
     scope:
-      "SAC, HER, and quantization implemented from scratch in PyTorch. Simulation only.",
+      "Independent simulation research with a published, verified V1 release. Not peer reviewed and not tested on hardware.",
     technology: [
       "Python",
       "PyTorch",
@@ -297,22 +314,26 @@ export const projects: Project[] = [
       "Gymnasium Robotics",
       "SAC",
       "HER",
+      "ONNX Runtime",
+      "Core ML",
+      "MLX",
     ],
-    repository: "https://github.com/m-alan08/quantrl-fetch",
-    writeup: [
-      "Robot policies on embedded hardware have tight memory and latency budgets, and quantization is one of the simplest ways to fit them. I wanted to know where it starts to break a closed-loop controller, so I ran the sweep on a simulated Fetch arm in MuJoCo.",
-      "The results above show the answer depends on the task: FetchReach tolerates much lower precision than FetchPush, and the best method changes between them.",
-      "Next I test whether a quantized student trained by behavior cloning can recover low-bit performance through online RL post-training. Quantization is simulated in fp32 arithmetic, so the results describe policy accuracy, not hardware speed or energy.",
-    ],
+    repository: quantrlLinks.repository,
+    writeup: [],
     links: [
       {
         label: "Repository",
-        href: "https://github.com/m-alan08/quantrl-fetch",
+        href: quantrlLinks.repository,
         kind: "repository",
       },
       {
-        label: "Results and method",
-        href: "https://github.com/m-alan08/quantrl-fetch#key-results",
+        label: "V1.0.0 release",
+        href: quantrlLinks.release,
+        kind: "source",
+      },
+      {
+        label: "Research report",
+        href: quantrlLinks.report,
         kind: "writeup",
       },
       {
@@ -322,7 +343,7 @@ export const projects: Project[] = [
       },
     ],
     contribution:
-      "Everything: algorithms, quantization, experiments and analysis.",
+      "Everything: algorithms, quantization, distillation, exports, benchmarks and release.",
     order: 2,
   },
   {

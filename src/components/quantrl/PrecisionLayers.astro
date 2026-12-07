@@ -1,0 +1,27 @@
+---
+import { quantrlCopy } from "../../content/quantrlFetch";
+import HyphenSafeText from "../HyphenSafeText.astro";
+const copy = quantrlCopy.deployment;
+---
+
+<div class="mt-10">
+  <h3 class="text-h3 text-ink">{copy.layersTitle}</h3>
+  <ol role="list" class="m-0 mt-6 grid list-none gap-x-10 p-0 md:grid-cols-2">
+    {copy.layers.map((layer, index) => (
+      <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-t border-line py-5">
+        <span
+          class="pt-0.5 font-mono text-label text-muted tabular-nums"
+          aria-hidden="true"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div class="min-w-0">
+          <p class="m-0 text-ink">{layer.term}</p>
+          <p class="m-0 mt-1 text-small text-muted">
+            <HyphenSafeText text={layer.text} />
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

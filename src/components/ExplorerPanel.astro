@@ -1,4 +1,5 @@
 ---
+import { quantrlReportPath } from "../content/quantrlFetch";
 import ExplorerChart from "./explorer/ExplorerChart.astro";
 import ExplorerChoice from "./explorer/ExplorerChoice.astro";
 import ExplorerTable from "./explorer/ExplorerTable.astro";
@@ -15,7 +16,7 @@ import { projects } from "../data/projects";
 
 const limitation = projects.find((project) => project.slug === "quantrl-fetch")
   ?.limitations[0];
-const source = datasets[0].source;
+const source = quantrlReportPath;
 const lastIndex = bitWidths.length - 1;
 const legend = "font-mono text-label uppercase text-muted";
 ---

@@ -1,0 +1,64 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { QuantrlFigure } from "../../content/quantrlFetch";
+import { quantrlCopy } from "../../content/quantrlFetch";
+import HyphenSafeText from "../HyphenSafeText.astro";
+interface Props {
+  figure: QuantrlFigure;
+  sizes?: string;
+  narrow?: boolean;
+}
+const {
+  figure,
+  sizes = "(min-width: 1280px) 60rem, (min-width: 1024px) 75vw, 100vw",
+  narrow = false,
+} = Astro.props;
+const full = await getImage({
+  src: figure.src,
+  width: figure.src.width,
+  format: "webp",
+  quality: 92,
+});
+const widths = [640, 960, 1280, figure.src.width].filter(
+  (width) => width <= figure.src.width,
+);
+---
+
+<figure class:list={["m-0 min-w-0", narrow && "max-w-2xl"]}>
+  <div class="rounded-xl border border-line bg-paper p-3 sm:p-5">
+    <Image
+      src={figure.src}
+      alt={figure.alt}
+      widths={widths}
+      sizes={sizes}
+      format="webp"
+      quality={85}
+      loading="lazy"
+      class="mx-auto block h-auto w-full"
+    />
+  </div>
+  <div class="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+    <figcaption class="max-w-reading flex-1 basis-80 text-small text-muted">
+      <HyphenSafeText text={figure.caption} />
+    </figcaption>
+    <a
+      href={full.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-control px-4 text-small text-ink transition-colors duration-150 hover:border-ink motion-reduce:transition-none"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        class="size-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"></path>
+      </svg>
+      {quantrlCopy.figureOpen}
+      <span class="sr-only">: {figure.alt}</span>
+    </a>
+  </div>
+</figure>

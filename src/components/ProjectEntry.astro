@@ -4,6 +4,7 @@ import { projectLink } from "../data/links";
 import { playgroundCopy } from "../content/playground";
 import { explorerCopy } from "../data/explorerData";
 import { caseStudyExtras, caseStudyLabels } from "../content/caseStudyPage";
+import { projectCardLabels } from "../content/projectCards";
 import ExplorerPanel from "./ExplorerPanel.astro";
 import HowItWorks from "./HowItWorks.astro";
 import HyphenSafeText from "./HyphenSafeText.astro";
@@ -51,6 +52,11 @@ const evidence = highlight
         <HyphenSafeText text={project.title} />
       </a>
     </h3>
+    {project.subtitle && (
+      <p class="-mt-2 m-0 text-ink">
+        <HyphenSafeText text={project.subtitle} />
+      </p>
+    )}
     <p class="m-0 font-mono text-label uppercase text-muted">
       {project.progress && (
         <span class="text-accent">{project.progress} · </span>
@@ -60,6 +66,19 @@ const evidence = highlight
     <p class="m-0 max-w-reading text-muted">
       <HyphenSafeText text={project.summary} />
     </p>
+    {project.tags && (
+      <ul
+        role="list"
+        aria-label={projectCardLabels.tags}
+        class="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 font-mono text-label uppercase text-muted"
+      >
+        {project.tags.map((tag) => (
+          <li class="after:ml-3 after:content-['·'] last:after:hidden">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    )}
     {evidence && (
       <p class="m-0 max-w-reading text-ink">
         <span class="font-mono text-label uppercase text-muted">

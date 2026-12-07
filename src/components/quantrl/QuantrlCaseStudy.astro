@@ -1,0 +1,157 @@
+---
+import type { Project } from "../../data/projects";
+import {
+  quantrlClips,
+  quantrlCopy,
+  quantrlFigures,
+} from "../../content/quantrlFetch";
+import CaseStudyRail from "../CaseStudyRail.astro";
+import CaseStudySection from "../CaseStudySection.astro";
+import HowItWorks from "../HowItWorks.astro";
+import HyphenSafeText from "../HyphenSafeText.astro";
+import PipelineStepper from "../PipelineStepper.astro";
+import ArtifactLinks from "./ArtifactLinks.astro";
+import ClipComparison from "./ClipComparison.astro";
+import CoremlStats from "./CoremlStats.astro";
+import DeploymentChart from "./DeploymentChart.astro";
+import DistillComparison from "./DistillComparison.astro";
+import FigureZoom from "./FigureZoom.astro";
+import OutcomeSummary from "./OutcomeSummary.astro";
+import PrecisionChart from "./PrecisionChart.astro";
+import PrecisionLayers from "./PrecisionLayers.astro";
+import QuantrlHeader from "./QuantrlHeader.astro";
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const titles = quantrlCopy.sections;
+const sections = [
+  { id: "outcomes", title: titles.outcomes, intro: [] },
+  {
+    id: "precision",
+    title: titles.precision,
+    intro: [quantrlCopy.precision.intro],
+  },
+  {
+    id: "comparisons",
+    title: titles.comparisons,
+    intro: [quantrlCopy.comparisons.intro],
+  },
+  {
+    id: "distillation",
+    title: titles.distillation,
+    intro: [quantrlCopy.distillation.intro],
+  },
+  {
+    id: "deployment",
+    title: titles.deployment,
+    intro: [quantrlCopy.deployment.intro],
+  },
+  {
+    id: "limitations",
+    title: titles.limitations,
+    intro: [quantrlCopy.limitations.intro],
+  },
+  {
+    id: "artifacts",
+    title: titles.artifacts,
+    intro: [quantrlCopy.artifacts.intro],
+  },
+];
+const section = (id: string) => {
+  const index = sections.findIndex((entry) => entry.id === id);
+  const entry = sections[index];
+  return {
+    id,
+    number: index + 1,
+    title: entry?.title ?? id,
+    paragraphs: entry?.intro ?? [],
+    body: true,
+    project,
+  };
+};
+---
+
+<article>
+  <QuantrlHeader project={project} />
+  <div class="mt-20 grid gap-12 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[10rem_minmax(0,1fr)] xl:gap-14">
+    <CaseStudyRail sections={sections} />
+    <div class="min-w-0 space-y-20">
+      <CaseStudySection {...section("outcomes")}>
+        <OutcomeSummary />
+      </CaseStudySection>
+      <CaseStudySection {...section("precision")}>
+        <PrecisionChart />
+        <div class="mt-6 max-w-reading">
+          <HowItWorks summary={quantrlCopy.precision.methodTitle}>
+            <ul role="list" class="grid gap-2 text-muted">
+              {quantrlCopy.precision.method.map((line) => (
+                <li>
+                  <HyphenSafeText text={line} />
+                </li>
+              ))}
+            </ul>
+          </HowItWorks>
+        </div>
+        <div class="mt-10">
+          <FigureZoom figure={quantrlFigures.precision} />
+        </div>
+      </CaseStudySection>
+      <CaseStudySection {...section("comparisons")}>
+        <div class="mt-8 grid gap-12">
+          <ClipComparison clip={quantrlClips.reachQat} />
+          <div class="grid gap-12 xl:grid-cols-2 xl:gap-10">
+            <ClipComparison clip={quantrlClips.pushQat} />
+            <ClipComparison clip={quantrlClips.pushExport} />
+          </div>
+        </div>
+      </CaseStudySection>
+      <CaseStudySection {...section("distillation")}>
+        {project.diagram && (
+          <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:items-start">
+            <PipelineStepper pipeline={project.diagram} />
+            <div class="xl:mt-10">
+              <ClipComparison clip={quantrlClips.reachDistillation} />
+            </div>
+          </div>
+        )}
+        <DistillComparison />
+        <div class="mt-10">
+          <FigureZoom figure={quantrlFigures.distillation} />
+        </div>
+      </CaseStudySection>
+      <CaseStudySection {...section("deployment")}>
+        <PrecisionLayers />
+        <DeploymentChart />
+        <h3 class="mt-12 text-h3 text-ink">
+          {quantrlCopy.deployment.figuresTitle}
+        </h3>
+        <div class="mt-6 grid gap-10">
+          <FigureZoom figure={quantrlFigures.batch} />
+        </div>
+      </CaseStudySection>
+      <CaseStudySection {...section("limitations")}>
+        <div class="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-12">
+          <ClipComparison clip={quantrlClips.pushCoreml} />
+          <CoremlStats />
+        </div>
+        <div class="mt-12">
+          <FigureZoom figure={quantrlFigures.parity} narrow />
+        </div>
+        <h3 class="mt-12 text-h3 text-ink">
+          {quantrlCopy.limitations.listTitle}
+        </h3>
+        <ul role="list" class="mt-5 grid gap-3 xl:grid-cols-2 xl:gap-x-12">
+          {project.limitations.map((line) => (
+            <li class="relative max-w-reading pl-6 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
+              <HyphenSafeText text={line} />
+            </li>
+          ))}
+        </ul>
+      </CaseStudySection>
+      <CaseStudySection {...section("artifacts")}>
+        <ArtifactLinks />
+      </CaseStudySection>
+    </div>
+  </div>
+</article>

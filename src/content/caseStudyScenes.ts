@@ -3,10 +3,6 @@ import { localPath } from "../data/links";
 import { mediaCredits } from "./site";
 import farcRecovery from "../assets/projects/farc-recovery.png";
 import farcLimitation from "../assets/projects/farc-limitation.png";
-import quantrlReachFp32 from "../assets/projects/quantrl-reach-fp32.png";
-import quantrlFp32VsPtq4 from "../assets/projects/quantrl-fp32-vs-ptq4.png";
-import quantrlPtq4VsQat4 from "../assets/projects/quantrl-fetch.png";
-import quantrlPushPtq5 from "../assets/projects/quantrl-push-ptq5.png";
 import ariLiveDefense from "../assets/projects/ari-live-defense.png";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
 import constellationShowcase from "../assets/projects/constellation-showcase.png";
@@ -88,56 +84,6 @@ export const caseStudyScenes: Record<string, SceneMap> = {
         "",
         "Recorded FetchPush simulation under intermittent delay: the disturbed baseline succeeds while Candidate C fails",
         50,
-      ),
-    },
-  },
-  "quantrl-fetch": {
-    problem: {
-      kind: "video",
-      tag: sceneTags.simulation,
-      caption:
-        "The fp32 FetchReach policy on four evaluation episodes. The red dot is the goal.",
-      clip: fetchClip(
-        "quantrl-fetch-reach-fp32.mp4",
-        quantrlReachFp32,
-        "1 / 1",
-        "Recorded FetchReach simulation of the full-precision policy reaching four goals",
-      ),
-    },
-    approach: {
-      kind: "video",
-      tag: sceneTags.simulation,
-      caption:
-        "Left: the fp32 actor (seed 0). Right: the same actor after 4-bit PTQ, which fails 11 of 100 evaluation episodes for this seed, ending 5.1 to 5.5 cm from the goal.",
-      clip: fetchClip(
-        "quantrl-fetch-fp32-vs-ptq4.mp4",
-        quantrlFp32VsPtq4,
-        "728 / 360",
-        "Recorded FetchReach simulation: the fp32 policy beside the same policy after 4-bit post-training quantization",
-      ),
-    },
-    results: {
-      kind: "video",
-      tag: sceneTags.simulation,
-      caption:
-        "Left: 4-bit PTQ. Right: the same actor after 4-bit QAT fine-tuning, which succeeds on all 11 episodes that 4-bit PTQ fails.",
-      clip: fetchClip(
-        "quantrl-fetch-ptq4-vs-qat4.mp4",
-        quantrlPtq4VsQat4,
-        "728 / 360",
-        "Recorded FetchReach simulation: 4-bit post-training quantization beside 4-bit quantization-aware fine-tuning",
-      ),
-    },
-    limitations: {
-      kind: "video",
-      tag: sceneTags.simulation,
-      caption:
-        "FetchPush at 5 bits. Left: 5-bit PTQ, 84 percent over 100 episodes for this seed. Right: 5-bit QAT from scratch, 98 percent; the fourth episode is one it fails.",
-      clip: fetchClip(
-        "quantrl-fetch-push-ptq5-vs-scratch5.mp4",
-        quantrlPushPtq5,
-        "728 / 360",
-        "Recorded FetchPush simulation: 5-bit post-training quantization beside 5-bit quantization-aware training from scratch",
       ),
     },
   },

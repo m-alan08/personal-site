@@ -1,0 +1,365 @@
+---
+import {
+  fp32Baseline,
+  precisionResults,
+  type PrecisionMethod,
+  type QuantrlTask,
+} from "../../data/quantrlResults";
+import { quantrlCopy } from "../../content/quantrlFetch";
+import { methodStyles, percent, taskLabels } from "./format";
+const copy = quantrlCopy.precision;
+const tasks: { id: QuantrlTask; defaultBits: number }[] = [
+  { id: "reach", defaultBits: 4 },
+  { id: "push", defaultBits: 5 },
+];
+const methods: PrecisionMethod[] = ["ptq", "qat_finetune", "qat_scratch"];
+const bits = [2, 3, 4, 5, 6, 8];
+const yTicks = [0, 25, 50, 75, 100];
+const x = (index: number) => 4 + (index / (bits.length - 1)) * 92;
+const y = (value: number) => 100 - value * 100;
+const point = (task: QuantrlTask, method: PrecisionMethod, bit: number) =>
+  precisionResults.find(
+    (entry) =>
+      entry.task === task && entry.method === method && entry.bits === bit,
+  );
+const series = (task: QuantrlTask, method: PrecisionMethod) =>
+  bits
+    .map((bit) => point(task, method, bit))
+    .filter((entry) => entry !== undefined);
+const line = (values: { x: number; y: number }[]) =>
+  values
+    .map((value, index) => `${index ? "L" : "M"}${value.x},${value.y}`)
+    .join(" ");
+const band = (task: QuantrlTask, method: PrecisionMethod) => {
+  const entries = series(task, method);
+  const upper = entries.map((entry, index) => ({
+    x: x(index),
+    y: y(entry.high),
+  }));
+  const lower = entries
+    .map((entry, index) => ({ x: x(index), y: y(entry.low) }))
+    .reverse();
+  return `${line([...upper, ...lower])} Z`;
+};
+const describe = (task: QuantrlTask) =>
+  `${taskLabels[task]}: ${methods
+    .map(
+      (method) =>
+        `${methodStyles[method].label} ${series(task, method)
+          .map((entry) => `${entry.bits} bits ${percent(entry.mean)}`)
+          .join(", ")}`,
+    )
+    .join("; ")}. FP32 baseline ${percent(fp32Baseline[task].mean)}.`;
+---
+
+<div class="mt-8" data-precision-chart>
+  <div
+    class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4"
+    hidden
+    data-chart-controls
+  >
+    <fieldset class="m-0 border-0 p-0">
+      <legend class="mb-2 font-mono text-label text-muted">
+        {copy.taskLegend}
+      </legend>
+      <div class="flex flex-wrap gap-2">
+        {tasks.map((task, index) => (
+          <button
+            type="button"
+            aria-pressed={index === 0 ? "true" : "false"}
+            data-task-button={task.id}
+            class="min-h-11 rounded-full border border-control px-4 text-small text-muted transition-colors duration-150 hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-canvas motion-reduce:transition-none"
+          >
+            {taskLabels[task.id]}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="m-0 border-0 p-0">
+      <legend class="mb-2 font-mono text-label text-muted">
+        {copy.bitsLegend}
+      </legend>
+      <div class="flex flex-wrap gap-1">
+        {bits.map((bit) => (
+          <button
+            type="button"
+            aria-pressed={bit === 4 ? "true" : "false"}
+            data-bits-button={bit}
+            class="min-h-11 min-w-11 rounded-full border border-transparent px-2 font-mono text-label text-muted tabular-nums transition-colors duration-150 hover:border-control hover:text-ink aria-pressed:border-ink aria-pressed:text-ink motion-reduce:transition-none"
+          >
+            W{bit}A{bit}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+  <div class="mt-6 grid gap-6">
+    {tasks.map((task) => (
+      <div
+        class="grid gap-6 rounded-xl border border-line bg-canvas/60 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-8"
+        data-task-panel={task.id}
+      >
+        <figure class="m-0 min-w-0">
+          <p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-label text-muted">
+            <span>
+              {taskLabels[task.id]} · {copy.axisY}
+            </span>
+            <span class="inline-flex items-center gap-2" aria-hidden="true">
+              <span class="w-5 border-t border-dashed border-ink/60"></span>
+              {copy.fp32}
+            </span>
+          </p>
+          <div
+            role="img"
+            aria-label={describe(task.id)}
+            class="mt-4 grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2"
+          >
+            <div class="relative h-64 sm:h-80" aria-hidden="true">
+              {yTicks.map((tick) => (
+                <span
+                  class="absolute right-0 -translate-y-1/2 font-mono text-label text-muted tabular-nums"
+                  style={{ top: `${100 - tick}%` }}
+                >
+                  {tick}%
+                </span>
+              ))}
+            </div>
+            <div class="relative h-64 sm:h-80" aria-hidden="true" data-plot>
+              {yTicks.map((tick) => (
+                <span
+                  class="absolute inset-x-0 border-t border-line"
+                  style={{ top: `${100 - tick}%` }}
+                ></span>
+              ))}
+              {bits.map((bit, index) => (
+                <span
+                  class="absolute inset-y-0 w-[12%] -translate-x-1/2 rounded-md bg-ink/[0.06] opacity-0 transition-opacity duration-150 motion-reduce:transition-none data-[on]:opacity-100"
+                  style={{ left: `${x(index)}%` }}
+                  data-column={bit}
+                  data-on={bit === task.defaultBits ? "" : undefined}
+                ></span>
+              ))}
+              <span
+                class="absolute inset-x-0 border-t border-dashed border-ink/60"
+                style={{ top: `${y(fp32Baseline[task.id].mean)}%` }}
+              ></span>
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                class="absolute inset-0 size-full overflow-visible"
+              >
+                {methods.map((method) => (
+                  <g
+                    data-method={method}
+                    class="transition-opacity duration-150 motion-reduce:transition-none"
+                  >
+                    <path
+                      d={band(task.id, method)}
+                      class={methodStyles[method].band}
+                    />
+                    <path
+                      d={line(
+                        series(task.id, method).map((entry, index) => ({
+                          x: x(index),
+                          y: y(entry.mean),
+                        })),
+                      )}
+                      fill="none"
+                      stroke-width="2"
+                      stroke-dasharray={methodStyles[method].dash}
+                      vector-effect="non-scaling-stroke"
+                      class={methodStyles[method].stroke}
+                    />
+                  </g>
+                ))}
+              </svg>
+              {methods.map((method) =>
+                series(task.id, method).map((entry, index) => (
+                  <span
+                    class:list={[
+                      "absolute size-2.5 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-150 motion-reduce:transition-none",
+                      methodStyles[method].marker,
+                    ]}
+                    style={{ left: `${x(index)}%`, top: `${y(entry.mean)}%` }}
+                    data-method={method}
+                  ></span>
+                )),
+              )}
+              {bits.map((bit, index) => (
+                <span
+                  class="absolute inset-y-0 w-[16%] -translate-x-1/2 cursor-pointer"
+                  style={{ left: `${x(index)}%` }}
+                  data-hit={bit}
+                ></span>
+              ))}
+            </div>
+            <span></span>
+            <div class="relative mt-2 h-5" aria-hidden="true">
+              {bits.map((bit, index) => (
+                <span
+                  class="absolute -translate-x-1/2 font-mono text-label text-muted tabular-nums"
+                  style={{ left: `${x(index)}%` }}
+                >
+                  {bit}
+                </span>
+              ))}
+            </div>
+            <span></span>
+            <p
+              class="m-0 mt-2 font-mono text-label text-muted"
+              aria-hidden="true"
+            >
+              {copy.axisX}
+            </p>
+          </div>
+        </figure>
+        <div
+          class="min-w-0 lg:border-l lg:border-line lg:pl-8"
+          aria-live="polite"
+        >
+          {bits.map((bit) => (
+            <div data-readout={bit} hidden={bit !== task.defaultBits}>
+              <p class="m-0 font-mono text-label text-muted">
+                {copy.readoutTitle} W{bit}A{bit}
+              </p>
+              <ul
+                role="list"
+                class="m-0 mt-3 grid list-none grid-cols-3 gap-4 p-0 lg:grid-cols-1"
+              >
+                {methods.map((method) => {
+                  const entry = point(task.id, method, bit);
+                  return (
+                    entry && (
+                      <li
+                        data-method={method}
+                        class="transition-opacity duration-150 motion-reduce:transition-none"
+                      >
+                        <span class="flex items-start gap-2 text-small leading-snug text-muted">
+                          <span
+                            aria-hidden="true"
+                            class:list={[
+                              "mt-1.5 size-2.5 shrink-0",
+                              methodStyles[method].marker,
+                            ]}
+                          ></span>
+                          {methodStyles[method].label}
+                        </span>
+                        <span class="mt-1 block font-display text-xl font-semibold text-ink tabular-nums lg:text-h3">
+                          {percent(entry.mean)}
+                        </span>
+                        <span class="block font-mono text-label text-muted tabular-nums">
+                          {copy.interval} {percent(entry.low, 0)} to{" "}
+                          {percent(entry.high, 0)}
+                        </span>
+                      </li>
+                    )
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+          <p class="m-0 mt-6 border-t border-line pt-4 text-small text-muted">
+            {copy.takeaways[task.id]}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="mt-4 flex flex-wrap gap-2" hidden data-chart-controls>
+    <p class="m-0 w-full font-mono text-label text-muted">
+      {copy.methodLegend}
+    </p>
+    {methods.map((method) => (
+      <button
+        type="button"
+        aria-pressed="false"
+        data-method-button={method}
+        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-control px-4 text-small text-muted transition-colors duration-150 hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:text-ink motion-reduce:transition-none"
+      >
+        <span
+          aria-hidden="true"
+          class:list={["size-2.5 shrink-0", methodStyles[method].marker]}
+        ></span>
+        {methodStyles[method].label}
+      </button>
+    ))}
+  </div>
+  <p class="mt-4 max-w-reading text-small text-muted">{copy.caption}</p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-precision-chart]",
+  )) {
+    const defaults: Record<string, string> = { reach: "4", push: "5" };
+    let task = "reach";
+    let bits = defaults.reach;
+    let method = "";
+    const all = <T extends Element>(selector: string) => [
+      ...root.querySelectorAll<T>(selector),
+    ];
+    const render = () => {
+      for (const button of all<HTMLButtonElement>("[data-task-button]"))
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.taskButton === task),
+        );
+      for (const button of all<HTMLButtonElement>("[data-bits-button]"))
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.bitsButton === bits),
+        );
+      for (const button of all<HTMLButtonElement>("[data-method-button]"))
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.methodButton === method),
+        );
+      for (const panel of all<HTMLElement>("[data-task-panel]")) {
+        panel.hidden = panel.dataset.taskPanel !== task;
+        for (const readout of panel.querySelectorAll<HTMLElement>(
+          "[data-readout]",
+        ))
+          readout.hidden = readout.dataset.readout !== bits;
+        for (const column of panel.querySelectorAll<HTMLElement>(
+          "[data-column]",
+        ))
+          column.toggleAttribute("data-on", column.dataset.column === bits);
+      }
+      for (const element of all<HTMLElement | SVGElement>("[data-method]"))
+        element.style.opacity =
+          method && element.dataset.method !== method ? "0.2" : "";
+    };
+    for (const control of all<HTMLElement>("[data-chart-controls]"))
+      control.hidden = false;
+    for (const button of all<HTMLButtonElement>("[data-task-button]"))
+      button.addEventListener("click", () => {
+        task = button.dataset.taskButton ?? task;
+        bits = defaults[task] ?? bits;
+        render();
+      });
+    for (const button of all<HTMLButtonElement>("[data-bits-button]"))
+      button.addEventListener("click", () => {
+        bits = button.dataset.bitsButton ?? bits;
+        render();
+      });
+    for (const button of all<HTMLButtonElement>("[data-method-button]"))
+      button.addEventListener("click", () => {
+        method =
+          method === button.dataset.methodButton
+            ? ""
+            : (button.dataset.methodButton ?? "");
+        render();
+      });
+    for (const hit of all<HTMLElement>("[data-hit]")) {
+      const select = () => {
+        bits = hit.dataset.hit ?? bits;
+        render();
+      };
+      hit.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") select();
+      });
+      hit.addEventListener("pointerdown", select);
+    }
+    render();
+  }
+</script>

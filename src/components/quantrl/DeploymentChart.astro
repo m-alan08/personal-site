@@ -1,0 +1,208 @@
+---
+import {
+  deploymentResults,
+  primaryBatch1Us,
+  type DeployBackend,
+  type QuantrlTask,
+} from "../../data/quantrlResults";
+import { quantrlCopy } from "../../content/quantrlFetch";
+import { kib, taskLabels } from "./format";
+const copy = quantrlCopy.deployment;
+const tasks: QuantrlTask[] = ["reach", "push"];
+const backends: DeployBackend[] = ["ort_fp32", "ort_int8", "ort_packed4"];
+const tone: Record<DeployBackend, string> = {
+  ort_fp32: "bg-ink/70",
+  ort_int8: "bg-chart-blue",
+  ort_packed4: "bg-chart-gold",
+};
+const rows = (task: QuantrlTask) =>
+  backends.flatMap((backend) => {
+    const entry = deploymentResults.find(
+      (item) => item.task === task && item.backend === backend,
+    );
+    return entry ? [entry] : [];
+  });
+const reference = (task: QuantrlTask) =>
+  rows(task).find((entry) => entry.backend === "ort_fp32");
+const latencyMax = (task: QuantrlTask) =>
+  Math.max(...rows(task).flatMap((entry) => entry.repeatMediansUs)) * 1.15;
+const micro = (value: number) => `${value.toFixed(2)} µs`;
+const describe = (task: QuantrlTask) =>
+  `${taskLabels[task]}: ${rows(task)
+    .map(
+      (entry) =>
+        `${copy.backends[entry.backend]} ${kib(entry.bytes)} KiB, batch-1 median ${micro(entry.medianUs)}`,
+    )
+    .join("; ")}.`;
+---
+
+<div class="mt-10" data-deployment-chart>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h3 class="text-h3 text-ink">{copy.chartTitle}</h3>
+    <div
+      class="flex flex-wrap gap-2"
+      role="group"
+      aria-label={copy.taskLegend}
+      hidden
+      data-chart-controls
+    >
+      {tasks.map((task, index) => (
+        <button
+          type="button"
+          aria-pressed={index === 0 ? "true" : "false"}
+          data-task-button={task}
+          class="min-h-11 rounded-full border border-control px-4 text-small text-muted transition-colors duration-150 hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-canvas motion-reduce:transition-none"
+        >
+          {taskLabels[task]}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="mt-6 grid gap-6">
+    {tasks.map((task) => (
+      <figure
+        class="m-0 rounded-xl border border-line bg-canvas/60 p-4 sm:p-6"
+        data-task-panel={task}
+        data-reveal
+      >
+        <div
+          role="img"
+          aria-label={describe(task)}
+          class="grid gap-10 md:grid-cols-2 md:gap-12"
+        >
+          <div aria-hidden="true">
+            <p class="m-0 font-mono text-label text-muted">
+              {taskLabels[task]} QAT4 · {copy.storageLabel} (KiB)
+            </p>
+            <ul role="list" class="m-0 mt-5 grid list-none gap-5 p-0">
+              {rows(task).map((entry, index) => {
+                const base = reference(task);
+                const ratio = base ? base.bytes / entry.bytes : 1;
+                return (
+                  <li>
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span class="whitespace-nowrap text-small text-ink">
+                        {copy.backends[entry.backend]}
+                      </span>
+                      <span class="text-right font-mono text-label text-muted tabular-nums">
+                        {kib(entry.bytes)} KiB
+                        {ratio > 1 && (
+                          <span class="text-ink">
+                            {" "}
+                            · {ratio.toFixed(2)}× {copy.smaller}
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                    <span class="mt-2 block h-3 rounded-full bg-line">
+                      <span
+                        class:list={[
+                          "block h-full rounded-full",
+                          tone[entry.backend],
+                        ]}
+                        data-grow
+                        style={{
+                          width: `${base ? (entry.bytes / base.bytes) * 100 : 100}%`,
+                          "--d": `${150 + index * 180}ms`,
+                        }}
+                      ></span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div aria-hidden="true">
+            <p class="m-0 font-mono text-label text-muted">
+              {taskLabels[task]} QAT4 · {copy.latencyLabel} (µs)
+            </p>
+            <ul role="list" class="m-0 mt-5 grid list-none gap-5 p-0">
+              {rows(task).map((entry, index) => (
+                <li>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <span class="whitespace-nowrap text-small text-ink">
+                      {copy.backends[entry.backend]}
+                    </span>
+                    <span class="font-mono text-label text-muted tabular-nums">
+                      {micro(entry.medianUs)}
+                    </span>
+                  </div>
+                  <span class="relative mt-2 block h-3 rounded-full bg-line">
+                    <span
+                      class:list={[
+                        "block h-full rounded-full",
+                        tone[entry.backend],
+                      ]}
+                      data-grow
+                      style={{
+                        width: `${(entry.medianUs / latencyMax(task)) * 100}%`,
+                        "--d": `${700 + index * 180}ms`,
+                      }}
+                    ></span>
+                    {entry.repeatMediansUs.map((repeat) => (
+                      <span
+                        class="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-canvas"
+                        data-fade
+                        style={{
+                          left: `${(repeat / latencyMax(task)) * 100}%`,
+                          "--d": `${1500 + index * 180}ms`,
+                        }}
+                      ></span>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p class="m-0 mt-5 font-mono text-label text-muted tabular-nums">
+              {copy.primaryLabel}: {micro(primaryBatch1Us[task].fp32)}{" "}
+              {copy.against} {micro(primaryBatch1Us[task].int8)}
+            </p>
+          </div>
+        </div>
+        <figcaption class="mt-6 border-t border-line pt-4">
+          <p class="m-0 max-w-reading text-ink">{copy.takeaway}</p>
+          <p class="m-0 mt-2 max-w-reading text-small text-muted">
+            {copy.caveat}
+          </p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-deployment-chart]",
+  )) {
+    const buttons = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-task-button]"),
+    ];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-task-panel]")];
+    const show = (task: string) => {
+      for (const button of buttons)
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.taskButton === task),
+        );
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.taskPanel !== task;
+        if (!panel.hidden) {
+          panel.classList.remove("is-revealed");
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => panel.classList.add("is-revealed")),
+          );
+        }
+      }
+    };
+    for (const control of root.querySelectorAll<HTMLElement>(
+      "[data-chart-controls]",
+    ))
+      control.hidden = false;
+    for (const button of buttons)
+      button.addEventListener("click", () =>
+        show(button.dataset.taskButton ?? "reach"),
+      );
+    for (const panel of panels)
+      panel.hidden = panel.dataset.taskPanel !== "reach";
+  }
+</script>
