@@ -72,3 +72,8 @@ The Currently exploring section in `src/data/exploring.ts` has two threads: worl
 - The Ascent Math website hero says 30+ students tutored, while the resume says the platform grew to 100+ students. Which number should the site use, and do they count different things?
 - The technology stack for the Ascent Math operations software is not listed anywhere, so the case study leaves the stack out. Add it to `technology` if you want it shown.
 - The site recording shows the summer math prep banner that is live on joinascentmath.com today.
+
+## Live arm policy project (h2-hero-robot-project)
+
+- Role: the new `live-arm-policy` project says "I built it alone: the export script, the TypeScript network, the fitted arm model and the page." Please confirm or reword.
+- Placement: it sits third in Robotics research, after QuantRL-Fetch. Move it if you want it elsewhere.
