@@ -73,7 +73,7 @@ export interface ProjectLink {
   kind: "website" | "repository" | "demo" | "writeup" | "source";
 }
 export interface Project {
-  category: "Research" | "Robotics" | "Hackathon" | "Startup";
+  category: "Research" | "Robotics" | "Hackathon" | "Startup" | "Demo";
   event: ProjectEvent | null;
   role: string;
   problem: string;
@@ -348,7 +348,7 @@ export const projects: Project[] = [
     order: 2,
   },
   {
-    category: "Robotics",
+    category: "Demo",
     event: null,
     role: "I built it alone: the export script, the TypeScript network, the fitted arm model and the page.",
     problem:

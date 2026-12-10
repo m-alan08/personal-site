@@ -24,7 +24,9 @@ const groups = [
     title: site.projectGroups.builds,
     projects: finished.filter(
       (project) =>
-        project.category === "Hackathon" || project.category === "Startup",
+        project.category === "Hackathon" ||
+        project.category === "Startup" ||
+        project.category === "Demo",
     ),
   },
 ];
