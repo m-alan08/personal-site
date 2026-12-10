@@ -1,28 +1,10 @@
 ---
-import ExplorerChoice from "../explorer/ExplorerChoice.astro";
 import HyphenSafeText from "../HyphenSafeText.astro";
 import LegacyAnchor from "../LegacyAnchor.astro";
 import TextLink from "../TextLink.astro";
-import PlusIcon from "../PlusIcon.astro";
-import PlaygroundMetrics from "../playground/PlaygroundMetrics.astro";
-import RobotFigure from "../playground/RobotFigure.astro";
+import PlaygroundPanel from "../playground/PlaygroundPanel.astro";
 import { playgroundCopy as copy } from "../../content/playground";
-import {
-  playgroundDefaults,
-  playgroundModelPath,
-  playgroundVariants,
-} from "../../data/playground";
-import { localPath, projectLink } from "../../data/links";
-
-const readout = { key: "distance", label: copy.metrics.distance };
-const detailMetrics = [
-  { key: "steps", label: copy.metrics.steps },
-  { key: "latency", label: copy.metrics.latency },
-];
-const rows = Object.entries(copy.benchmarkRows);
-const legend = "font-mono text-label uppercase text-muted";
-const pillButton =
-  "inline-flex min-h-11 items-center rounded-full border border-control px-4 text-small text-ink transition-colors duration-150 hover:border-ink hover:bg-raised active:bg-line disabled:cursor-not-allowed disabled:text-muted disabled:hover:border-control disabled:hover:bg-transparent motion-reduce:transition-none";
+import { localLinks } from "../../data/links";
 ---
 
 <LegacyAnchor id="playground" />
@@ -30,16 +12,14 @@ const pillButton =
   id="live-policy"
   aria-labelledby="live-policy-heading"
   class="scroll-mt-8 border-t border-line py-12 sm:scroll-mt-20 sm:py-14"
-  data-playground
-  data-model-base={localPath(playgroundModelPath)}
 >
   <div class="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
     <h2 id="live-policy-heading" class="text-h3 text-ink">
       {copy.title}
     </h2>
     <p class="text-small">
-      <TextLink href={projectLink("quantrl-fetch")}>
-        {copy.caseStudyLabel}
+      <TextLink href={`${localLinks.projects}#${copy.projectSlug}`}>
+        {copy.explore}
       </TextLink>
     </p>
   </div>
@@ -47,226 +27,6 @@ const pillButton =
     <HyphenSafeText text={copy.intro} />
   </p>
   <div class="mt-6 min-w-0">
-    <div class="atmo-pool overflow-hidden rounded-xl border border-line bg-surface">
-      <form data-playground-form>
-        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line px-4 py-3 sm:px-6">
-          <div class="flex items-center gap-3">
-            <label for="playground-variant" class={legend}>
-              {copy.precisionLegend}
-            </label>
-            <select
-              id="playground-variant"
-              name="playground-variant"
-              data-playground-precision
-              class="block min-h-11 rounded-xl border border-control bg-canvas px-3 text-small text-ink transition-colors duration-150 hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink disabled:cursor-not-allowed disabled:text-muted motion-reduce:transition-none"
-            >
-              {playgroundVariants.map((variant) => (
-                <option
-                  value={variant.id}
-                  selected={variant.id === playgroundDefaults.variant}
-                >
-                  {variant.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <div
-          data-playground-stage
-          tabindex="0"
-          role="group"
-          aria-label={copy.stageLabel}
-          aria-describedby="playground-status"
-          class="relative mx-auto w-full max-w-[46rem] cursor-crosshair touch-pan-y outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
-        >
-          <RobotFigure />
-          <p
-            data-playground-bubble
-            hidden
-            class="pointer-events-none absolute top-[14%] left-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-control bg-canvas py-2 w-max pr-4 pl-3 whitespace-nowrap text-ink shadow-[0_12px_36px_-12px_rgb(0_0_0/0.7)]"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              class="size-4 shrink-0 text-muted"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-            >
-              <circle cx="8" cy="8" r="4.5" stroke-dasharray="2.5 2" />
-              <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none" />
-            </svg>
-            {copy.hint}
-          </p>
-          <noscript>
-            <p class="absolute top-[12%] left-[4%] text-muted">
-              {copy.noScript}
-            </p>
-          </noscript>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line px-4 py-3 sm:px-6">
-          <p
-            id="playground-status"
-            data-playground-status
-            aria-live="polite"
-            aria-atomic="true"
-            class="min-h-6 text-ink"
-          >
-            {copy.hint}
-          </p>
-          <PlaygroundMetrics metrics={[readout]} />
-        </div>
-        <details data-playground-details class="group border-t border-line">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-4 text-small text-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink sm:px-6 motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
-            <PlusIcon />
-            {copy.explore}
-          </summary>
-          <div class="grid gap-8 px-4 pt-2 pb-6 sm:px-6">
-            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-              <fieldset class="flex flex-wrap items-center gap-2">
-                <legend class="sr-only">{copy.controllerLegend}</legend>
-                {Object.entries(copy.controllers).map(([value, label]) => (
-                  <ExplorerChoice
-                    name="playground-controller"
-                    value={value}
-                    label={label}
-                    checked={value === playgroundDefaults.controller}
-                  />
-                ))}
-              </fieldset>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" data-playground-replay class={pillButton}>
-                  {copy.replay}
-                </button>
-                <button
-                  type="button"
-                  data-playground-benchmark
-                  class={pillButton}
-                >
-                  {copy.benchmark}
-                </button>
-              </div>
-            </div>
-            <PlaygroundMetrics metrics={detailMetrics} />
-            <div class="max-w-[28rem]">
-              <div class="flex items-baseline justify-between gap-4">
-                <label for="playground-depth" class={legend}>
-                  {copy.depthLabel}
-                </label>
-                <output
-                  data-playground-depth
-                  for="playground-depth"
-                  class="font-mono text-small tabular-nums text-ink"
-                ></output>
-              </div>
-              <input
-                id="playground-depth"
-                name="playground-depth"
-                type="range"
-                min="-15"
-                max="15"
-                step="1"
-                value="0"
-                class="mt-2 block h-11 w-full cursor-pointer accent-ink"
-              />
-              <p class="text-muted">{copy.depthNote}</p>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full min-w-[22rem] text-left text-small">
-                <thead class="font-mono text-label uppercase text-muted">
-                  <tr>
-                    {copy.benchmarkHeaders.map((header) => (
-                      <th
-                        scope="col"
-                        class="border-b border-line py-2 pr-4 font-normal"
-                      >
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody class="font-mono tabular-nums">
-                  {rows.map(([key, label]) => (
-                    <tr
-                      data-benchmark-row={key}
-                      class="transition-colors duration-150 motion-reduce:transition-none"
-                    >
-                      <th
-                        scope="row"
-                        class="border-b border-line py-2 pr-4 font-sans font-normal text-muted"
-                      >
-                        {label}
-                      </th>
-                      <td
-                        data-cell="success"
-                        class="border-b border-line py-2 pr-4 text-ink"
-                      >
-                        {copy.notYet}
-                      </td>
-                      <td
-                        data-cell="distance"
-                        class="border-b border-line py-2 pr-4 text-ink"
-                      >
-                        {copy.notYet}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p
-                data-playground-benchmark-note
-                class="mt-3 min-h-6 text-muted"
-              ></p>
-            </div>
-            <div class="grid gap-6 border-t border-hairline pt-6 md:grid-cols-2 md:gap-10">
-              <div>
-                <h3 class="font-semibold text-ink">{copy.realTitle}</h3>
-                <p class="mt-2 text-muted">
-                  <HyphenSafeText text={copy.real} />
-                </p>
-              </div>
-              <div>
-                <h3 class="font-semibold text-ink">{copy.simplifiedTitle}</h3>
-                <p class="mt-2 text-muted">
-                  <HyphenSafeText text={copy.simplified} />
-                </p>
-              </div>
-            </div>
-            <p data-playground-mode-note class="max-w-reading text-muted">
-              <HyphenSafeText text={copy.quantNote} />
-            </p>
-            <p class="text-small">
-              <TextLink href={copy.source}>{copy.sourceLabel}</TextLink>
-            </p>
-          </div>
-        </details>
-      </form>
-    </div>
+    <PlaygroundPanel />
   </div>
 </section>
-
-<script>
-  const root = document.querySelector<HTMLElement>("[data-playground]");
-  const stage = root?.querySelector<HTMLElement>("[data-playground-stage]");
-  const bubble = root?.querySelector<HTMLElement>("[data-playground-bubble]");
-  if (root && stage && bubble) {
-    bubble.hidden = false;
-    let pending: { clientX: number; clientY: number } | null = null;
-    let started = false;
-    const remember = (event: MouseEvent) => {
-      pending = { clientX: event.clientX, clientY: event.clientY };
-    };
-    const start = () => {
-      if (started) return;
-      started = true;
-      void import("../playground/playground").then(({ mountPlayground }) => {
-        stage.removeEventListener("click", remember);
-        mountPlayground(root, pending);
-      });
-    };
-    stage.addEventListener("click", remember);
-    stage.addEventListener("pointerenter", start);
-    stage.addEventListener("pointerdown", start);
-    root.addEventListener("focusin", start);
-  }
-</script>

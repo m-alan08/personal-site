@@ -1,8 +1,8 @@
 export const playgroundCopy = {
   title: "Try my trained arm policy",
   intro:
-    "A SAC + HER policy I trained for quantrl-fetch runs in this tab. Click or drag to place the blue target, and the network picks every move of the arm.",
-  caseStudyLabel: "quantrl-fetch case study",
+    "A robot arm policy I trained runs in this tab. Click or drag to place the blue target.",
+  projectSlug: "live-arm-policy",
   stageLabel:
     "Robot arm playground. Click or drag to place the target and the robot reaches for it.",
   noScript: "The policy needs JavaScript to run.",
@@ -34,6 +34,7 @@ export const playgroundCopy = {
   depthNote:
     "The side view hides depth, so the target's sideways offset lives here.",
   benchmark: "Run the 100 evaluation targets",
+  benchmarkLabel: "Evaluation results",
   benchmarkHeaders: ["Run", "Success", "Mean final distance"],
   benchmarkRows: {
     browser: "In this tab",
@@ -42,15 +43,6 @@ export const playgroundCopy = {
   },
   proportionalNote:
     "The proportional controller is a hand-written rule, not learned: it pushes straight toward the target. It runs on the same arm model so you can compare.",
-  realTitle: "What is real",
-  real: "The weights, observation normalization, action scaling and quantization come from a trained PyTorch checkpoint, and every move is one forward pass in this tab. A Node test checks the browser network against PyTorch outputs.",
-  simplifiedTitle: "What is simplified",
-  simplified:
-    "MuJoCo does not run here. The arm moves under a small linear model fitted to MuJoCo FetchReach rollouts, and the drawing is a stylized side view of the Fetch arm. The checkpoint was retrained from the repository's FetchReach config for this page, so its numbers differ slightly from the README.",
-  quantNote:
-    "Quantized variants are fake quantized like the repository's PTQ and QAT: weights and activations snap to an integer grid, but the math stays in float32. Latency here says nothing about integer hardware.",
-  sourceLabel: "Training code on GitHub",
-  source: "https://github.com/m-alan08/quantrl-fetch",
   replay: "Replay from the start",
   stepLabel: "Step",
   notYet: "not yet",

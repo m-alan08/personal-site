@@ -9,6 +9,7 @@ import constellationPoster from "../assets/projects/constellation-poster.png";
 import constellationShowcase from "../assets/projects/constellation-showcase.png";
 import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
+import liveArmPolicy from "../assets/projects/live-arm-policy.webp";
 import { farcSources } from "../content/failureAwareControl";
 import { quantrlLinks } from "../content/quantrlFetch";
 import { mediaCredits } from "../content/site";
@@ -82,7 +83,7 @@ export interface Project {
   diagram: Pipeline | null;
   sources: { label: string; href: string }[];
   devpost: string;
-  interactive: "connections" | "none";
+  interactive: "connections" | "playground" | "none";
   slug: string;
   title: string;
   subtitle?: string;
@@ -347,6 +348,80 @@ export const projects: Project[] = [
     order: 2,
   },
   {
+    category: "Robotics",
+    event: null,
+    role: "I built it alone: the export script, the TypeScript network, the fitted arm model and the page.",
+    problem:
+      "Success rates in a table do not show how a policy moves. The robot on my home page runs a QuantRL-Fetch FetchReach actor live, so you can place a target and watch it reach, at full or reduced precision.",
+    approach: [
+      "Retrain the FetchReach actor from the quantrl-fetch config, then export its weights, observation normalization and action scaling from the PyTorch checkpoint.",
+      "Run the actor in TypeScript. Every control step is one forward pass in the tab: the network reads the arm's position, velocity and the target, then outputs the next move. A Node test checks the browser network against PyTorch outputs.",
+      "Replace MuJoCo with a small linear model fitted to MuJoCo FetchReach rollouts, and draw a stylized side view of the Fetch arm.",
+      "Fake quantize the 8 to 2 bit PTQ variants and the 4-bit QAT variant like the repository: weights and activations snap to an integer grid, but the math stays in float32.",
+    ],
+    lessons: [
+      "On the same 100 evaluation targets, the fitted arm model and MuJoCo agree: the fp32 actor reaches 100% success in both, with a mean final distance of 2.9 cm.",
+      "At 4 bits, PTQ falls to 82% success in MuJoCo and 83% on the fitted model, while the 4-bit QAT actor holds 100% in both.",
+    ],
+    limitations: [
+      "MuJoCo does not run in the browser. The arm moves under the fitted linear model, and the side view hides depth.",
+      "The checkpoint was retrained for this page, so its numbers differ slightly from the QuantRL-Fetch results.",
+      "Latency measured in the tab says nothing about integer hardware.",
+    ],
+    diagram: {
+      title: "From checkpoint to browser",
+      description:
+        "The trained actor is exported once, then every move runs in the visitor's tab.",
+      nodes: [
+        { title: "QuantRL-Fetch checkpoint", detail: "SAC + HER, PyTorch" },
+        {
+          title: "Export",
+          detail: "Weights, normalization, action scaling",
+        },
+        { title: "TypeScript actor", detail: "One forward pass per step" },
+        { title: "Fitted arm model", detail: "Linear, from MuJoCo rollouts" },
+        { title: "Your target", detail: "Click, drag or arrow keys" },
+      ],
+      note: "Nothing is trained in the browser. The page only runs inference.",
+    },
+    sources: [{ label: "Training code", href: quantrlLinks.repository }],
+    devpost: "",
+    interactive: "playground",
+    slug: "live-arm-policy",
+    cardImage: {
+      src: liveArmPolicy,
+      alt: "Stylized side view of the robot arm with its gripper on a blue target, a dotted trail showing the path it took",
+      caption: "The live policy on the home page, after reaching a target",
+    },
+    title: "Live arm policy",
+    subtitle: "A trained robot policy running in the browser",
+    tags: ["Reinforcement Learning", "SAC + HER", "Quantization", "TypeScript"],
+    summary:
+      "The robot on my home page. A FetchReach actor from QuantRL-Fetch runs in your tab, one forward pass per step, at full precision or quantized down to 2 bits.",
+    question: "What does a quantized arm policy do when you move the target?",
+    ownership: "Solo project",
+    status: "Live on this site",
+    scope:
+      "Inference and a fitted arm model in the browser. MuJoCo and training stay offline.",
+    technology: ["TypeScript", "PyTorch", "MuJoCo", "SAC", "HER"],
+    repository: quantrlLinks.repository,
+    writeup: [],
+    links: [
+      {
+        label: "Try it",
+        href: localLinks.livePolicy,
+        kind: "demo",
+      },
+      {
+        label: "Training code",
+        href: quantrlLinks.repository,
+        kind: "repository",
+      },
+    ],
+    contribution: "Export, browser inference, arm model and page.",
+    order: 3,
+  },
+  {
     slug: "ari-ai",
     preview: {
       video: localPath("media/ari-landing-scroll.webm"),
@@ -441,7 +516,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "CTO: defense policy and security pipeline.",
-    order: 3,
+    order: 4,
   },
   {
     category: "Robotics",
@@ -507,7 +582,7 @@ export const projects: Project[] = [
     ],
     contribution:
       "SGS sampler, PPO teacher, simulation environments and evaluation.",
-    order: 4,
+    order: 5,
   },
   {
     category: "Research",
@@ -554,7 +629,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Experiment design.",
-    order: 6,
+    order: 7,
   },
   {
     slug: "constellation",
@@ -675,7 +750,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Matching, ranking models and match explanations.",
-    order: 5,
+    order: 6,
   },
   {
     slug: "ascent-math",
@@ -734,7 +809,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Co-founder: operations software and tutoring.",
-    order: 7,
+    order: 8,
   },
 ];
 

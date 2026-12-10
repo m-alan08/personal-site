@@ -22,6 +22,7 @@ export const caseStudyLabels = {
   keyResult: "Key result",
   status: "Status",
   onThisPage: "On this page",
+  demo: "Try it",
   problem: "Problem",
   role: "My role",
   approach: "Approach",
