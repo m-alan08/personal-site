@@ -242,7 +242,9 @@ async function testPlayground(page) {
   await page.waitForLoadState("networkidle");
   assert.deepEqual(weights, [], "playground: policy waits for intent");
   assert.equal(
-    await section.evaluate((element) => "playgroundReady" in element.dataset),
+    await section
+      .locator("[data-playground]")
+      .evaluate((element) => "playgroundReady" in element.dataset),
     false,
     "playground: script waits for intent",
   );
@@ -273,8 +275,6 @@ async function testPlayground(page) {
   );
   const readoutAfter = await readout.textContent();
   assert.notEqual(readoutAfter, readoutBefore, "playground: readout changes");
-  const reached = await section.locator('[data-metric="steps"]').textContent();
-  assert.match(reached, /^\d+ \/ 50$/, "playground: steps to reach");
   assert.ok(weights.some((url) => url.endsWith("actor-fp32.bin")));
   await stage.focus();
   const before = await target.getAttribute("transform");
@@ -292,11 +292,50 @@ async function testPlayground(page) {
     { timeout: 1000 },
   );
   assert.equal(
+    await section.locator("details").count(),
+    0,
+    "playground: no toggle",
+  );
+  const howItWorks = section.getByRole("link", {
+    name: playgroundCopy.explore,
+  });
+  assert.equal(
+    new URL(await howItWorks.evaluate((link) => link.href)).pathname +
+      new URL(await howItWorks.evaluate((link) => link.href)).hash,
+    `${projectsPage}#${playgroundCopy.projectSlug}`,
+    "playground: How it works links to the project row",
+  );
+  console.log(
+    `PASS playground: lazy weights, click moved the target and the readout went from "${readoutBefore}" to "${readoutAfter}", table target refused, How it works links to the projects page`,
+  );
+}
+async function testPlaygroundBenchmark(page) {
+  const section = page.locator("section#demo");
+  assert.equal(await section.locator("[data-playground]").count(), 1);
+  const stage = section.locator("[data-playground-stage]");
+  await stage.scrollIntoViewIfNeeded();
+  const box = await stage.boundingBox();
+  await page.mouse.click(box.x + box.width * 0.72, box.y + box.height * 0.5);
+  await page.waitForFunction(
+    (text) =>
+      document.querySelector("[data-playground-status]").textContent === text,
+    playgroundCopy.status.reached,
+    { timeout: 5000 },
+  );
+  const reached = await section.locator('[data-metric="steps"]').textContent();
+  assert.match(reached, /^\d+ \/ 50$/, "playground: steps to reach");
+  await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.88);
+  await page.waitForFunction(
+    (text) =>
+      document.querySelector("[data-playground-status]").textContent === text,
+    playgroundCopy.status.table,
+    { timeout: 1000 },
+  );
+  assert.equal(
     await section.locator('[data-metric="steps"]').textContent(),
     playgroundCopy.notYet,
     "playground: table target not attempted",
   );
-  await section.locator("[data-playground-details] summary").click();
   const manifest = JSON.parse(
     await readFile("public/models/fetch-reach/policy.json", "utf8"),
   );
@@ -324,9 +363,8 @@ async function testPlayground(page) {
     "playground: precision off for scripted controller",
   );
   await section.locator('label:has(input[value="policy"])').click();
-  await section.locator("[data-playground-details] summary").click();
   console.log(
-    `PASS playground: lazy weights, click moved the target and the readout went from "${readoutBefore}" to "${readoutAfter}", reach in ${reached} steps, browser benchmark ${success}`,
+    `PASS live arm policy case study: reach in ${reached} steps, table target refused, browser benchmark ${success}`,
   );
 }
 async function testHomeStructure(page) {
@@ -453,10 +491,17 @@ try {
     if (path === home) {
       await testHomeStructure(page);
       await testPlayground(page);
-      await testToggles(page, "home");
+      assert.equal(
+        await page.locator("main details").count(),
+        0,
+        "home: no toggles",
+      );
       await menuToggle.click();
       await navLinks.nth(1).click();
       await page.waitForURL((url) => url.pathname === projectsPage);
+    }
+    if (path === `${projectsPage}${playgroundCopy.projectSlug}/`) {
+      await testPlaygroundBenchmark(page);
     }
     if (path === projectsPage) {
       const entries = await page

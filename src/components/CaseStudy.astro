@@ -9,6 +9,7 @@ import CaseStudyRail from "./CaseStudyRail.astro";
 import CaseStudySection from "./CaseStudySection.astro";
 import CaseStudySources from "./CaseStudySources.astro";
 import PipelineStepper from "./PipelineStepper.astro";
+import PlaygroundPanel from "./playground/PlaygroundPanel.astro";
 import ProjectChart from "./ProjectChart.astro";
 import FailureAwareDetail from "./research/FailureAwareDetail.astro";
 import Progression from "./research/Progression.astro";
@@ -35,6 +36,13 @@ const diagramInScene = Object.values(scenes).some(
 );
 const research = project.slug === farcSlug;
 const sections = [
+  {
+    id: "demo",
+    title: caseStudyLabels.demo,
+    paragraphs: [],
+    extra: project.interactive === "playground",
+    body: project.interactive === "playground",
+  },
   {
     id: "problem",
     title: caseStudyLabels.problem,
@@ -127,6 +135,11 @@ const sections = [
           scene={scenes[section.id]}
           project={project}
         >
+          {section.id === "demo" && (
+            <div class="mt-6">
+              <PlaygroundPanel full />
+            </div>
+          )}
           {section.id === "approach" && project.diagram && !diagramInScene && (
             <PipelineStepper pipeline={project.diagram} />
           )}

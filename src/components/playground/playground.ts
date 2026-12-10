@@ -75,22 +75,23 @@ export function mountPlayground(
     root,
     "[data-playground-precision]",
   );
-  const depthInput = pick<HTMLInputElement>(root, "#playground-depth");
-  const depthOutput = pick<HTMLOutputElement>(root, "[data-playground-depth]");
-  const replayButton = pick<HTMLButtonElement>(
-    root,
+  const depthInput = root.querySelector<HTMLInputElement>("#playground-depth");
+  const depthOutput = root.querySelector<HTMLOutputElement>(
+    "[data-playground-depth]",
+  );
+  const replayButton = root.querySelector<HTMLButtonElement>(
     "[data-playground-replay]",
   );
-  const benchmarkButton = pick<HTMLButtonElement>(
-    root,
+  const benchmarkButton = root.querySelector<HTMLButtonElement>(
     "[data-playground-benchmark]",
   );
-  const benchmarkNote = pick<HTMLElement>(
-    root,
+  const benchmarkNote = root.querySelector<HTMLElement>(
     "[data-playground-benchmark-note]",
   );
-  const metric = (key: string) =>
-    pick<HTMLElement>(root, `[data-metric="${key}"]`);
+  const showMetric = (key: string, text: string) => {
+    const element = root.querySelector<HTMLElement>(`[data-metric="${key}"]`);
+    if (element) element.textContent = text;
+  };
   const cell = (row: string, key: string) =>
     pick<HTMLElement>(
       root,
@@ -242,12 +243,14 @@ export function mountPlayground(
 
   function updateMetrics(): void {
     if (!manifest || !observation || !goal) return;
-    metric("distance").textContent = centimeters(distance(observation, goal));
-    metric("steps").textContent =
+    showMetric("distance", centimeters(distance(observation, goal)));
+    showMetric(
+      "steps",
       reachedAt === null
         ? copy.notYet
-        : `${reachedAt} / ${manifest.episodeSteps}`;
-    metric("latency").textContent = milliseconds(median(latencies));
+        : `${reachedAt} / ${manifest.episodeSteps}`,
+    );
+    showMetric("latency", milliseconds(median(latencies)));
   }
 
   function celebrate(): void {
@@ -355,7 +358,7 @@ export function mountPlayground(
     goal = fromScene(
       loaded.origin,
       goalPoint,
-      loaded.origin[1] + Number(depthInput.value) / 100,
+      loaded.origin[1] + Number(depthInput?.value ?? 0) / 100,
     );
     if (goal[2] < loaded.origin[2] + loaded.workspace.low[2]) {
       refuse();
@@ -442,10 +445,15 @@ export function mountPlayground(
 
   function syncForm(): void {
     const data = new FormData(form);
-    controllerKind = data.get("playground-controller") as ControllerKind;
+    controllerKind = (data.get("playground-controller") ??
+      "policy") as ControllerKind;
     variantId = precision.value;
     precision.disabled = controllerKind === "proportional";
-    depthOutput.value = `${depthInput.value} cm`;
+    showDepth();
+  }
+
+  function showDepth(): void {
+    if (depthInput && depthOutput) depthOutput.value = `${depthInput.value} cm`;
   }
 
   form.addEventListener("change", async (event) => {
@@ -464,12 +472,11 @@ export function mountPlayground(
     }
     replay();
   });
-  depthInput.addEventListener("input", () => {
-    depthOutput.value = `${depthInput.value} cm`;
-  });
-  replayButton.addEventListener("click", replay);
+  depthInput?.addEventListener("input", showDepth);
+  replayButton?.addEventListener("click", replay);
 
   function showReference(): void {
+    if (!benchmarkNote) return;
     const variant = manifest?.variants.find((entry) => entry.id === variantId);
     const policy = controllerKind === "policy" && variant;
     for (const row of ["surrogate", "mujoco"] as const) {
@@ -487,8 +494,8 @@ export function mountPlayground(
       controllerKind === "proportional" ? copy.proportionalNote : "";
   }
 
-  benchmarkButton.addEventListener("click", async () => {
-    if (benchmarking) return;
+  benchmarkButton?.addEventListener("click", async () => {
+    if (benchmarking || !benchmarkNote || !benchmarkButton) return;
     benchmarking = true;
     benchmarkButton.disabled = true;
     try {

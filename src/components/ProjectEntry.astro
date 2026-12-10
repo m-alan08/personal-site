@@ -17,7 +17,7 @@ interface Props {
 }
 const { project, eager = false } = Astro.props;
 const meta = [project.status, project.event?.dates].filter(Boolean).join(", ");
-const hasMedia = Boolean(project.preview || project.image);
+const hasMedia = Boolean(project.preview || project.image || project.cardImage);
 const hasExplorer = project.slug === "quantrl-fetch";
 const highlight = caseStudyExtras[project.slug]?.highlight;
 const evidence = highlight
