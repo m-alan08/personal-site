@@ -267,5 +267,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  "Guard tests passed: no em or en dashes in src or docs, no code comments, external links well formed, external and resume links opening in a new tab, hero intro column wide with the portrait beside it and the navigation centered at 1440px, and every navigation link and legacy home anchor resolves.",
+  "Guard tests passed: no em or en dashes in src or docs, no code comments, external links well formed, external links opening in a new tab, hero intro column wide with the portrait beside it and the navigation centered at 1440px, and every navigation link and legacy home anchor resolves.",
 );

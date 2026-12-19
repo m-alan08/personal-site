@@ -1,10 +1,10 @@
 # Content: open questions for Alan
 
-Content lives in `src/content/profile.ts`, `src/content/site.ts`, `src/data/links.ts`, and `src/data/projects.ts`. The resume is `public/resume.pdf`.
+Content lives in `src/content/profile.ts`, `src/content/site.ts`, `src/data/links.ts`, and `src/data/projects.ts`. The public resume has been removed.
 
 ## Answered by Alan on November 10, 2026
 
-- Email: show both `alanmozhoor@gmail.com` and `amozhoor7@gatech.edu`.
+- Email: use `amozhoor7@gatech.edu` only, per Alan's later request.
 - X series: link the profile only for now.
 - Ari AI: Alan is CTO. Link the demo. Contribution details come from his resume.
 - Omen AI / ZeroDay Arena: removed from the site.

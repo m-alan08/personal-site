@@ -34,7 +34,6 @@ const movedAnchors = {
 const legacyRedirects = {
   about: "about",
   contact: "contact",
-  resume: "contact",
 };
 function measured(task, method, bits) {
   return datasets.find((set) => set.task === task)?.results[method]?.[bits];
@@ -403,7 +402,7 @@ async function testHomeStructure(page) {
     .evaluateAll((links) => links.map((link) => link.href));
   assert.deepEqual(
     emails,
-    ["mailto:alanmozhoor@gmail.com", "mailto:amozhoor7@gatech.edu"],
+    ["mailto:amozhoor7@gatech.edu"],
     "footer: personal and Georgia Tech email",
   );
   await page.emulateMedia({ media: "print" });
@@ -412,7 +411,7 @@ async function testHomeStructure(page) {
     "print: the footer email still prints",
   );
   await page.emulateMedia({ media: "screen" });
-  for (const name of ["GitHub", "X", "LinkedIn", "Resume"])
+  for (const name of ["GitHub", "X", "LinkedIn", "Email"])
     assert.equal(
       await page.locator("footer").getByRole("link", { name }).count(),
       1,

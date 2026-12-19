@@ -22,7 +22,8 @@ export const site = {
     "Public learning updates and research write-ups by Alan Mozhoor on robot learning and reinforcement learning.",
   writingIntro:
     "Public updates on what I am learning, and the write-ups that come with my projects.",
-  contact: "Contact",
+  quote: "We cannot become what we want by remaining what we are.",
+  quoteAuthor: "Max De Pree",
   navigation: {
     home: "Home",
     projects: "Projects",
@@ -37,7 +38,6 @@ export const labels = {
   x: "X",
   linkedin: "LinkedIn",
   email: "Email me",
-  resume: "Resume",
   exploring: "Exploring",
   repository: "View repository",
   repositoryMissing: "Repository link is not available yet.",
