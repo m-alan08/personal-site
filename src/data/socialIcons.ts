@@ -21,9 +21,4 @@ export const socialIcons: Record<
     path: "M3.5 5.5h17v13h-17zM3.5 6.5l8.5 6.5 8.5-6.5",
     stroke: true,
   },
-  resume: {
-    viewBox: "0 0 24 24",
-    path: "M6 2.75h8.5L19 7.25v14H6zM14.5 2.75v4.5H19M9 12.25h7M9 16.25h7",
-    stroke: true,
-  },
 };

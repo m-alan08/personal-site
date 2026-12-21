@@ -3,7 +3,7 @@
 The personal website and project portfolio of Alan Mozhoor, a mathematics and computer science student at Georgia Tech working on reinforcement learning for robot control.
 
 - **Live site:** [alanmozhoor.com](https://alanmozhoor.com/)
-- **What is on it:** an about section, project case studies, what I'm currently exploring, writing, experience, and links to GitHub, X, LinkedIn, the resume and email.
+- **What is on it:** an about section, project case studies, what I'm currently exploring, writing, experience, and links to GitHub, X, LinkedIn, email.
 - **Stack:** [Astro](https://astro.build/) static output, Tailwind CSS, strict TypeScript, self-hosted Bricolage Grotesque, Inter and JetBrains Mono fonts, deployed to GitHub Pages by GitHub Actions. No backend, analytics or third-party scripts.
 - **Run it locally:** with Node 22.23.3, run `npm install` then `npm run dev`, and open the URL Astro prints.
 
@@ -53,8 +53,8 @@ Facts that are missing or unconfirmed are listed in [docs/internal/content-open-
 - `src/data/exploring.ts`: the exploring threads listed under Writing, their status, updated date and readings.
 - `src/content/site.ts`: site metadata, section labels, and shared labels.
 - `src/data/sections.ts`: home page section order used by navigation.
-- `src/data/redirects.ts`: legacy `/about/`, `/contact/` and `/resume/` redirects to home page anchors.
-- `src/data/links.ts`: GitHub, X, LinkedIn, personal and Georgia Tech email, resume file, and the derived `socialLinks` list.
+- `src/data/redirects.ts`: legacy `/about/` and `/contact/` redirects to home page anchors.
+- `src/data/links.ts`: GitHub, X, LinkedIn, Georgia Tech email and the derived `socialLinks` list.
 - `src/data/explorerData.ts`: quantrl-fetch success rates for the bit-width explorer, copied cell by cell from the README key results tables, with a `source` URL per dataset. Missing cells are `null` and show as "Not measured".
 - `src/data/projects.ts`: the uniform project shape, categories, events, case studies, ownership, verified tools, diagrams, and sources.
 - `src/data/hosting.ts`: provisional canonical origin and base path.
@@ -100,7 +100,7 @@ The site moved from `https://m-alan08.github.io/personal-site/` to `https://alan
 
 - DNS is on Cloudflare, with every record set to DNS only: four `A` and four `AAAA` records on the apex pointing at GitHub Pages, and a `CNAME` from `www` to `m-alan08.github.io`. The domain is verified on the GitHub account.
 - The repository Pages settings hold the custom domain and Enforce HTTPS. A `CNAME` file is not needed because the site deploys through GitHub Actions.
-- `npm run smoke:live` checks the live site: every page, the resume, `robots.txt` and `sitemap.xml` over https, the `www`, `http` and old `github.io` redirects, and that no sitemap or share image link points at `github.io`.
+- `npm run smoke:live` checks the live site: every page, `robots.txt` and `sitemap.xml` over https, the `www`, `http` and old `github.io` redirects, and that no sitemap or share image link points at `github.io`.
 
 To undo the move, remove the custom domain in the repository Pages settings and revert the pull request that set `SITE_URL` and `SITE_BASE`. The next deploy then builds for `https://m-alan08.github.io/personal-site/` again.
 
@@ -116,10 +116,6 @@ To undo the move, remove the custom domain in the repository Pages settings and 
 ## Maintenance
 
 Redesign work goes through a branch and pull request against main, not direct pushes. Run build, lint, format and smoke tests before committing or pushing. Pull with rebase before every push and never force push. Keep changes small, log decisions in `docs/internal/DECISIONS.md`, and update `docs/internal/PROGRESS.md` at each step.
-
-## Resume
-
-The resume is `public/resume.pdf`, configured by `resumeFile` in `links.ts`. To replace it, overwrite the PDF. The contact links only include the resume when the configured PDF exists inside public/. Any link field set to an empty string is omitted.
 
 ## Continuous integration
 

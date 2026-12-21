@@ -105,17 +105,6 @@ for (const image of shareImages)
     );
   });
 
-await attempt("resume", async () => {
-  const response = await get(`${origin}/resume.pdf`);
-  const type = response.headers.get("content-type") || "";
-  const size = (await response.arrayBuffer()).byteLength;
-  record(
-    response.status === 200 && type.includes("pdf"),
-    "resume /resume.pdf",
-    `${response.status} ${type} ${size} bytes`,
-  );
-});
-
 await attempt("robots.txt", async () => {
   const response = await get(`${origin}/robots.txt`);
   const text = await response.text();
