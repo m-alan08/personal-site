@@ -28,7 +28,7 @@ Audience, in priority order:
 
 The site is one home page plus project case studies plus redirects:
 
-- `/`: home page with the hero, the robot playground, Now and previously (`experience`), Selected projects (`projects`), Writing (`writing`) and a footer with a quote. Contact links are the icons in the header, and `contact` lands on the hero. The old `about`, `exploring` and `research` anchors still resolve: `about` lands on `experience`, and `exploring` and `research` land on `writing`
+- `/`: home page with the hero, the robot playground, Now and previously (`experience`), Selected projects (`projects`), Writing (`writing`) and a footer with a quote. Contact links are the icons in the header, or in its menu below 768px, and `contact` lands on the hero. The old `about`, `exploring` and `research` anchors still resolve: `about` lands on `experience`, and `exploring` and `research` land on `writing`
 - `/projects/`: every project, with a closed How it works toggle per row
 - `/projects/<slug>/`: one case study per entry in `src/data/projects.ts`
 - `/about/`, `/contact/` and `/resume/`: static redirects to home page anchors, defined in `src/data/redirects.ts`

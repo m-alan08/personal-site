@@ -13,7 +13,7 @@ const linkClass =
   data-header
   class="w-full border-b border-transparent transition-colors duration-300 sm:sticky sm:top-0 sm:z-40 sm:border-line/60 sm:bg-canvas/80 sm:backdrop-blur-md"
 >
-  <div class="mx-auto grid w-full max-w-[100rem] grid-cols-[1fr_auto] items-center gap-x-6 px-6 py-3 sm:grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] sm:px-10 lg:px-12">
+  <div class="mx-auto grid w-full max-w-[100rem] grid-cols-[1fr_auto] items-center gap-x-6 px-6 py-3 md:grid-cols-[1fr_auto_1fr] sm:px-10 lg:px-12">
     <a
       href={localLinks.home}
       class="group inline-flex min-h-11 items-center justify-self-start text-ink transition-colors duration-150 hover:text-accent motion-reduce:transition-none"
@@ -24,7 +24,7 @@ const linkClass =
       aria-label={labels.mainNavigation}
       class="flex items-center justify-self-end md:justify-self-center"
     >
-      <ul class="hidden sm:flex sm:items-center" role="list">
+      <ul class="hidden md:flex md:items-center" role="list">
         {navigation.map((item) => (
           <li>
             <a
@@ -37,7 +37,7 @@ const linkClass =
           </li>
         ))}
       </ul>
-      <details class="group relative sm:hidden" data-nav-menu>
+      <details class="group relative md:hidden" data-nav-menu>
         <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-2 text-body leading-none text-muted transition-colors duration-150 hover:text-ink motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
           {labels.menu}
           <svg
@@ -53,23 +53,25 @@ const linkClass =
             <path d="M4 6.5 8 10l4-3.5" />
           </svg>
         </summary>
-        <ul
-          role="list"
-          class="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-line bg-canvas p-1.5 shadow-[0_18px_50px_-16px_rgb(0_0_0/0.8)]"
-        >
-          {navigation.map((item, index) => (
-            <li class:list={[index > 0 && "border-t border-hairline"]}>
-              <a
-                href={item.href}
-                aria-current={item.id === active ? "page" : undefined}
-                class="group flex min-h-11 items-center justify-between rounded-xl px-3 text-body leading-none text-muted transition-colors duration-150 hover:bg-raised hover:text-ink motion-reduce:transition-none aria-[current]:text-accent"
-              >
-                {item.label}
-                <ArrowIcon class="opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div class="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-line bg-canvas p-1.5 shadow-[0_18px_50px_-16px_rgb(0_0_0/0.8)]">
+          <ul role="list">
+            {navigation.map((item, index) => (
+              <li class:list={[index > 0 && "border-t border-hairline"]}>
+                <a
+                  href={item.href}
+                  aria-current={item.id === active ? "page" : undefined}
+                  class="group flex min-h-11 items-center justify-between rounded-xl px-3 text-body leading-none text-muted transition-colors duration-150 hover:bg-raised hover:text-ink motion-reduce:transition-none aria-[current]:text-accent"
+                >
+                  {item.label}
+                  <ArrowIcon class="opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="border-t border-hairline pl-3 pt-1.5">
+            <SocialIcons kinds={["github", "linkedin", "x", "email"]} />
+          </div>
+        </div>
       </details>
     </nav>
     <div class="-mr-3 hidden justify-self-end md:block">

@@ -472,7 +472,7 @@ try {
     const menuToggle = navigation.locator("summary");
     assert.ok(await menuToggle.count(), `${path}: menu disclosure`);
     await menuToggle.click();
-    const navLinks = navigation.locator("details").getByRole("link");
+    const navLinks = navigation.locator("details ul").first().getByRole("link");
     assert.deepEqual(
       await navLinks.evaluateAll((links) =>
         links.map((link) => new URL(link.href).pathname),
@@ -502,6 +502,14 @@ try {
       0,
       `${path}: no numbers in the menu`,
     );
+    for (const name of ["GitHub", "LinkedIn", "X", "Email"])
+      assert.ok(
+        await navigation
+          .locator("details")
+          .getByRole("link", { name, exact: true })
+          .isVisible(),
+        `${path}: ${name} in the menu`,
+      );
     await menuToggle.click();
     if (path === home) {
       await testHomeStructure(page);

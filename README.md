@@ -61,7 +61,7 @@ Facts that are missing or unconfirmed are listed in [docs/internal/content-open-
 - `src/components/`: shared Astro components.
 - `src/layouts/BaseLayout.astro`: head tags and page landmarks.
 
-After the hero, the home page has the robot playground, Now and previously, Selected projects, Writing and a footer with a quote. Contact links are the icons in the header, or under the name on phones. Selected projects shows the three finished featured projects as single rows. `/projects/` lists every project, each with a closed How it works toggle, and each project also has a case study at `/projects/<slug>/`.
+After the hero, the home page has the robot playground, Now and previously, Selected projects, Writing and a footer with a quote. Contact links are the icons in the header. Below 768px they sit in the menu on every page, and under the name on the home page. Selected projects shows the three finished featured projects as single rows. `/projects/` lists every project, each with a closed How it works toggle, and each project also has a case study at `/projects/<slug>/`.
 
 All project additions go in `projects.ts`. Do not invent credentials, results, or links. Unconfirmed content is tracked in `docs/internal/content-open-questions.md`.
 
