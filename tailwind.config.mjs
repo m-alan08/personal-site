@@ -13,7 +13,7 @@ export default {
           {
             lineHeight: "var(--leading-hero)",
             letterSpacing: "var(--tracking-hero)",
-            fontWeight: "700",
+            fontWeight: "500",
           },
         ],
         h1: [
@@ -21,7 +21,7 @@ export default {
           {
             lineHeight: "var(--leading-hero)",
             letterSpacing: "var(--tracking-hero)",
-            fontWeight: "700",
+            fontWeight: "500",
           },
         ],
         h2: ["var(--text-heading)", { lineHeight: "var(--leading-heading)" }],
@@ -31,6 +31,7 @@ export default {
         copy: ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
         "copy-lg": ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
         sm: ["var(--text-body)", { lineHeight: "var(--leading-body)" }],
+        data: ["var(--text-data)", { lineHeight: "var(--leading-body)" }],
         label: [
           "var(--text-label)",
           {
@@ -52,7 +53,7 @@ export default {
           {
             lineHeight: "var(--leading-projects-title)",
             letterSpacing: "var(--tracking-hero)",
-            fontWeight: "700",
+            fontWeight: "500",
           },
         ],
       },

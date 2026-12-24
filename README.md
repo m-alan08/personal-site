@@ -4,12 +4,12 @@ The personal website and project portfolio of Alan Mozhoor, a mathematics and co
 
 - **Live site:** [alanmozhoor.com](https://alanmozhoor.com/)
 - **What is on it:** an about section, project case studies, what I'm currently exploring, writing, experience, and links to GitHub, X, LinkedIn, email.
-- **Stack:** [Astro](https://astro.build/) static output, Tailwind CSS, strict TypeScript, self-hosted Bricolage Grotesque, Inter and JetBrains Mono fonts, deployed to GitHub Pages by GitHub Actions. No backend, analytics or third-party scripts.
+- **Stack:** [Astro](https://astro.build/) static output, Tailwind CSS, strict TypeScript, self-hosted EB Garamond and JetBrains Mono fonts, deployed to GitHub Pages by GitHub Actions. No backend, analytics or third-party scripts.
 - **Run it locally:** with Node 22.23.3, run `npm install` then `npm run dev`, and open the URL Astro prints.
 
 ## About this repository
 
-A static, dark-only Astro personal homepage for my work on reinforcement learning for robotics, efficient policy deployment, and related projects. It uses Tailwind CSS, strict TypeScript, and three self-hosted fonts (Bricolage Grotesque for headings, Inter for text and JetBrains Mono for labels). Its only client JavaScript is the small, lazy script for the bit-width explorer; small, lazy scripts are allowed when a feature needs one. There are no third-party scripts, embeds, analytics, or tracking.
+A static, dark-only Astro personal homepage for my work on reinforcement learning for robotics, efficient policy deployment, and related projects. It uses Tailwind CSS, strict TypeScript, and two self-hosted fonts (EB Garamond for headings and text, JetBrains Mono for labels and data). Its only client JavaScript is the small, lazy script for the bit-width explorer; small, lazy scripts are allowed when a feature needs one. There are no third-party scripts, embeds, analytics, or tracking.
 
 ## Setup
 
@@ -145,4 +145,4 @@ The playground section runs the FetchReach SAC + HER actor from [quantrl-fetch](
 
 ## License
 
-The code is released under the [MIT License](LICENSE). Bricolage Grotesque, Inter and JetBrains Mono are under the SIL Open Font License and ship their licenses in their `@fontsource` packages. The share image fonts (Soria, Instrument Serif and Geist Mono) are also under the SIL Open Font License, with their licenses in `src/assets/fonts/`.
+The code is released under the [MIT License](LICENSE). EB Garamond and JetBrains Mono are under the SIL Open Font License and ship their licenses in their `@fontsource` and `@fontsource-variable` packages. The share image fonts (Soria, Instrument Serif and Geist Mono) are also under the SIL Open Font License, with their licenses in `src/assets/fonts/`.

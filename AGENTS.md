@@ -85,7 +85,7 @@ Rules for the layout:
 
 - Dark only. There is no light mode and no theme switcher
 - Minimal, readable, generous whitespace, one accent color used with restraint. The accent rule is in `docs/design-notes.md`
-- Fonts: at most two self-hosted variable fonts, currently Geist Sans and Geist Mono. Latin subset only, `font-display: swap`, the sans font preloaded, a size-adjusted fallback so there is no layout shift. No third-party font hosts
+- Fonts: at most two self-hosted variable fonts, currently EB Garamond and JetBrains Mono. Latin subset only, `font-display: swap`, the text font preloaded, a size-adjusted fallback so there is no layout shift. No third-party font hosts
 - Use the type scale, color, surface and spacing tokens in `tailwind.config.mjs` and `src/styles/global.css`. Do not hardcode sizes or colors that a token already covers
 - Mobile first. Test at 360px or 390px, 768px, and 1280px or 1440px widths
 - Maximum text line length around 65 to 75 characters
