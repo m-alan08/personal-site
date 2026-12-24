@@ -128,7 +128,7 @@ const pillButton =
             <output
               data-playground-depth
               for="playground-depth"
-              class="font-mono text-small tabular-nums text-ink"
+              class="font-mono text-data tabular-nums text-ink"
             ></output>
           </div>
           <input
@@ -162,7 +162,7 @@ const pillButton =
                 ))}
               </tr>
             </thead>
-            <tbody class="font-mono tabular-nums">
+            <tbody class="font-mono text-data tabular-nums">
               {rows.map(([key, label]) => (
                 <tr
                   data-benchmark-row={key}
@@ -170,7 +170,7 @@ const pillButton =
                 >
                   <th
                     scope="row"
-                    class="border-b border-line py-2 pr-4 font-sans font-normal text-muted"
+                    class="border-b border-line py-2 pr-4 font-sans text-small font-normal text-muted"
                   >
                     {label}
                   </th>

@@ -169,3 +169,8 @@
 - `/projects/` becomes a real page instead of a redirect. Old `#about`, `#exploring` and `#research` links resolve through invisible anchors.
 - Body copy after the hero is 18px or more, and no text on any page is under 13px. The hero keeps its smaller label and availability sizes because it must not change.
 - Experience summaries and metrics, thread questions and readings, and writing notes stay in the data files even though the home page no longer shows them, since they are source facts rather than layout.
+
+## EB Garamond and header icons
+
+- EB Garamond replaces Bricolage Grotesque and Inter for headings, body text and navigation, at Alan's request. JetBrains Mono stays for labels and data, so the site is back to two families.
+- The GitHub, X, LinkedIn and email icons move from the hero to the top right of the header on every page from 768px. Below that the header has no room beside the name and menu, so the home page keeps them under the name.

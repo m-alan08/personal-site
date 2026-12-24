@@ -4,7 +4,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { site } from "../content/site";
 import "../styles/global.css";
-import heroFont from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2?url";
+import textFont from "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url";
 import { structuredData } from "../data/structuredData";
 import { sharePages } from "../data/routes";
 import { links, localPath, localLinks, shareImageLink } from "../data/links";
@@ -48,7 +48,7 @@ const twitterHandle = links.xHandle && `@${links.xHandle.replace(/^@/, "")}`;
     </script>
     <link
       rel="preload"
-      href={heroFont}
+      href={textFont}
       as="font"
       type="font/woff2"
       crossorigin

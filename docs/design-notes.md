@@ -14,11 +14,11 @@ Dark only. There is no light mode. Print styles switch to black on white.
 
 ## Fonts
 
-- Bricolage Grotesque (`font-display`) for every heading, the header wordmark and big result numbers: weight 700 for the hero name, page titles and result numbers, 600 for section headings. Self-hosted from `@fontsource/bricolage-grotesque`, Latin subset, `font-display: swap`. The 700 file is the only preloaded font.
-- Inter (`font-sans`) for all body text at weight 400, and 500 for emphasis only (buttons, table headers, `strong`). Self-hosted from `@fontsource/inter`, Latin subset, `font-display: swap`.
-- JetBrains Mono (`font-mono`) at weight 400 for small labels, dates, tags, navigation, chart axes and data values. Self-hosted from `@fontsource/jetbrains-mono`, Latin subset, `font-display: swap`.
-- No other families or weights ship. `font-synthesis: none` stops the browser from faking a weight that is not loaded.
-- Size-adjusted fallbacks (`Bricolage Grotesque Fallback` on Arial Bold, `Inter Fallback` on Arial, `JetBrains Mono Fallback` on Courier New) keep text from shifting while the fonts load. The Inter values are matched to the width of the home page text.
+- EB Garamond (`font-display` and `font-sans`) for headings, body text, the header wordmark, navigation and big result numbers: weight 400 for text, 500 for headings and buttons, 600 for `strong`, table headers and small result numbers. One self-hosted variable file from `@fontsource-variable/eb-garamond`, Latin subset, `font-display: swap`. It is the only preloaded font.
+- JetBrains Mono (`font-mono`) at weight 400 for small labels, dates, tags, chart axes and data values. Self-hosted from `@fontsource/jetbrains-mono`, Latin subset, `font-display: swap`.
+- No other families ship. `font-synthesis: none` stops the browser from faking a weight that is not loaded.
+- Size-adjusted fallbacks (`EB Garamond Fallback` on Times New Roman, `JetBrains Mono Fallback` on Courier New) keep text from shifting while the fonts load. The EB Garamond values are matched to the width of the home page text.
+- EB Garamond has a small x-height, so body text is 21px to read at about the size of a 17px sans.
 - No italic face ships, so do not rely on `italic` for emphasis.
 - The share images in `src/pages/og/` still render with Soria, Instrument Serif and Geist Mono from `src/assets/fonts/`.
 
@@ -28,13 +28,14 @@ The scale is defined once as CSS variables at the top of `src/styles/global.css`
 
 | Variable                | Tokens                                 | Size                                  | Line height | Tracking |
 | ----------------------- | -------------------------------------- | ------------------------------------- | ----------- | -------- |
-| `--text-hero`           | `text-display`, `text-h1`              | `clamp(2.5rem, 6vw, 4.5rem)`          | 1.1         | -0.02em  |
-| `--text-heading`        | `text-h2`, `text-h3`                   | `clamp(1.5rem, 3vw, 2.25rem)`         | 1.2         | normal   |
-| `--text-body`           | `text-body`, `text-small`, `text-copy` | 1.0625rem (17px)                      | 1.65        | normal   |
+| `--text-hero`           | `text-display`, `text-h1`              | `clamp(2.5rem, 6vw, 4.5rem)`          | 1.1         | -0.01em  |
+| `--text-heading`        | `text-h2`, `text-h3`                   | `clamp(1.75rem, 3vw, 2.5rem)`         | 1.2         | normal   |
+| `--text-body`           | `text-body`, `text-small`, `text-copy` | 1.3125rem (21px)                      | 1.55        | normal   |
+| `--text-data`           | `text-data`                            | 1.0625rem (17px)                      | 1.55        | normal   |
 | `--text-label`          | `text-label`, `text-eyebrow`           | 0.8125rem (13px)                      | 1.25rem     | 0.04em   |
-| `--text-projects-title` | `text-projects-title`                  | `clamp(4.5rem, 0.5rem + 9vw, 9.5rem)` | 0.95        | -0.02em  |
+| `--text-projects-title` | `text-projects-title`                  | `clamp(4.5rem, 0.5rem + 9vw, 9.5rem)` | 0.95        | -0.01em  |
 
-`--measure` sets the reading width (`max-w-reading`) to 65ch. Uppercase is used only on labels. `--text-projects-title` keeps the large Projects page heading at the size Alan chose beside the navigation figure.
+`--measure` sets the reading width (`max-w-reading`) to 40rem, about 75 characters. Uppercase is used only on labels. `--text-projects-title` keeps the large Projects page heading at the size Alan chose beside the navigation figure.
 
 ## Corners and motion
 
