@@ -176,3 +176,10 @@
 - The GitHub, X, LinkedIn and email icons move from the hero to the top right of the header on every page from 768px. Below that the header has no room beside the name and menu, so the home page keeps them under the name.
 - The hero tagline, the labeled footer buttons and the Back to top link are gone, at Alan's request. `#contact` now lands on the intro, and the footer links appear in print only so a printed page keeps the contact details.
 - Below 768px the header menu ends with the same four icons, so every page has the contact links after the footer buttons went away. The menu now shows up to 768px instead of 640px, because phones held sideways had room for neither the menu nor the icons.
+
+## Contour background and smaller arm demo
+
+- The blue gradient at the top of every page is gone, at Alan's request. Faint contour lines in the same blue replace it, after the background of Ari AI but drawn from scratch. A full strength version was mocked up and rejected because the lines ran through the intro text.
+- The lines are a still SVG used as a CSS mask, not a canvas. It needs no JavaScript, and it is one file of about 11KB compressed that every page shares.
+- The faint blue pool behind the arm demo went with the gradient, along with two unused glow styles for the portrait and footer.
+- The arm demo stays on the home page because it is the only thing there that shows work instead of describing it. From 768px it sits beside its heading, which cuts the section from 949px to 620px at 1440px. The robot's prompt appears once instead of twice, and the precision menu moves below the robot.

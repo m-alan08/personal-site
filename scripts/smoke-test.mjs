@@ -256,6 +256,11 @@ async function testPlayground(page) {
   const readoutBefore = await readout.textContent();
   const status = section.locator("[data-playground-status]");
   assert.equal(await status.textContent(), playgroundCopy.hint);
+  assert.equal(
+    await section.getByText(playgroundCopy.hint).count(),
+    1,
+    "playground: the prompt appears once",
+  );
   const stage = section.locator("[data-playground-stage]");
   const target = section.locator("[data-playground-target]");
   const targetBefore = await target.getAttribute("transform");

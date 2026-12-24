@@ -1,3 +1,9 @@
-<div class="atmosphere" aria-hidden="true">
-  <div class="atmosphere-core"></div>
-</div>
+---
+import { localLinks } from "../data/links";
+const quiet = Astro.url.pathname !== localLinks.home;
+---
+
+<div
+  class:list={["atmosphere", quiet && "atmosphere-quiet"]}
+  aria-hidden="true"
+></div>
