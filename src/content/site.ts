@@ -8,7 +8,6 @@ export const site = {
   footer:
     "Robot learning, reinforcement learning for robotics, and when a learned controller should ask for help.",
   skip: "Skip to content",
-  backToTop: "Back to top",
   allProjects: "Projects",
   allProjectsDescription:
     "Robotics research and other builds by Alan Mozhoor, finished and in progress, with a case study for each.",

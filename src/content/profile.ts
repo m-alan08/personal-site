@@ -13,7 +13,6 @@ const project = (slug: string) => localPath(`projects/${slug}/`);
 export const profile = {
   name: "Alan Mozhoor",
   portraitAlt: "Headshot of Alan Mozhoor in a navy suit and tie",
-  tagline: "Georgia Tech · Robot learning",
   intro: [
     ["I study computer science and math at Georgia Tech."],
     [
