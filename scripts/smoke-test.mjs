@@ -384,7 +384,7 @@ async function testHomeStructure(page) {
   );
   for (const selector of removedSelectors)
     assert.equal(await page.locator(selector).count(), 0, `home: ${selector}`);
-  for (const id of [...homeOrder, "contact"]) {
+  for (const id of homeOrder) {
     const block = page.locator(`#${id}`);
     assert.equal(await block.count(), 1, `home: #${id}`);
     assert.ok(
@@ -393,9 +393,11 @@ async function testHomeStructure(page) {
     );
   }
   assert.equal(
-    await page.locator("footer#contact").count(),
+    await page
+      .locator("section[aria-labelledby='intro-heading'] #contact")
+      .count(),
     1,
-    "home: contact is the footer",
+    "home: contact lands on the intro",
   );
   const emails = await page
     .locator('footer a[href^="mailto:"]')
@@ -405,19 +407,33 @@ async function testHomeStructure(page) {
     ["mailto:amozhoor7@gatech.edu"],
     "footer: personal and Georgia Tech email",
   );
+  for (const name of ["GitHub", "X", "LinkedIn", "Email"])
+    assert.equal(
+      await page
+        .locator(`a[aria-label="${name}"]`)
+        .filter({ visible: true })
+        .count(),
+      1,
+      `icons: one visible ${name} link`,
+    );
+  assert.equal(
+    await page.locator("footer").getByRole("link").count(),
+    0,
+    "footer: no links on screen",
+  );
   await page.emulateMedia({ media: "print" });
   assert.ok(
     await page.locator('footer a[href^="mailto:"]').first().isVisible(),
     "print: the footer email still prints",
   );
-  await page.emulateMedia({ media: "screen" });
   for (const name of ["GitHub", "X", "LinkedIn", "Email"])
     assert.equal(
       await page.locator("footer").getByRole("link", { name }).count(),
       1,
-      `footer: ${name}`,
+      `printed footer: ${name}`,
     );
-  console.log(`PASS home: order ${homeOrder.join(", ")}, footer#contact`);
+  await page.emulateMedia({ media: "screen" });
+  console.log(`PASS home: order ${homeOrder.join(", ")}, contact in the intro`);
 }
 const server = await serveBuild();
 const browser = await chromium.launch(browserOptions());
@@ -585,12 +601,9 @@ try {
     const position = await page.evaluate((id) => {
       const element = document.getElementById(id);
       const box = element.getBoundingClientRect();
-      return { top: box.top, bottom: box.bottom, height: window.innerHeight };
+      return { top: box.top };
     }, target);
-    const landed =
-      target === "contact"
-        ? position.top < position.height && position.bottom > 0
-        : position.top >= -1 && position.top < 120;
+    const landed = position.top >= -1 && position.top < 120;
     assert.ok(landed, `#${anchor} lands on #${target} (${position.top})`);
     await page.close();
     console.log(`PASS ${home}#${anchor}: lands on #${target}`);

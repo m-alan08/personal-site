@@ -174,3 +174,4 @@
 
 - EB Garamond replaces Bricolage Grotesque and Inter for headings, body text and navigation, at Alan's request. JetBrains Mono stays for labels and data, so the site is back to two families.
 - The GitHub, X, LinkedIn and email icons move from the hero to the top right of the header on every page from 768px. Below that the header has no room beside the name and menu, so the home page keeps them under the name.
+- The hero tagline, the labeled footer buttons and the Back to top link are gone, at Alan's request. `#contact` now lands on the intro, and the footer links appear in print only so a printed page keeps the contact details.

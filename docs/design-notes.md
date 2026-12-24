@@ -90,7 +90,7 @@ Nothing else may use `glow` or any other decorative tint. The layer is `aria-hid
 
 ## Section system
 
-Every home page section uses `Section.astro`: a hairline top rule, a header row (an optional uppercase eyebrow above a `text-h2` title, with no section numbers), then full-width content. Contact lives in the footer, which carries the `contact` anchor. Detail that most visitors skip sits in a closed native `details` toggle labelled How it works. An optional `aside` slot sits on the right of the header row. Sections never stack headings in a side rail or use one-off header styles.
+Every home page section uses `Section.astro`: a hairline top rule, a header row (an optional uppercase eyebrow above a `text-h2` title, with no section numbers), then full-width content. Contact is the icon row in the header (under the name on phones), and the `contact` anchor lands on the intro. The footer repeats the links in print only. Detail that most visitors skip sits in a closed native `details` toggle labelled How it works. An optional `aside` slot sits on the right of the header row. Sections never stack headings in a side rail or use one-off header styles.
 
 ## Interactive states
 
