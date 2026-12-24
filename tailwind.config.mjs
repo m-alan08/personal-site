@@ -64,7 +64,6 @@ export default {
       },
       colors: {
         canvas: "var(--canvas)",
-        chrome: "var(--chrome)",
         surface: "var(--surface)",
         raised: "var(--raised)",
         ink: "var(--ink)",

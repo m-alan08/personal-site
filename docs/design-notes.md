@@ -4,7 +4,7 @@ Shared design foundation for every redesign task. Tokens live in `tailwind.confi
 
 ## Design idea
 
-A calm, editorial lab notebook. The page is a dark field ruled by hairlines, lit by a royal blue glow that rises from above the fold and fades into the canvas (see the Atmosphere section below). Every section opens with a plain heading, and content sits in open space rather than nested boxes.
+A calm, editorial lab notebook. The page is a dark field ruled by hairlines, with faint blue contour lines at the top that fade into the canvas (see the Atmosphere section below). Every section opens with a plain heading, and content sits in open space rather than nested boxes.
 
 Structure carries the hierarchy: rules, whitespace and type contrast. Boxes, chips and color are reserved for things that need them.
 
@@ -43,22 +43,22 @@ Buttons and cards use a 12px radius (`rounded-xl`). Links and buttons change col
 
 ## Color
 
-| Token       | Value                    | Use                                          |
-| ----------- | ------------------------ | -------------------------------------------- |
-| `canvas`    | `#0c0c0d`                | Page background field                        |
-| `chrome`    | `#161618`                | Reserved for elevated chrome such as dialogs |
-| `surface`   | `#141416`                | Cards and panels                             |
-| `raised`    | `#1b1b1e`                | A surface that sits above `surface`          |
-| `ink`       | `#ececea`                | Primary text                                 |
-| `muted`     | `#a3a3a8`                | Secondary text                               |
-| `line`      | `#242427`                | Dividers between sections and entries        |
-| `hairline`  | `rgb(236 236 234 / 0.1)` | Thin borders on cards and figures            |
-| `control`   | `#4a4a4f`                | Control outlines that need 3:1 contrast      |
-| `accent`    | `#6f9bd6`                | See the accent rule below                    |
-| `underline` | `#9ec5f5`                | Link underlines and the active nav marker    |
-| `glow`      | `rgb(40 92 225)`         | Atmosphere light only, see below             |
-| `paper`     | `#f2efe9`                | Light panel for framed pale charts           |
-| `paper-ink` | `#1d1c1a`                | Text and captions on `paper`                 |
+| Token       | Value                    | Use                                       |
+| ----------- | ------------------------ | ----------------------------------------- |
+| `canvas`    | `#0c0c0d`                | Page background field                     |
+| `surface`   | `#141416`                | Cards and panels                          |
+| `raised`    | `#1b1b1e`                | A surface that sits above `surface`       |
+| `ink`       | `#ececea`                | Primary text                              |
+| `muted`     | `#a3a3a8`                | Secondary text                            |
+| `line`      | `#242427`                | Dividers between sections and entries     |
+| `hairline`  | `rgb(236 236 234 / 0.1)` | Thin borders on cards and figures         |
+| `control`   | `#4a4a4f`                | Control outlines that need 3:1 contrast   |
+| `accent`    | `#6f9bd6`                | See the accent rule below                 |
+| `underline` | `#9ec5f5`                | Link underlines and the active nav marker |
+| `glow`      | `rgb(40 92 225)`         | Robot eyes and button shadows, see below  |
+| `contour`   | `rgb(70 116 240 / 0.84)` | Background contour lines only, see below  |
+| `paper`     | `#f2efe9`                | Light panel for framed pale charts        |
+| `paper-ink` | `#1d1c1a`                | Text and captions on `paper`              |
 
 ### Accent rule
 
@@ -75,18 +75,18 @@ In practice the one accent element per section is: the hero availability line (h
 
 ## Atmosphere
 
-The blue glow is the one permitted decorative use of color. It uses the `glow` token (a royal blue, more saturated than `accent`), rendered by `Atmosphere.astro`: a fixed-height, absolute layer behind all content, painted once per page. The core is three stacked radials, each built from eight to ten eased alpha stops so every edge fades perfectly smoothly (tight core peaking near 0.4, wider falloff near 0.22, faint outer fringe near 0.09, each multiplied by `--glow-strength`, currently 1.8, because blue reads darker than red on the canvas), all in the same `glow` color, over the chrome to canvas fade. There are no hard stops or repeating gradients anywhere in the atmosphere; `atmosphere-grain` adds a fine inline-SVG noise tile at 0.05 opacity to prevent banding.
+The page background is flat `canvas` with a fine noise tile, plus one decorative layer: thin blue contour lines, like a map of a reward or loss surface. `Atmosphere.astro` renders it once per page, behind all content. The lines are a still drawing in `src/assets/contours.svg`, used as a mask over the `contour` token, so one cached file serves every page and recoloring means changing one token.
 
-The glow may appear in exactly six places:
+- On the home page the lines are strongest at the top right around the portrait, drop to a tenth of that behind the intro text, and fade out before the arm demo.
+- On every other page the layer is shorter and at 0.4 opacity, because text and the Projects figure sit on the right there.
+- Below 768px the layer is 34rem tall, so it ends near the top of the intro.
 
-1. The hero atmosphere layer (the strongest, roughly 0.13 to 0.34 layer opacity)
-2. A faint blue pool behind the playground stage (`atmo-pool`, around 0.11)
-3. The playground robot's eye and its halo (solid `glow` pupil, radial halo fading to transparent)
-4. A low blue horizon at the footer (`atmo-footer`, around 0.13)
-5. A blue shadow on the hover and focus state of primary buttons and the hero buttons
-6. A soft radial halo behind the hero portrait (`atmo-portrait`, around 0.42 at the center fading to transparent)
+There are no gradients, light pools or halos behind sections, panels or the portrait. The `glow` token remains in two places only:
 
-Nothing else may use `glow` or any other decorative tint. The layer is `aria-hidden`, `pointer-events: none`, never prints, and renders fully without JavaScript. Under `prefers-reduced-motion` the breathing animation is off. Under `prefers-contrast: more` the whole layer drops to 0.45 opacity and the pool, portrait and footer echoes dim or disappear.
+1. The eye of the playground robot and the Projects page robot (solid `glow` pupil, radial halo fading to transparent)
+2. A blue shadow on the hover and focus state of primary buttons
+
+Nothing else may use `contour`, `glow` or any other decorative tint. The layer is `aria-hidden`, `pointer-events: none`, never prints, never moves and renders without JavaScript. Under `prefers-contrast: more` it is hidden.
 
 ## Section system
 
