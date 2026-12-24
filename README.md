@@ -71,7 +71,7 @@ The Writing section (`#writing`) lists each thread in `src/data/exploring.ts` as
 
 `npm run build` fails if any thread's `updated` date is missing, not a `YYYY-MM-DD` date, in the future, or more than 120 days old. The error names the thread. To refresh it, review the thread (question, status, directions and readings), edit anything that changed, then set its `updated` field in `src/data/exploring.ts` to today's date and rebuild.
 
-The bit-width explorer in `src/components/ExplorerPanel.astro` sits inside a closed toggle on the quantrl-fetch row of `/projects/`. The server renders a static table of every result, each cell reading mean then lowest to highest seed in parentheses, so it works without JavaScript. Once the browser is idle, a small lazy script replaces the table with a slider, task and method toggles, and an inline SVG chart. On the home page, the robot playground shows only the stage, the precision menu and the distance readout. Its other controls and the comparison table sit in a closed How it works toggle.
+The bit-width explorer in `src/components/ExplorerPanel.astro` sits inside a closed toggle on the quantrl-fetch row of `/projects/`. The server renders a static table of every result, each cell reading mean then lowest to highest seed in parentheses, so it works without JavaScript. Once the browser is idle, a small lazy script replaces the table with a slider, task and method toggles, and an inline SVG chart. On the home page, the robot playground sits beside its heading from 768px and shows only the stage, the distance readout and the precision menu. Its other controls and the comparison table sit in a closed How it works toggle.
 
 ## Static hosting
 

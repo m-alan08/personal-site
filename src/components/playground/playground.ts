@@ -58,7 +58,6 @@ export function mountPlayground(
 ): void {
   const stage = pick<HTMLElement>(root, "[data-playground-stage]");
   const svg = pick<SVGSVGElement>(root, "[data-playground-svg]");
-  const bubble = pick<HTMLElement>(root, "[data-playground-bubble]");
   const status = pick<HTMLElement>(root, "[data-playground-status]");
   const target = pick<SVGGElement>(root, "[data-playground-target]");
   const handle = pick<SVGCircleElement>(root, "[data-playground-handle]");
@@ -127,7 +126,6 @@ export function mountPlayground(
   function setPhase(next: Phase): void {
     if (next === phase) return;
     phase = next;
-    bubble.hidden = next !== "hint";
     status.textContent = next === "hint" ? copy.hint : copy.status[next];
   }
 
@@ -543,5 +541,4 @@ export function mountPlayground(
   }
   setPhase("hint");
   status.textContent = copy.hint;
-  bubble.hidden = false;
 }
