@@ -209,9 +209,9 @@ async function checkHeroAndAnchors() {
     for (const path of server.paths.slice(0, 2)) {
       await page.goto(`${server.origin}${path}`, { waitUntil: "load" });
       const navTargets = await page.evaluate(() =>
-        [...document.querySelectorAll("header nav a[href]")].map((link) =>
-          link.getAttribute("href"),
-        ),
+        [...document.querySelectorAll("header nav a[href]")]
+          .filter((link) => link.origin === document.location.origin)
+          .map((link) => link.getAttribute("href")),
       );
       if (navTargets.length === 0)
         fail(`The header on ${path} has no navigation links.`);
