@@ -127,6 +127,23 @@ body {
   }
 }
 
+@media (min-width: 64rem) {
+  html:has(> .fits-window) {
+    overscroll-behavior: none;
+  }
+  .fits-window > :is(main, footer) {
+    --room: calc(100vh - 4.5rem);
+    --spacing: min(0.25rem, var(--room) * 0.0055);
+    --text-body: clamp(1rem, var(--room) * 0.029, 1.3125rem);
+    --text-hero: clamp(2.5rem, min(6vw, var(--room) * 0.1), 4.5rem);
+  }
+}
+@media (min-width: 64rem) and (max-height: 40rem) {
+  .fits-window > :is(main, footer) {
+    --leading-body: 1.5;
+  }
+}
+
 .atmosphere {
   --lines-side: #000, rgb(0 0 0 / 0.35) 13%, rgb(0 0 0 / 0.35) 46%, #000 72%;
   --lines-down: #000, #000;

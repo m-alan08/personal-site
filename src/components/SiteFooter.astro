@@ -1,7 +1,6 @@
 ---
 import { site } from "../content/site";
 import SocialIcons from "./SocialIcons.astro";
-const year = new Date().getFullYear();
 import { containerWidth } from "../data/layout";
 import { localLinks } from "../data/links";
 interface Props {
@@ -15,20 +14,15 @@ const divided = Astro.url.pathname !== localLinks.home;
   <div
     class:list={[
       "flex flex-col items-center gap-8 py-10 text-center",
-      divided && "border-t border-line",
+      divided ? "border-t border-line" : "lg:pt-0 lg:pb-8",
     ]}
   >
-    <div class="min-w-0">
-      <blockquote class="max-w-reading text-body text-ink">
-        <p>“{site.quote}”</p>
-        <cite class="mt-2 block text-small not-italic text-muted">
-          {site.quoteAuthor}
-        </cite>
-      </blockquote>
-      <p class="mt-1 text-muted">
-        © {year} {site.name}
-      </p>
-    </div>
+    <blockquote class="min-w-0 text-body text-ink lg:flex lg:items-baseline lg:gap-4">
+      <p>“{site.quote}”</p>
+      <cite class="mt-2 block text-small not-italic text-muted lg:mt-0">
+        {site.quoteAuthor}
+      </cite>
+    </blockquote>
     <div class="hidden print:block">
       <SocialIcons kinds={["github", "x", "linkedin", "email"]} labeled />
     </div>
