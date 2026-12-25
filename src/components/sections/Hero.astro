@@ -7,8 +7,11 @@ import portrait from "../../assets/portrait.jpg";
 import { profile } from "../../content/profile";
 ---
 
-<section aria-labelledby="intro-heading" class="pb-12 sm:pb-14">
-  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+<section
+  aria-labelledby="intro-heading"
+  class="pb-12 sm:pb-14 lg:-mt-4 lg:pb-7"
+>
+  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
     <div class="min-w-0 text-body text-ink">
       <LegacyAnchor id="contact" />
       <h1 id="intro-heading" class="font-display text-h1 text-ink">
@@ -17,7 +20,7 @@ import { profile } from "../../content/profile";
       <div class="mt-3 md:hidden">
         <SocialIcons kinds={["github", "linkedin", "x", "email"]} />
       </div>
-      <div class="mt-7 max-w-reading space-y-5">
+      <div class="mt-7 max-w-reading space-y-5 lg:mt-5 lg:space-y-4">
         {profile.intro.map((paragraph) => (
           <p>
             <RichText text={paragraph} />
@@ -32,10 +35,10 @@ import { profile } from "../../content/profile";
       <LegacyAnchor id="about" />
       <div
         id="experience"
-        class="mt-9 max-w-reading scroll-mt-8 sm:scroll-mt-20"
+        class="mt-9 max-w-reading scroll-mt-8 sm:scroll-mt-20 lg:mt-6"
       >
         <p>{profile.previouslyLabel}</p>
-        <ul role="list" class="mt-2 space-y-1.5">
+        <ul role="list" class="mt-2 space-y-1.5 lg:mt-1 lg:space-y-1">
           {profile.previously.map((item) => (
             <li class="relative pl-6 before:absolute before:left-1 before:top-[0.8em] before:size-1.5 before:rounded-full before:bg-control before:content-['']">
               <RichText text={item} />
@@ -43,7 +46,7 @@ import { profile } from "../../content/profile";
           ))}
         </ul>
       </div>
-      <p class="mt-6 text-muted">{profile.availability}</p>
+      <p class="mt-6 text-muted lg:mt-4">{profile.availability}</p>
     </div>
     <div class="order-first w-48 sm:w-60 lg:order-none lg:mt-3 lg:w-full">
       <Image

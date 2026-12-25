@@ -386,6 +386,34 @@ async function testPlanner(page, scope, label) {
     `PASS ${label}: the block robot loads, waits, then follows the keyboard`,
   );
 }
+async function testHomeFitsWindow(browser, url) {
+  for (const [width, height] of [
+    [1024, 690],
+    [1280, 600],
+    [1440, 789],
+    [1920, 950],
+  ]) {
+    const label = `home at ${width} by ${height}`;
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto(url, { waitUntil: "networkidle" });
+    await page.mouse.move(width / 2, height / 2);
+    await page.mouse.wheel(0, 600);
+    await page.keyboard.press("End");
+    await page.waitForTimeout(300);
+    const { scrolled, pageHeight, quoteBottom } = await page.evaluate(() => ({
+      scrolled: window.scrollY,
+      pageHeight: document.documentElement.scrollHeight,
+      quoteBottom: document
+        .querySelector("footer blockquote")
+        .getBoundingClientRect().bottom,
+    }));
+    assert.equal(scrolled, 0, `${label}: does not scroll`);
+    assert.ok(pageHeight <= height, `${label}: fits (${pageHeight})`);
+    assert.ok(quoteBottom <= height, `${label}: quote shows (${quoteBottom})`);
+    await page.close();
+  }
+  console.log("PASS home: fits a computer window with nothing to scroll");
+}
 async function testTouchDrags(browser, url) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 800 },
@@ -550,6 +578,7 @@ function watch(page, path) {
 try {
   assert.ok(server.paths.includes(projectsPage), "sitemap: /projects/");
   await testContours(browser, `${server.origin}${home}`);
+  await testHomeFitsWindow(browser, `${server.origin}${home}`);
   await testTouchDrags(browser, `${server.origin}${projectsPage}`);
   for (const path of server.paths) {
     const page = await browser.newPage({
@@ -704,7 +733,10 @@ try {
     console.log(`PASS ${path}: redirects to #${id}`);
   }
   for (const [anchor, target] of Object.entries(anchorTargets)) {
-    const page = await browser.newPage({ reducedMotion: "reduce" });
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 800 },
+      reducedMotion: "reduce",
+    });
     watch(page, `${home}#${anchor}`);
     await page.goto(`${server.origin}${home}#${anchor}`, {
       waitUntil: "networkidle",

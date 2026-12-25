@@ -201,3 +201,10 @@
 - The home portrait is back to 320px on wide screens with its original green background, at Alan's request. This replaces the 240px cut-out on a dark square, and the cut-out file is gone. Phones show it at 192px and small tablets at 240px.
 - The greeting uses the page title size, 72px on wide screens and 40px on phones. It had been the same 21px as the body text.
 - The footer quote and copyright line are centered on every page, so the footer looks the same everywhere.
+
+## Home page fits the window on a computer
+
+- From 1024px wide the home page fits the window, so there is nothing to scroll and the quote is always in view, at Alan's request. Text and spacing scale with the window height, from 21px body text down to 16px in short windows. The quote and its author share one line there.
+- Scrolling is not blocked. A window under 600px tall still scrolls, because the text would otherwise have to go under 16px or be cut off.
+- Phones and tablets under 1024px wide scroll as before, because the text is taller than the screen.
+- The copyright line is gone from the footer on every page, also at Alan's request.
