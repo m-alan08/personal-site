@@ -89,6 +89,18 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
       stroke-linejoin="round"
       stroke-dasharray="0.5 7"
     ></path>
+    <g fill="transparent">
+      {boxes.map((box) => (
+        <rect
+          data-box-grip
+          x={box.x}
+          y={box.y}
+          width={box.w}
+          height={box.h}
+          class="cursor-grab touch-none in-data-dragging:cursor-grabbing"
+        />
+      ))}
+    </g>
     <g class="fill-raised stroke-control" stroke-width="2.5">
       {boxes.map((box) => (
         <rect
@@ -103,7 +115,7 @@ const gridY = Array.from({ length: field.height / 20 + 1 }, (_, i) => i * 20);
       ))}
     </g>
     <g data-target transform="translate(388 58)" class="cursor-grab touch-none">
-      <circle r="22" fill="transparent" />
+      <circle data-target-grip r="22" fill="transparent" />
       <circle
         data-target-ring
         r="17"

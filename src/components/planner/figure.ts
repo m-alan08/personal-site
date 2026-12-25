@@ -40,6 +40,8 @@ const pick = <T extends Element>(root: Element, selector: string) => {
   return node;
 };
 
+const touchSize = 44;
+
 const fixed = (value: number) => value.toFixed(1);
 
 async function learnedController(base: string): Promise<() => Controller> {
@@ -68,6 +70,10 @@ export function mountFigure(stage: HTMLElement, base: string) {
   const legsLayer = pick<SVGGElement>(svg, "[data-legs]");
   const body = pick<SVGGElement>(svg, "[data-body]");
   const boxNodes = [...svg.querySelectorAll<SVGRectElement>("[data-box]")];
+  const targetGrip = pick<SVGCircleElement>(svg, "[data-target-grip]");
+  const gripNodes = [
+    ...svg.querySelectorAll<SVGRectElement>("[data-box-grip]"),
+  ];
   const zoneNodes = [...svg.querySelectorAll<SVGRectElement>("[data-zone]")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const scripted =
@@ -110,6 +116,21 @@ export function mountFigure(stage: HTMLElement, base: string) {
   let previewAge = Infinity;
   let selected = -1;
   let showSelection = false;
+
+  let smallestGrip = 0;
+
+  const reach = () => Math.max(22, smallestGrip / 2);
+
+  const boxGrip = (box: Box): Box => {
+    const padX = Math.max(4, (smallestGrip - box.w) / 2);
+    const padY = Math.max(4, (smallestGrip - box.h) / 2);
+    return {
+      x: box.x - padX,
+      y: box.y - padY,
+      w: box.w + 2 * padX,
+      h: box.h + 2 * padY,
+    };
+  };
 
   const pushing = () => Math.hypot(state.px, state.py) > 3;
 
@@ -156,6 +177,11 @@ export function mountFigure(stage: HTMLElement, base: string) {
       boxNodes[index].setAttribute("y", fixed(box.y));
       zoneNodes[index].setAttribute("x", fixed(box.x - clearance));
       zoneNodes[index].setAttribute("y", fixed(box.y - clearance));
+      const grip = boxGrip(box);
+      gripNodes[index].setAttribute("x", fixed(grip.x));
+      gripNodes[index].setAttribute("y", fixed(grip.y));
+      gripNodes[index].setAttribute("width", fixed(grip.w));
+      gripNodes[index].setAttribute("height", fixed(grip.h));
     });
     boxNodes.forEach((node, index) =>
       node.classList.toggle("stroke-ink", showSelection && selected === index),
@@ -357,18 +383,21 @@ export function mountFigure(stage: HTMLElement, base: string) {
     const p = toField(event);
     engaged = true;
     if (showSelection) hideSelection();
-    const onTarget = Math.hypot(p.x - goal.x, p.y - goal.y) < 20;
-    const onAgent = !onTarget && Math.hypot(p.x - state.x, p.y - state.y) < 22;
+    const onTarget = Math.hypot(p.x - goal.x, p.y - goal.y) < reach();
+    const onAgent =
+      !onTarget && Math.hypot(p.x - state.x, p.y - state.y) < reach();
     const boxIndex =
       onTarget || onAgent
         ? -1
-        : boxes.findIndex(
-            (box) =>
-              p.x > box.x - 4 &&
-              p.x < box.x + box.w + 4 &&
-              p.y > box.y - 4 &&
-              p.y < box.y + box.h + 4,
-          );
+        : boxes
+            .map(boxGrip)
+            .findIndex(
+              (grip) =>
+                p.x > grip.x &&
+                p.x < grip.x + grip.w &&
+                p.y > grip.y &&
+                p.y < grip.y + grip.h,
+            );
     if (event.pointerType === "touch" && !onTarget && boxIndex < 0 && !onAgent)
       return;
     if (onAgent) {
@@ -401,6 +430,14 @@ export function mountFigure(stage: HTMLElement, base: string) {
     wake();
   });
 
+  stage.addEventListener(
+    "touchmove",
+    (event) => {
+      if (dragging) event.preventDefault();
+    },
+    { passive: false },
+  );
+
   const release = () => {
     dragging = null;
     delete stage.dataset.dragging;
@@ -412,7 +449,7 @@ export function mountFigure(stage: HTMLElement, base: string) {
     if (!(event instanceof PointerEvent) || event.pointerType !== "touch")
       return;
     const p = toField(event);
-    if (Math.hypot(p.x - state.x, p.y - state.y) < 22) return;
+    if (Math.hypot(p.x - state.x, p.y - state.y) < reach()) return;
     engaged = true;
     clampGoal(p);
     wake();
@@ -453,6 +490,11 @@ export function mountFigure(stage: HTMLElement, base: string) {
     wake();
   }).observe(stage);
   document.addEventListener("visibilitychange", wake);
+  new ResizeObserver(() => {
+    smallestGrip = (touchSize * field.width) / svg.clientWidth;
+    targetGrip.setAttribute("r", fixed(reach()));
+    drawBoxes();
+  }).observe(svg);
 
   draw();
   const ready = (factory: () => Controller) => {

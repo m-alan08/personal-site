@@ -409,6 +409,13 @@ export function mountPlayground(
     if (!dragging) return;
     void aim(scenePoint(event.clientX, event.clientY), false);
   });
+  stage.addEventListener(
+    "touchmove",
+    (event) => {
+      if (dragging) event.preventDefault();
+    },
+    { passive: false },
+  );
   const release = () => {
     if (!dragging) return;
     dragging = false;
