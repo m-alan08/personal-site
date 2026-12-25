@@ -2,10 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/sections/Hero.astro";
 import LegacyAnchor from "../components/LegacyAnchor.astro";
-import Playground from "../components/sections/Playground.astro";
 import { site } from "../content/site";
 import { localLinks } from "../data/links";
 const movedAnchors = {
+  playground: localLinks.livePolicy,
+  "live-policy": localLinks.livePolicy,
   projects: localLinks.projects,
   writing: localLinks.writing,
   exploring: localLinks.writing,
@@ -15,7 +16,6 @@ const movedAnchors = {
 
 <BaseLayout title={site.name} description={site.description} wide>
   <Hero />
-  <Playground />
   {Object.keys(movedAnchors).map((id) => (
     <LegacyAnchor id={id} />
   ))}

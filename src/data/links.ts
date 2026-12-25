@@ -19,7 +19,7 @@ export const localLinks = {
   home: localPath(),
   projects: localPath("projects/"),
   writing: localPath("writing/"),
-  livePolicy: `${localPath()}#live-policy`,
+  livePolicy: `${localPath("projects/live-arm-policy/")}#demo`,
   notFound: localPath("404.html"),
   favicon: localPath("favicon.svg"),
   sitemap: localPath("sitemap.xml"),
