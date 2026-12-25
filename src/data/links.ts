@@ -20,6 +20,7 @@ export const localLinks = {
   projects: localPath("projects/"),
   writing: localPath("writing/"),
   livePolicy: `${localPath("projects/live-arm-policy/")}#demo`,
+  blockPolicy: `${localPath("projects/block-navigation-policy/")}#demo`,
   notFound: localPath("404.html"),
   favicon: localPath("favicon.svg"),
   sitemap: localPath("sitemap.xml"),

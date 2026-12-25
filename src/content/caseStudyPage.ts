@@ -1,3 +1,4 @@
+import { plannerLinks } from "./planner";
 import { quantrlReportPath } from "./quantrlFetch";
 export interface KeyResult {
   kind: "result";
@@ -75,6 +76,20 @@ export const caseStudyExtras: Record<string, CaseStudyExtras> = {
       source: {
         label: "V1 research report",
         href: quantrlReportPath,
+      },
+    },
+  },
+  "block-navigation-policy": {
+    highlight: {
+      kind: "result",
+      value: "96.5%",
+      label:
+        "of runs reach the target, against 100% for a scripted planner that has the full map",
+      context:
+        "200 held-out runs per controller on new layouts like the ones it trained on, with nothing pushed or moved.",
+      source: {
+        label: "Training write-up",
+        href: plannerLinks.writeup,
       },
     },
   },

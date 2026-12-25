@@ -69,9 +69,8 @@ export function mountPlayground(
     '[data-link="upper"]',
   );
   const foreLinks = root.querySelectorAll<SVGLineElement>('[data-link="fore"]');
-  const form = pick<HTMLFormElement>(root, "[data-playground-form]");
-  const precision = pick<HTMLSelectElement>(
-    root,
+  const form = root.querySelector<HTMLFormElement>("[data-playground-form]");
+  const precision = root.querySelector<HTMLSelectElement>(
     "[data-playground-precision]",
   );
   const depthInput = root.querySelector<HTMLInputElement>("#playground-depth");
@@ -178,6 +177,7 @@ export function mountPlayground(
   }
 
   function markAvailable(loaded: PolicyManifest): void {
+    if (!precision) return;
     const available = new Set(loaded.variants.map((variant) => variant.id));
     for (const variant of playgroundVariants) {
       const option = precision.querySelector<HTMLOptionElement>(
@@ -442,6 +442,7 @@ export function mountPlayground(
   });
 
   function syncForm(): void {
+    if (!form || !precision) return;
     const data = new FormData(form);
     controllerKind = (data.get("playground-controller") ??
       "policy") as ControllerKind;
@@ -454,7 +455,7 @@ export function mountPlayground(
     if (depthInput && depthOutput) depthOutput.value = `${depthInput.value} cm`;
   }
 
-  form.addEventListener("change", async (event) => {
+  form?.addEventListener("change", async (event) => {
     syncForm();
     if (event.target === depthInput) {
       if (goalPoint) void aim(goalPoint, true);

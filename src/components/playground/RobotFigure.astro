@@ -1,5 +1,9 @@
 ---
 import { armGeometry, solveElbow } from "./arm";
+interface Props {
+  cover?: boolean;
+}
+const { cover = false } = Astro.props;
 
 const rest = { x: 0, y: 0 };
 const solved = solveElbow(rest);
@@ -21,7 +25,8 @@ const gridY = [-600, -400, -200, 0, 200];
 
 <svg
   viewBox="-800 -660 1320 1000"
-  class="block h-auto w-full select-none"
+  preserveAspectRatio={cover ? "xMidYMin slice" : undefined}
+  class:list={["block w-full select-none", cover ? "h-full" : "h-auto"]}
   aria-hidden="true"
   data-playground-svg
 >

@@ -1,0 +1,21 @@
+---
+import PlannerHint from "./PlannerHint.astro";
+import PlannerStage from "./PlannerStage.astro";
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+---
+
+<figure
+  class:list={[
+    "relative m-0 flex aspect-[4/3] flex-col justify-center overflow-hidden rounded-xl border border-hairline bg-raised px-4 pt-10",
+    className,
+  ]}
+>
+  <figcaption class="absolute top-3 left-4 pr-4 text-small text-ink sm:top-4 sm:left-5">
+    <PlannerHint />
+  </figcaption>
+  <PlannerStage id={id} />
+</figure>

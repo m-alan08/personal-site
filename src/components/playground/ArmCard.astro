@@ -1,0 +1,23 @@
+---
+import ArmStage from "./ArmStage.astro";
+import { playgroundCopy as copy } from "../../content/playground";
+import { playgroundModelPath } from "../../data/playground";
+import { localPath } from "../../data/links";
+---
+
+<div
+  data-playground
+  data-model-base={localPath(playgroundModelPath)}
+  class="relative aspect-[16/10] overflow-hidden rounded-xl border border-hairline bg-raised"
+>
+  <ArmStage class="h-full" cover />
+  <p
+    id="playground-status"
+    data-playground-status
+    aria-live="polite"
+    aria-atomic="true"
+    class="pointer-events-none absolute top-3 left-4 text-small text-ink sm:top-4 sm:left-5"
+  >
+    {copy.hint}
+  </p>
+</div>

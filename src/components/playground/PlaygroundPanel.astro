@@ -1,7 +1,7 @@
 ---
 import ExplorerChoice from "../explorer/ExplorerChoice.astro";
+import ArmStage from "./ArmStage.astro";
 import PlaygroundMetrics from "./PlaygroundMetrics.astro";
-import RobotFigure from "./RobotFigure.astro";
 import { playgroundCopy as copy } from "../../content/playground";
 import {
   playgroundDefaults,
@@ -27,19 +27,7 @@ const pillButton =
   class="overflow-hidden rounded-xl border border-line bg-surface"
 >
   <form data-playground-form>
-    <div
-      data-playground-stage
-      tabindex="0"
-      role="group"
-      aria-label={copy.stageLabel}
-      aria-describedby="playground-status"
-      class="relative mx-auto w-full max-w-[46rem] cursor-crosshair touch-pan-y outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
-    >
-      <RobotFigure />
-      <noscript>
-        <p class="absolute top-[12%] left-[4%] text-muted">{copy.noScript}</p>
-      </noscript>
-    </div>
+    <ArmStage class="mx-auto max-w-[46rem]" />
     <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line px-4 py-3 sm:px-6">
       <p
         id="playground-status"
@@ -170,41 +158,3 @@ const pillButton =
     </div>
   </form>
 </div>
-
-<script>
-  const root = document.querySelector<HTMLElement>("[data-playground]");
-  const stage = root?.querySelector<HTMLElement>("[data-playground-stage]");
-  if (root && stage) {
-    let pending: { clientX: number; clientY: number } | null = null;
-    let started = false;
-    let benchmarkQueued = false;
-    const remember = (event: MouseEvent) => {
-      pending = { clientX: event.clientX, clientY: event.clientY };
-    };
-    const queueBenchmark = (event: MouseEvent) => {
-      if (event.target instanceof Element)
-        benchmarkQueued ||= Boolean(
-          event.target.closest("[data-playground-benchmark]"),
-        );
-    };
-    const start = () => {
-      if (started) return;
-      started = true;
-      void import("./playground").then(({ mountPlayground }) => {
-        stage.removeEventListener("click", remember);
-        root.removeEventListener("click", queueBenchmark);
-        mountPlayground(root, pending);
-        if (benchmarkQueued)
-          root
-            .querySelector<HTMLElement>("[data-playground-benchmark]")
-            ?.click();
-      });
-    };
-    stage.addEventListener("click", remember);
-    root.addEventListener("click", queueBenchmark);
-    stage.addEventListener("pointerenter", start);
-    stage.addEventListener("pointerdown", start);
-    root.addEventListener("focusin", start);
-    root.addEventListener("pointerdown", start);
-  }
-</script>

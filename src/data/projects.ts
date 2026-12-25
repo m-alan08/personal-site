@@ -9,8 +9,8 @@ import constellationPoster from "../assets/projects/constellation-poster.png";
 import constellationShowcase from "../assets/projects/constellation-showcase.png";
 import armlabFront from "../assets/projects/armlab-front.jpg";
 import armlabWrist from "../assets/projects/armlab-wrist.jpg";
-import liveArmPolicy from "../assets/projects/live-arm-policy.webp";
 import { farcSources } from "../content/failureAwareControl";
+import { plannerLinks } from "../content/planner";
 import { quantrlLinks } from "../content/quantrlFetch";
 import { mediaCredits } from "../content/site";
 import { localLinks, localPath } from "./links";
@@ -83,7 +83,7 @@ export interface Project {
   diagram: Pipeline | null;
   sources: { label: string; href: string }[];
   devpost: string;
-  interactive: "connections" | "playground" | "none";
+  interactive: "connections" | "playground" | "planner" | "none";
   slug: string;
   title: string;
   subtitle?: string;
@@ -388,11 +388,6 @@ export const projects: Project[] = [
     devpost: "",
     interactive: "playground",
     slug: "live-arm-policy",
-    cardImage: {
-      src: liveArmPolicy,
-      alt: "Stylized side view of the robot arm with its gripper on a blue target, a dotted trail showing the path it took",
-      caption: "The live policy after reaching a target",
-    },
     title: "Live arm policy",
     subtitle: "A trained robot policy running in the browser",
     tags: ["Reinforcement Learning", "SAC + HER", "Quantization", "TypeScript"],
@@ -420,6 +415,59 @@ export const projects: Project[] = [
     ],
     contribution: "Export, browser inference, arm model and page.",
     order: 3,
+  },
+  {
+    category: "Demo",
+    event: null,
+    role: "",
+    problem:
+      "A planner with the full map can draw a route around blocks before it moves. This robot has no map. It has to reach the target from what it senses nearby, even when a block moves or something pushes it.",
+    approach: [
+      "Build a small 2D field in Python with Gymnasium. Every run draws one to three blocks, a start and a target at random, and the robot can be pushed or have a block or the target moved while it walks.",
+      "Train a small network with PPO for 6 million steps, which took 13 minutes on a laptop CPU. It reads 16 range readings, the target, its own velocity and its last move, then answers with a turn rate and a speed.",
+      "Run the same network in the browser in TypeScript, 15 times a second. A test checks it against the PyTorch original. The dotted line is the policy played forward, not a planned route.",
+    ],
+    lessons: [
+      "On layouts with four blocks, more than it saw in training, it still reaches the target in 92.0% of runs. The planner with the full map reaches it in 99.0%.",
+      "Sensing farther did not fix the dead ends. A second run with a longer range nearly halved the contact on four-block layouts but fell from 100% to 97.5% on the layout shown here, so the shorter range is the one running on this page.",
+    ],
+    limitations: [
+      "It can get stuck. Most failures have the target behind a block that sits close to a wall or another block: the robot enters the gap and dithers until time runs out. With no memory or map, it cannot tell a dead end from a way around.",
+      "It bumps into things more than the planner does: 14.0 steps in contact per run against 3.8, on layouts like the ones it trained on.",
+      "This is 2D navigation on a flat field. The legs are an animation that follows the body, and nothing here controls joints.",
+    ],
+    diagram: null,
+    sources: [{ label: "Training write-up", href: plannerLinks.writeup }],
+    devpost: "",
+    interactive: "planner",
+    slug: "block-navigation-policy",
+    title: "Block navigation policy",
+    subtitle: "A small learned policy that steers around blocks",
+    tags: ["Reinforcement Learning", "PPO", "Navigation", "TypeScript"],
+    summary:
+      "A robot you can send around blocks in your browser. A 5,826 parameter policy trained with PPO steers it to the target from 16 range readings, with no map and no planned route.",
+    question: "Can a small policy get around blocks without a map?",
+    ownership: "Solo project",
+    status: "Live on this site",
+    scope:
+      "2D navigation in a simplified field. Training stays offline, and the policy runs in the browser.",
+    technology: ["TypeScript", "PyTorch", "Gymnasium", "PPO"],
+    repository: plannerLinks.training,
+    writeup: [],
+    links: [
+      {
+        label: "Try it",
+        href: localLinks.blockPolicy,
+        kind: "demo",
+      },
+      {
+        label: "Training code",
+        href: plannerLinks.training,
+        kind: "repository",
+      },
+    ],
+    contribution: "Environment, training, evaluation and browser port.",
+    order: 4,
   },
   {
     slug: "ari-ai",
@@ -516,7 +564,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "CTO: defense policy and security pipeline.",
-    order: 4,
+    order: 5,
   },
   {
     category: "Robotics",
@@ -582,7 +630,7 @@ export const projects: Project[] = [
     ],
     contribution:
       "SGS sampler, PPO teacher, simulation environments and evaluation.",
-    order: 5,
+    order: 6,
   },
   {
     category: "Research",
@@ -629,7 +677,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Experiment design.",
-    order: 7,
+    order: 8,
   },
   {
     slug: "constellation",
@@ -750,7 +798,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Matching, ranking models and match explanations.",
-    order: 6,
+    order: 7,
   },
   {
     slug: "ascent-math",
@@ -809,7 +857,7 @@ export const projects: Project[] = [
       },
     ],
     contribution: "Co-founder: operations software and tutoring.",
-    order: 8,
+    order: 9,
   },
 ];
 

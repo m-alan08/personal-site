@@ -3,6 +3,7 @@ import { chromium } from "playwright-core";
 import { browserOptions, serveBuild } from "./test-server.mjs";
 import { bitWidths, datasets, methods } from "../src/data/explorerData.ts";
 import { chartY } from "../src/components/explorer/chart.ts";
+import { plannerCopy } from "../src/content/planner.ts";
 import { playgroundCopy } from "../src/content/playground.ts";
 import { readFile } from "node:fs/promises";
 
@@ -317,6 +318,61 @@ async function testPlaygroundBenchmark(page) {
     `PASS live arm policy case study: lazy weights, keyboard target, reach in ${reached} steps, table target refused, browser benchmark ${success}`,
   );
 }
+async function testArmCard(page) {
+  const card = page.locator(
+    `article#${playgroundCopy.projectSlug} [data-playground]`,
+  );
+  const stage = card.locator("[data-playground-stage]");
+  const status = card.locator("[data-playground-status]");
+  await stage.scrollIntoViewIfNeeded();
+  assert.equal(await status.textContent(), playgroundCopy.hint);
+  const box = await stage.boundingBox();
+  await stage.click({
+    position: { x: box.width * 0.74, y: box.height * 0.7 },
+  });
+  await page.waitForFunction(
+    (text) =>
+      document.querySelector("[data-playground-status]").textContent === text,
+    playgroundCopy.status.reached,
+    { timeout: 5000 },
+  );
+  console.log("PASS projects: the arm in its card reaches a clicked target");
+}
+async function testPlanner(page, scope, label) {
+  const stage = page.locator(`${scope} [data-planner-stage]`);
+  await stage.scrollIntoViewIfNeeded();
+  await page
+    .locator(`${scope} [data-planner-stage][data-ready="learned"]`)
+    .waitFor({ timeout: 5000 });
+  const target = stage.locator("[data-target]");
+  const body = stage.locator("[data-body]");
+  const from = {
+    target: await target.getAttribute("transform"),
+    body: await body.getAttribute("transform"),
+  };
+  await page.waitForTimeout(500);
+  assert.equal(
+    await body.getAttribute("transform"),
+    from.body,
+    `${label}: the robot waits under reduced motion`,
+  );
+  await stage.focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.waitForFunction(
+    ([selector, before]) => {
+      const root = document.querySelector(selector);
+      const moved = (part) =>
+        root.querySelector(`[data-${part}]`).getAttribute("transform") !==
+        before[part];
+      return moved("target") && moved("body");
+    },
+    [`${scope} [data-planner-stage]`, from],
+    { timeout: 5000 },
+  );
+  console.log(
+    `PASS ${label}: the block robot loads, waits, then follows the keyboard`,
+  );
+}
 async function testHomeStructure(page) {
   assert.deepEqual(
     await page
@@ -383,6 +439,14 @@ async function testContours(browser, url) {
     const before = await pixels();
     await page.waitForTimeout(1000);
     moved[reducedMotion] = before !== (await pixels());
+    const [covered, whole] = await canvas.evaluate((element) => {
+      const root = document.documentElement;
+      return [
+        [element.clientWidth, element.clientHeight],
+        [root.scrollWidth, root.scrollHeight],
+      ];
+    });
+    assert.deepEqual(covered, whole, "contours: lines cover the home page");
     await page.close();
   }
   assert.deepEqual(
@@ -390,7 +454,9 @@ async function testContours(browser, url) {
     { reduce: false, "no-preference": true },
     "contours: lines move, and hold still under reduced motion",
   );
-  console.log("PASS contours: lines move, still under reduced motion");
+  console.log(
+    "PASS contours: lines cover the home page and move, still under reduced motion",
+  );
 }
 const server = await serveBuild();
 const browser = await chromium.launch(browserOptions());
@@ -483,6 +549,8 @@ try {
     if (path === `${projectsPage}${playgroundCopy.projectSlug}/`) {
       await testPlaygroundBenchmark(page);
     }
+    if (path === `${projectsPage}${plannerCopy.projectSlug}/`)
+      await testPlanner(page, "section#demo", "block case study");
     if (path === projectsPage) {
       const entries = await page
         .locator("article[data-project-entry]")
@@ -513,6 +581,12 @@ try {
         entries[0],
         "failure-aware-robot-control",
         "projects: Failure-Aware Robot Control first",
+      );
+      await testArmCard(page);
+      await testPlanner(
+        page,
+        `article#${plannerCopy.projectSlug}`,
+        "projects card",
       );
       await testToggles(page, "projects");
       await testExplorer(page);

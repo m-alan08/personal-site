@@ -29,7 +29,7 @@ Audience, in priority order:
 The site is one home page plus project case studies plus redirects:
 
 - `/`: home page with the hero, which holds the intro and previous work (`experience`), and a footer with a quote. Contact links are the icons in the header, or in its menu below 768px, and `contact` lands on the hero. Old anchors still resolve: `about` lands on `experience`, `projects` opens `/projects/`, `writing`, `exploring` and `research` open `/writing/`, and `playground` and `live-policy` open the demo on `/projects/live-arm-policy/`
-- `/projects/`: every project, with a closed How it works toggle per row
+- `/projects/`: every project, with a closed How it works toggle per row. The rows for the live arm and block navigation policies run their demos
 - `/projects/<slug>/`: one case study per entry in `src/data/projects.ts`
 - `/about/`, `/contact/` and `/resume/`: static redirects to home page anchors, defined in `src/data/redirects.ts`
 - `/404.html`: not found page with a link home
