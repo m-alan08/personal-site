@@ -208,3 +208,8 @@
 - Scrolling is not blocked. A window under 600px tall still scrolls, because the text would otherwise have to go under 16px or be cut off.
 - Phones and tablets under 1024px wide scroll as before, because the text is taller than the screen.
 - The copyright line is gone from the footer on every page, also at Alan's request.
+
+## Smaller greeting and a two-line quote
+
+- The home greeting is 60px on wide screens instead of 72px, at Alan's request. It is still the largest text on the page. In shorter windows it scales down with the rest, and phones keep 40px.
+- The quote's author is back on its own centered line on every page, also at Alan's request. Slightly less padding above the greeting and around the quote makes room for it, so the page still fits the window.

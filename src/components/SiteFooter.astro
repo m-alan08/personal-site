@@ -14,12 +14,12 @@ const divided = Astro.url.pathname !== localLinks.home;
   <div
     class:list={[
       "flex flex-col items-center gap-8 py-10 text-center",
-      divided ? "border-t border-line" : "lg:pt-0 lg:pb-8",
+      divided ? "border-t border-line" : "lg:pt-0 lg:pb-6",
     ]}
   >
-    <blockquote class="min-w-0 text-body text-ink lg:flex lg:items-baseline lg:gap-4">
+    <blockquote class="min-w-0 text-body text-ink">
       <p>“{site.quote}”</p>
-      <cite class="mt-2 block text-small not-italic text-muted lg:mt-0">
+      <cite class="mt-2 block text-small not-italic text-muted lg:mt-1">
         {site.quoteAuthor}
       </cite>
     </blockquote>
