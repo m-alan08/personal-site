@@ -146,7 +146,7 @@ body {
   height: 30rem;
   opacity: 0.4;
 }
-@media (max-width: 47.99rem) {
+@media (max-width: 63.99rem) {
   .atmosphere {
     --lines-side: rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.28) 30%, rgb(0 0 0 / 0.5);
   }

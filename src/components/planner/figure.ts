@@ -490,11 +490,13 @@ export function mountFigure(stage: HTMLElement, base: string) {
     wake();
   }).observe(stage);
   document.addEventListener("visibilitychange", wake);
-  new ResizeObserver(() => {
+  const sizeGrips = () => {
     smallestGrip = (touchSize * field.width) / svg.clientWidth;
     targetGrip.setAttribute("r", fixed(reach()));
     drawBoxes();
-  }).observe(svg);
+  };
+  sizeGrips();
+  new ResizeObserver(sizeGrips).observe(svg);
 
   draw();
   const ready = (factory: () => Controller) => {
