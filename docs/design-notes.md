@@ -79,7 +79,7 @@ The page background is flat `canvas` with a fine noise tile, plus one decorative
 
 - On the home page the lines cover the whole page, footer included. They are at full strength at the left edge and around the portrait, and drop to about a third behind the text column.
 - On every other page the layer is a 30rem band at the top that fades out, at 0.4 opacity, because text and the Projects figure sit on the right there.
-- Below 768px the text fills the width, so the lines are at half strength at both edges and lower behind the text.
+- Below 1024px the text fills the width, so the lines are at half strength at both edges and lower behind the text.
 
 There are no gradients, light pools or halos behind sections, panels or the portrait. The `glow` token remains in two places only:
 

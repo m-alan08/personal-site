@@ -195,3 +195,9 @@
 - The Live arm policy row on `/projects/` runs the demo instead of showing a picture of it, at Alan's request. The project stays: it is the one place a visitor can try a policy from QuantRL-Fetch. The row has only the stage and the robot's line of text. Precision, the scripted controller and the benchmark stay on the case study.
 - The robot at the top of `/projects/` gets a short case study, Block navigation policy, at Alan's request. Every number comes from `training/planner-policy/README.md`. Its row and case study run the same figure, which also gives phones a way to try it, because the one at the top is hidden there.
 - On the home page the contour lines cover the whole page, left side and footer included, and the divider above the quote is gone. The lines stay fainter behind the text column. Other pages keep the short band and the divider, because a canvas as tall as a case study would be slow to draw.
+
+## Larger portrait, bigger greeting and centered quote
+
+- The home portrait is back to 320px on wide screens with its original green background, at Alan's request. This replaces the 240px cut-out on a dark square, and the cut-out file is gone. Phones show it at 192px and small tablets at 240px.
+- The greeting uses the page title size, 72px on wide screens and 40px on phones. It had been the same 21px as the body text.
+- The footer quote and copyright line are centered on every page, so the footer looks the same everywhere.
