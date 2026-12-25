@@ -6,4 +6,23 @@ const quiet = Astro.url.pathname !== localLinks.home;
 <div
   class:list={["atmosphere", quiet && "atmosphere-quiet"]}
   aria-hidden="true"
-></div>
+>
+  <canvas
+    data-contours
+    class="block size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100 motion-reduce:transition-none"
+  ></canvas>
+</div>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-contours]");
+  if (canvas) {
+    const mount = () => {
+      void import("./atmosphere/contours").then(({ mountContours }) => {
+        mountContours(canvas);
+      });
+    };
+    if ("requestIdleCallback" in window)
+      requestIdleCallback(mount, { timeout: 1000 });
+    else setTimeout(mount, 200);
+  }
+</script>

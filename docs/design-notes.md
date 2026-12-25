@@ -75,9 +75,9 @@ In practice the one accent element per section is: the hero availability line (h
 
 ## Atmosphere
 
-The page background is flat `canvas` with a fine noise tile, plus one decorative layer: thin blue contour lines, like a map of a reward or loss surface. `Atmosphere.astro` renders it once per page, behind all content. The lines are a still drawing in `src/assets/contours.svg`, used as a mask over the `contour` token, so one cached file serves every page and recoloring means changing one token.
+The page background is flat `canvas` with a fine noise tile, plus one decorative layer: thin blue contour lines, like a map of a reward or loss surface. `Atmosphere.astro` renders it once per page, behind all content. `src/components/atmosphere/contours.ts` draws the lines on a canvas in the `contour` token. Three layers of noise drift in different directions at about 15px a second, so the lines bend, merge and split like slow waves. The clock is the time of day, so the pattern carries on when a visitor changes page.
 
-- On the home page the lines are strongest at the top right around the portrait, drop to a tenth of that behind the intro text, and fade out before the arm demo.
+- On the home page the lines are strongest at the top right around the portrait, drop to a tenth of that behind the intro text, and fade out by the footer.
 - On every other page the layer is shorter and at 0.4 opacity, because text and the Projects figure sit on the right there.
 - Below 768px the layer is 34rem tall, so it ends near the top of the intro.
 
@@ -86,7 +86,7 @@ There are no gradients, light pools or halos behind sections, panels or the port
 1. The eye of the playground robot and the Projects page robot (solid `glow` pupil, radial halo fading to transparent)
 2. A blue shadow on the hover and focus state of primary buttons
 
-Nothing else may use `contour`, `glow` or any other decorative tint. The layer is `aria-hidden`, `pointer-events: none`, never prints, never moves and renders without JavaScript. Under `prefers-contrast: more` it is hidden.
+Nothing else may use `contour`, `glow` or any other decorative tint. The layer is `aria-hidden`, `pointer-events: none`, and never prints. It is the only thing on the site that moves without being asked. Under `prefers-reduced-motion` it draws one still frame, and under `prefers-contrast: more` it is hidden. Drawing runs at up to 30 frames a second and stops when the layer is off screen or the tab is hidden. Without JavaScript the page is flat `canvas`.
 
 ## Section system
 
