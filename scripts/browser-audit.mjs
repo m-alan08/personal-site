@@ -263,7 +263,7 @@ try {
     }
   }
   const page = await browser.newPage();
-  await page.goto(`${origin}${paths[0]}`);
+  await page.goto(`${origin}${paths[1]}`);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   assert.equal(
     await page.evaluate(

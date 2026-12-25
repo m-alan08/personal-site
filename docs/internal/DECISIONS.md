@@ -183,3 +183,9 @@
 - The lines are a still SVG used as a CSS mask, not a canvas. It needs no JavaScript, and it is one file of about 11KB compressed that every page shares.
 - The faint blue pool behind the arm demo went with the gradient, along with two unused glow styles for the portrait and footer.
 - The arm demo stays on the home page because it is the only thing there that shows work instead of describing it. From 768px it sits beside its heading, which cuts the section from 949px to 620px at 1440px. The robot's prompt appears once instead of twice, and the precision menu moves below the robot.
+
+## Moving contours and no demo on the home page
+
+- The contour lines now move, at Alan's request: the movement was what Alan liked about the Ari AI background. This replaces the still SVG from the section above. The script is about 1.2KB compressed, against 11KB for the drawing.
+- Movement comes from three layers of noise drifting in different directions, so the lines change shape instead of sliding. It is plain canvas code, with no library and no WebGL.
+- The arm demo leaves the home page, also at Alan's request, and reverses the choice above to keep it. The full demo stays on `/projects/live-arm-policy/`, and the old `#playground` and `#live-policy` links go there.

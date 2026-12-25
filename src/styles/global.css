@@ -135,13 +135,10 @@ body {
   z-index: -1;
   height: 56rem;
   pointer-events: none;
-  background-color: rgb(var(--contour));
+  color: rgb(var(--contour));
   mask-image:
-    url("../assets/contours.svg"), linear-gradient(98deg, var(--lines-fade)),
+    linear-gradient(98deg, var(--lines-fade)),
     linear-gradient(to bottom, #000 40%, transparent 96%);
-  mask-position: top;
-  mask-repeat: no-repeat;
-  mask-size: cover, auto, auto;
   mask-composite: intersect;
 }
 @media (max-width: 47.99rem) {

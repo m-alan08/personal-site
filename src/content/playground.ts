@@ -1,7 +1,4 @@
 export const playgroundCopy = {
-  title: "Try my trained arm policy",
-  intro:
-    "A robot arm policy I trained runs in this tab. Click or drag to place the blue target.",
   projectSlug: "live-arm-policy",
   stageLabel:
     "Robot arm playground. Click or drag to place the target and the robot reaches for it.",

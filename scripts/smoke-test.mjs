@@ -7,7 +7,6 @@ import { playgroundCopy } from "../src/content/playground.ts";
 import { readFile } from "node:fs/promises";
 
 const navigationPaths = ["", "projects/", "writing/"];
-const homeOrder = ["live-policy"];
 const removedSelectors = [
   "section#about",
   "section#projects",
@@ -15,17 +14,19 @@ const removedSelectors = [
   "section#exploring",
   "section#explorer",
   "section#contact",
+  "section#live-policy",
+  "[data-playground]",
   "[data-project-entry]",
   'main a[href*="/projects/"] img',
 ];
 const anchorTargets = {
   about: "experience",
   experience: "experience",
-  playground: "live-policy",
-  "live-policy": "live-policy",
   contact: "contact",
 };
 const movedAnchors = {
+  playground: "projects/live-arm-policy/",
+  "live-policy": "projects/live-arm-policy/",
   projects: "projects/",
   writing: "writing/",
   exploring: "writing/",
@@ -228,96 +229,31 @@ async function testToggles(page, label) {
   }
   console.log(`PASS ${label}: ${count} How it works toggles closed, then open`);
 }
-async function testPlayground(page) {
-  const section = page.locator("section#live-policy");
-  assert.equal(await section.count(), 1, "playground: section");
-  assert.equal(await section.locator("h2").count(), 1, "playground: h2");
+async function testPlaygroundBenchmark(page) {
+  const section = page.locator("section#demo");
+  const playground = section.locator("[data-playground]");
+  assert.equal(await playground.count(), 1);
   const weights = [];
   page.on("request", (request) => {
     if (request.url().includes("/models/fetch-reach/"))
       weights.push(request.url());
   });
-  await section.scrollIntoViewIfNeeded();
+  const stage = section.locator("[data-playground-stage]");
+  await stage.scrollIntoViewIfNeeded();
   await page.waitForLoadState("networkidle");
   assert.deepEqual(weights, [], "playground: policy waits for intent");
   assert.equal(
-    await section
-      .locator("[data-playground]")
-      .evaluate((element) => "playgroundReady" in element.dataset),
+    await playground.evaluate(
+      (element) => "playgroundReady" in element.dataset,
+    ),
     false,
     "playground: script waits for intent",
   );
-  const visibleControls = await section
-    .locator("button:visible, input:visible, select:visible")
-    .count();
-  assert.equal(visibleControls, 1, "playground: only precision is visible");
-  const readout = section.locator('[data-metric="distance"]');
-  assert.equal(await readout.isVisible(), true, "playground: one readout");
-  const readoutBefore = await readout.textContent();
-  const status = section.locator("[data-playground-status]");
-  assert.equal(await status.textContent(), playgroundCopy.hint);
   assert.equal(
     await section.getByText(playgroundCopy.hint).count(),
     1,
     "playground: the prompt appears once",
   );
-  const stage = section.locator("[data-playground-stage]");
-  const target = section.locator("[data-playground-target]");
-  const targetBefore = await target.getAttribute("transform");
-  const box = await stage.boundingBox();
-  await page.mouse.click(box.x + box.width * 0.72, box.y + box.height * 0.5);
-  await page.waitForFunction(
-    (text) =>
-      document.querySelector("[data-playground-status]").textContent === text,
-    playgroundCopy.status.reached,
-    { timeout: 5000 },
-  );
-  assert.notEqual(
-    await target.getAttribute("transform"),
-    targetBefore,
-    "playground: click places the target",
-  );
-  const readoutAfter = await readout.textContent();
-  assert.notEqual(readoutAfter, readoutBefore, "playground: readout changes");
-  assert.ok(weights.some((url) => url.endsWith("actor-fp32.bin")));
-  await stage.focus();
-  const before = await target.getAttribute("transform");
-  await page.keyboard.press("ArrowUp");
-  assert.notEqual(
-    await target.getAttribute("transform"),
-    before,
-    "playground: keyboard moves target",
-  );
-  await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.88);
-  await page.waitForFunction(
-    (text) =>
-      document.querySelector("[data-playground-status]").textContent === text,
-    playgroundCopy.status.table,
-    { timeout: 1000 },
-  );
-  assert.equal(
-    await section.locator("details").count(),
-    0,
-    "playground: no toggle",
-  );
-  const howItWorks = section.getByRole("link", {
-    name: playgroundCopy.explore,
-  });
-  assert.equal(
-    new URL(await howItWorks.evaluate((link) => link.href)).pathname +
-      new URL(await howItWorks.evaluate((link) => link.href)).hash,
-    `${projectsPage}#${playgroundCopy.projectSlug}`,
-    "playground: How it works links to the project row",
-  );
-  console.log(
-    `PASS playground: lazy weights, click moved the target and the readout went from "${readoutBefore}" to "${readoutAfter}", table target refused, How it works links to the projects page`,
-  );
-}
-async function testPlaygroundBenchmark(page) {
-  const section = page.locator("section#demo");
-  assert.equal(await section.locator("[data-playground]").count(), 1);
-  const stage = section.locator("[data-playground-stage]");
-  await stage.scrollIntoViewIfNeeded();
   const box = await stage.boundingBox();
   await page.mouse.click(box.x + box.width * 0.72, box.y + box.height * 0.5);
   await page.waitForFunction(
@@ -328,6 +264,16 @@ async function testPlaygroundBenchmark(page) {
   );
   const reached = await section.locator('[data-metric="steps"]').textContent();
   assert.match(reached, /^\d+ \/ 50$/, "playground: steps to reach");
+  assert.ok(weights.some((url) => url.endsWith("actor-fp32.bin")));
+  const target = section.locator("[data-playground-target]");
+  await stage.focus();
+  const before = await target.getAttribute("transform");
+  await page.keyboard.press("ArrowUp");
+  assert.notEqual(
+    await target.getAttribute("transform"),
+    before,
+    "playground: keyboard moves target",
+  );
   await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.88);
   await page.waitForFunction(
     (text) =>
@@ -368,35 +314,21 @@ async function testPlaygroundBenchmark(page) {
   );
   await section.locator('label:has(input[value="policy"])').click();
   console.log(
-    `PASS live arm policy case study: reach in ${reached} steps, table target refused, browser benchmark ${success}`,
+    `PASS live arm policy case study: lazy weights, keyboard target, reach in ${reached} steps, table target refused, browser benchmark ${success}`,
   );
 }
 async function testHomeStructure(page) {
-  const order = await page
-    .locator("main > section[id]")
-    .evaluateAll((elements) => elements.map((element) => element.id));
   assert.deepEqual(
-    order,
-    homeOrder,
-    "home: only the live policy follows the intro",
-  );
-  assert.equal(
     await page
-      .locator("main > section:first-of-type")
-      .getAttribute("aria-labelledby"),
-    "intro-heading",
-    "home: hero comes first",
+      .locator("main > section")
+      .evaluateAll((sections) =>
+        sections.map((section) => section.getAttribute("aria-labelledby")),
+      ),
+    ["intro-heading"],
+    "home: the intro is the only section",
   );
   for (const selector of removedSelectors)
     assert.equal(await page.locator(selector).count(), 0, `home: ${selector}`);
-  for (const id of homeOrder) {
-    const block = page.locator(`#${id}`);
-    assert.equal(await block.count(), 1, `home: #${id}`);
-    assert.ok(
-      (await block.locator("h2").count()) <= 1,
-      `home: #${id} has at most one h2`,
-    );
-  }
   assert.equal(
     await page
       .locator("section[aria-labelledby='intro-heading'] #contact")
@@ -438,7 +370,27 @@ async function testHomeStructure(page) {
       `printed footer: ${name}`,
     );
   await page.emulateMedia({ media: "screen" });
-  console.log(`PASS home: order ${homeOrder.join(", ")}, contact in the intro`);
+  console.log("PASS home: only the intro, contact in the intro");
+}
+async function testContours(browser, url) {
+  const moved = {};
+  for (const reducedMotion of ["reduce", "no-preference"]) {
+    const page = await browser.newPage({ reducedMotion });
+    await page.goto(url, { waitUntil: "networkidle" });
+    const canvas = page.locator("canvas[data-contours][data-ready]");
+    await canvas.waitFor();
+    const pixels = () => canvas.evaluate((element) => element.toDataURL());
+    const before = await pixels();
+    await page.waitForTimeout(1000);
+    moved[reducedMotion] = before !== (await pixels());
+    await page.close();
+  }
+  assert.deepEqual(
+    moved,
+    { reduce: false, "no-preference": true },
+    "contours: lines move, and hold still under reduced motion",
+  );
+  console.log("PASS contours: lines move, still under reduced motion");
 }
 const server = await serveBuild();
 const browser = await chromium.launch(browserOptions());
@@ -460,6 +412,7 @@ function watch(page, path) {
 }
 try {
   assert.ok(server.paths.includes(projectsPage), "sitemap: /projects/");
+  await testContours(browser, `${server.origin}${home}`);
   for (const path of server.paths) {
     const page = await browser.newPage({
       viewport: { width: 360, height: 800 },
@@ -518,7 +471,6 @@ try {
     await menuToggle.click();
     if (path === home) {
       await testHomeStructure(page);
-      await testPlayground(page);
       assert.equal(
         await page.locator("main details").count(),
         0,
@@ -614,9 +566,16 @@ try {
     const position = await page.evaluate((id) => {
       const element = document.getElementById(id);
       const box = element.getBoundingClientRect();
-      return { top: box.top };
+      const root = document.documentElement;
+      return {
+        top: box.top,
+        atPageEnd:
+          root.scrollTop + root.clientHeight >= root.scrollHeight - 1 &&
+          box.top < root.clientHeight / 2,
+      };
     }, target);
-    const landed = position.top >= -1 && position.top < 120;
+    const landed =
+      position.top >= -1 && (position.top < 120 || position.atPageEnd);
     assert.ok(landed, `#${anchor} lands on #${target} (${position.top})`);
     await page.close();
     console.log(`PASS ${home}#${anchor}: lands on #${target}`);

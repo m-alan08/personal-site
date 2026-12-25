@@ -352,7 +352,7 @@ export const projects: Project[] = [
     event: null,
     role: "I built it alone: the export script, the TypeScript network, the fitted arm model and the page.",
     problem:
-      "Success rates in a table do not show how a policy moves. The robot on my home page runs a QuantRL-Fetch FetchReach actor live, so you can place a target and watch it reach, at full or reduced precision.",
+      "Success rates in a table do not show how a policy moves. This demo runs a QuantRL-Fetch FetchReach actor live, so you can place a target and watch it reach, at full or reduced precision.",
     approach: [
       "Retrain the FetchReach actor from the quantrl-fetch config, then export its weights, observation normalization and action scaling from the PyTorch checkpoint.",
       "Run the actor in TypeScript. Every control step is one forward pass in the tab: the network reads the arm's position, velocity and the target, then outputs the next move. A Node test checks the browser network against PyTorch outputs.",
@@ -391,13 +391,13 @@ export const projects: Project[] = [
     cardImage: {
       src: liveArmPolicy,
       alt: "Stylized side view of the robot arm with its gripper on a blue target, a dotted trail showing the path it took",
-      caption: "The live policy on the home page, after reaching a target",
+      caption: "The live policy after reaching a target",
     },
     title: "Live arm policy",
     subtitle: "A trained robot policy running in the browser",
     tags: ["Reinforcement Learning", "SAC + HER", "Quantization", "TypeScript"],
     summary:
-      "The robot on my home page. A FetchReach actor from QuantRL-Fetch runs in your tab, one forward pass per step, at full precision or quantized down to 2 bits.",
+      "A robot arm you can drive in your browser. A FetchReach actor from QuantRL-Fetch runs in your tab, one forward pass per step, at full precision or quantized down to 2 bits.",
     question: "What does a quantized arm policy do when you move the target?",
     ownership: "Solo project",
     status: "Live on this site",
