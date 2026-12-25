@@ -11,13 +11,19 @@ import HyphenSafeText from "./HyphenSafeText.astro";
 import ProjectChart from "./ProjectChart.astro";
 import ProjectLinks from "./ProjectLinks.astro";
 import ProjectThumb from "./ProjectThumb.astro";
+import PlannerCard from "./planner/PlannerCard.astro";
+import ArmCard from "./playground/ArmCard.astro";
 interface Props {
   project: Project;
   eager?: boolean;
 }
 const { project, eager = false } = Astro.props;
 const meta = [project.status, project.event?.dates].filter(Boolean).join(", ");
-const hasMedia = Boolean(project.preview || project.image || project.cardImage);
+const arm = project.interactive === "playground";
+const planner = project.interactive === "planner";
+const hasMedia = Boolean(
+  arm || planner || project.preview || project.image || project.cardImage,
+);
 const hasExplorer = project.slug === "quantrl-fetch";
 const highlight = caseStudyExtras[project.slug]?.highlight;
 const evidence = highlight
@@ -40,7 +46,9 @@ const evidence = highlight
 >
   {hasMedia && (
     <div class="min-w-0">
-      <ProjectThumb project={project} eager={eager} />
+      {arm && <ArmCard />}
+      {planner && <PlannerCard id="planner-card" class="sm:aspect-[16/10]" />}
+      {!arm && !planner && <ProjectThumb project={project} eager={eager} />}
     </div>
   )}
   <div class="grid min-w-0 content-start gap-3 lg:pt-2">

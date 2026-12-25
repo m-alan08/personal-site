@@ -189,3 +189,9 @@
 - The contour lines now move, at Alan's request: the movement was what Alan liked about the Ari AI background. This replaces the still SVG from the section above. The script is about 1.2KB compressed, against 11KB for the drawing.
 - Movement comes from three layers of noise drifting in different directions, so the lines change shape instead of sliding. It is plain canvas code, with no library and no WebGL.
 - The arm demo leaves the home page, also at Alan's request, and reverses the choice above to keep it. The full demo stays on `/projects/live-arm-policy/`, and the old `#playground` and `#live-policy` links go there.
+
+## Live project rows and lines across the home page
+
+- The Live arm policy row on `/projects/` runs the demo instead of showing a picture of it, at Alan's request. The project stays: it is the one place a visitor can try a policy from QuantRL-Fetch. The row has only the stage and the robot's line of text. Precision, the scripted controller and the benchmark stay on the case study.
+- The robot at the top of `/projects/` gets a short case study, Block navigation policy, at Alan's request. Every number comes from `training/planner-policy/README.md`. Its row and case study run the same figure, which also gives phones a way to try it, because the one at the top is hidden there.
+- On the home page the contour lines cover the whole page, left side and footer included, and the divider above the quote is gone. The lines stay fainter behind the text column. Other pages keep the short band and the divider, because a canvas as tall as a case study would be slow to draw.
