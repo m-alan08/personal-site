@@ -128,28 +128,28 @@ body {
 }
 
 .atmosphere {
-  --lines-fade: rgb(0 0 0 / 0.1) 38%, #000 78%;
+  --lines-side: #000, rgb(0 0 0 / 0.35) 13%, rgb(0 0 0 / 0.35) 46%, #000 72%;
+  --lines-down: #000, #000;
   position: absolute;
-  inset-inline: 0;
-  top: 0;
+  inset: 0;
   z-index: -1;
-  height: 56rem;
   pointer-events: none;
   color: rgb(var(--contour));
   mask-image:
-    linear-gradient(98deg, var(--lines-fade)),
-    linear-gradient(to bottom, #000 40%, transparent 96%);
+    linear-gradient(to right, var(--lines-side)),
+    linear-gradient(to bottom, var(--lines-down));
   mask-composite: intersect;
+}
+.atmosphere-quiet {
+  --lines-down: #000 40%, transparent 96%;
+  bottom: auto;
+  height: 30rem;
+  opacity: 0.4;
 }
 @media (max-width: 47.99rem) {
   .atmosphere {
-    --lines-fade: rgb(0 0 0 / 0.15) 30%, #000 90%;
-    height: 34rem;
+    --lines-side: rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.28) 30%, rgb(0 0 0 / 0.5);
   }
-}
-.atmosphere-quiet {
-  height: 30rem;
-  opacity: 0.4;
 }
 @media (min-width: 40rem) {
   html.js header[data-header]:not([data-scrolled]) {

@@ -4,7 +4,7 @@ Shared design foundation for every redesign task. Tokens live in `tailwind.confi
 
 ## Design idea
 
-A calm, editorial lab notebook. The page is a dark field ruled by hairlines, with faint blue contour lines at the top that fade into the canvas (see the Atmosphere section below). Every section opens with a plain heading, and content sits in open space rather than nested boxes.
+A calm, editorial lab notebook. The page is a dark field ruled by hairlines, with faint blue contour lines behind it (see the Atmosphere section below). Every section opens with a plain heading, and content sits in open space rather than nested boxes.
 
 Structure carries the hierarchy: rules, whitespace and type contrast. Boxes, chips and color are reserved for things that need them.
 
@@ -77,9 +77,9 @@ In practice the one accent element per section is: the hero availability line (h
 
 The page background is flat `canvas` with a fine noise tile, plus one decorative layer: thin blue contour lines, like a map of a reward or loss surface. `Atmosphere.astro` renders it once per page, behind all content. `src/components/atmosphere/contours.ts` draws the lines on a canvas in the `contour` token. Three layers of noise drift in different directions at about 15px a second, so the lines bend, merge and split like slow waves. The clock is the time of day, so the pattern carries on when a visitor changes page.
 
-- On the home page the lines are strongest at the top right around the portrait, drop to a tenth of that behind the intro text, and fade out by the footer.
-- On every other page the layer is shorter and at 0.4 opacity, because text and the Projects figure sit on the right there.
-- Below 768px the layer is 34rem tall, so it ends near the top of the intro.
+- On the home page the lines cover the whole page, footer included. They are at full strength at the left edge and around the portrait, and drop to about a third behind the text column.
+- On every other page the layer is a 30rem band at the top that fades out, at 0.4 opacity, because text and the Projects figure sit on the right there.
+- Below 768px the text fills the width, so the lines are at half strength at both edges and lower behind the text.
 
 There are no gradients, light pools or halos behind sections, panels or the portrait. The `glow` token remains in two places only:
 
