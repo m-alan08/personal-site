@@ -418,7 +418,7 @@ async function testHomeFadesIn(browser, url) {
   for (const reducedMotion of ["no-preference", "reduce"]) {
     const page = await browser.newPage({ reducedMotion });
     await page.goto(url, { waitUntil: "networkidle" });
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(1100);
     const blocks = await page.evaluate(() =>
       ["#intro-heading", "footer blockquote p"].map((selector) => {
         const style = getComputedStyle(

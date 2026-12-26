@@ -67,6 +67,7 @@ The accent color is allowed only on:
 1. Link hover and focus states
 2. The active navigation item
 3. One key number or phrase per section
+4. The thin frame around the hero portrait
 
 Everything else uses `ink`, `muted`, `line` or `hairline`. This rule is enforced across the site; check every new component against it.
 
@@ -112,6 +113,6 @@ Section padding tokens, used as `py-section-compact`, `py-section-normal` or `py
 
 Native scrolling only. Smooth anchor scrolling applies only under `prefers-reduced-motion: no-preference`. Under reduced motion, animations and transitions are off.
 
-The home page intro text and quote fade in and rise 4px over 600ms when the page opens, with `animate-arrive`. The portrait does not. This applies only under `prefers-reduced-motion: no-preference`.
+The home page intro text and quote fade in and move down 12px into place over 900ms when the page opens, with `animate-arrive`. The portrait does not. This applies only under `prefers-reduced-motion: no-preference`.
 
 `data-reveal` elements fade and rise once on first view. The hidden state only exists when the script has marked the document `js-reveal`, so content is fully visible without JavaScript and under reduced motion.

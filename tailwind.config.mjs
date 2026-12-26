@@ -81,11 +81,11 @@ export default {
       },
       keyframes: {
         arrive: {
-          from: { opacity: "0", transform: "translateY(4px)" },
+          from: { opacity: "0", transform: "translateY(-12px)" },
           to: { opacity: "1", transform: "none" },
         },
       },
-      animation: { arrive: "arrive 600ms ease-out" },
+      animation: { arrive: "arrive 900ms ease-out" },
     },
   },
 };
