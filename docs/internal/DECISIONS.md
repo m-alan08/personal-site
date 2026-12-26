@@ -219,3 +219,8 @@
 - The home portrait is a cut-out standing in front of the contour lines, at Alan's request. It replaces the square photo with the green background. It is 432px wide from 1280px, 272px wide from 1024px, 288px on small tablets and 240px on phones.
 - `portrait-cutout.png` holds the whole effect: the leaf tint is cleaned from the hair edge, the suit darkens into the page background, and only the last strip turns transparent, so the lines never cross the shirt. The square original is in the git history before this change.
 - The home page text and quote fade in when the page opens: 0.6 seconds, rising 4px, the same as praneethsamineni.com, at Alan's request. The portrait does not fade, so something is on screen at once. It is CSS only, and it is off when a visitor asks for reduced motion.
+
+## Square portrait again, and text that comes from the top
+
+- The square 320px portrait with its original green background is back, at Alan's request. The cut-out without a box was live for a short time and stays in the git history.
+- The home page text and quote now start 12px higher and move down into place as they fade in, over 0.9 seconds instead of 0.6, also at Alan's request. The distance went from 4px to 12px so the direction is visible.

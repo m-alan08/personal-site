@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import LegacyAnchor from "../LegacyAnchor.astro";
 import RichText from "../RichText.astro";
 import SocialIcons from "../SocialIcons.astro";
-import portrait from "../../assets/portrait-cutout.png";
+import portrait from "../../assets/portrait.jpg";
 import { profile } from "../../content/profile";
 ---
 
@@ -11,7 +11,7 @@ import { profile } from "../../content/profile";
   aria-labelledby="intro-heading"
   class="pb-12 sm:pb-14 lg:-mt-6 lg:pb-6"
 >
-  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
+  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
     <div class="min-w-0 text-body text-ink motion-safe:animate-arrive">
       <LegacyAnchor id="contact" />
       <h1 id="intro-heading" class="font-display text-h1 text-ink">
@@ -48,17 +48,17 @@ import { profile } from "../../content/profile";
       </div>
       <p class="mt-6 text-muted lg:mt-4">{profile.availability}</p>
     </div>
-    <div class="order-first w-60 sm:w-72 lg:order-none lg:w-full lg:self-center">
+    <div class="order-first w-48 sm:w-60 lg:order-none lg:mt-3 lg:w-full">
       <Image
         src={portrait}
         alt={profile.portraitAlt}
-        width={432}
-        height={394}
+        width={320}
+        height={320}
         densities={[1, 2]}
         format="webp"
         loading="eager"
         fetchpriority="high"
-        class="block h-auto w-full"
+        class="block aspect-square w-full rounded-lg border border-line object-cover"
       />
     </div>
   </div>
