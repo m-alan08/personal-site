@@ -79,6 +79,13 @@ export default {
         paper: "var(--paper)",
         "paper-ink": "var(--paper-ink)",
       },
+      keyframes: {
+        arrive: {
+          from: { opacity: "0", transform: "translateY(4px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+      },
+      animation: { arrive: "arrive 600ms ease-out" },
     },
   },
 };

@@ -67,7 +67,6 @@ The accent color is allowed only on:
 1. Link hover and focus states
 2. The active navigation item
 3. One key number or phrase per section
-4. The thin frame around the hero portrait
 
 Everything else uses `ink`, `muted`, `line` or `hairline`. This rule is enforced across the site; check every new component against it.
 
@@ -86,7 +85,7 @@ There are no gradients, light pools or halos behind sections, panels or the port
 1. The eye of the playground robot and the Projects page robot (solid `glow` pupil, radial halo fading to transparent)
 2. A blue shadow on the hover and focus state of primary buttons
 
-Nothing else may use `contour`, `glow` or any other decorative tint. The layer is `aria-hidden`, `pointer-events: none`, and never prints. It is the only thing on the site that moves without being asked. Under `prefers-reduced-motion` it draws one still frame, and under `prefers-contrast: more` it is hidden. Drawing runs at up to 30 frames a second and stops when the layer is off screen or the tab is hidden. Without JavaScript the page is flat `canvas`.
+Nothing else may use `contour`, `glow` or any other decorative tint. The layer is `aria-hidden`, `pointer-events: none`, and never prints. It is the only thing on the site that keeps moving without being asked. Under `prefers-reduced-motion` it draws one still frame, and under `prefers-contrast: more` it is hidden. Drawing runs at up to 30 frames a second and stops when the layer is off screen or the tab is hidden. Without JavaScript the page is flat `canvas`.
 
 ## Section system
 
@@ -112,5 +111,7 @@ Section padding tokens, used as `py-section-compact`, `py-section-normal` or `py
 ## Motion
 
 Native scrolling only. Smooth anchor scrolling applies only under `prefers-reduced-motion: no-preference`. Under reduced motion, animations and transitions are off.
+
+The home page intro text and quote fade in and rise 4px over 600ms when the page opens, with `animate-arrive`. The portrait does not. This applies only under `prefers-reduced-motion: no-preference`.
 
 `data-reveal` elements fade and rise once on first view. The hidden state only exists when the script has marked the document `js-reveal`, so content is fully visible without JavaScript and under reduced motion.

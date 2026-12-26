@@ -213,3 +213,9 @@
 
 - The home greeting is 60px on wide screens instead of 72px, at Alan's request. It is still the largest text on the page. In shorter windows it scales down with the rest, and phones keep 40px.
 - The quote's author is back on its own centered line on every page, also at Alan's request. Slightly less padding above the greeting and around the quote makes room for it, so the page still fits the window.
+
+## Portrait without a box, and text that fades in
+
+- The home portrait is a cut-out standing in front of the contour lines, at Alan's request. It replaces the square photo with the green background. It is 432px wide from 1280px, 272px wide from 1024px, 288px on small tablets and 240px on phones.
+- `portrait-cutout.png` holds the whole effect: the leaf tint is cleaned from the hair edge, the suit darkens into the page background, and only the last strip turns transparent, so the lines never cross the shirt. The square original is in the git history before this change.
+- The home page text and quote fade in when the page opens: 0.6 seconds, rising 4px, the same as praneethsamineni.com, at Alan's request. The portrait does not fade, so something is on screen at once. It is CSS only, and it is off when a visitor asks for reduced motion.

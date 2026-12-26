@@ -17,7 +17,12 @@ const divided = Astro.url.pathname !== localLinks.home;
       divided ? "border-t border-line" : "lg:pt-0 lg:pb-6",
     ]}
   >
-    <blockquote class="min-w-0 text-body text-ink">
+    <blockquote
+      class:list={[
+        "min-w-0 text-body text-ink",
+        !divided && "motion-safe:animate-arrive",
+      ]}
+    >
       <p>“{site.quote}”</p>
       <cite class="mt-2 block text-small not-italic text-muted lg:mt-1">
         {site.quoteAuthor}
