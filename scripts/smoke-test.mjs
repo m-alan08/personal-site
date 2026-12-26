@@ -414,6 +414,32 @@ async function testHomeFitsWindow(browser, url) {
   }
   console.log("PASS home: fits a computer window with nothing to scroll");
 }
+async function testHomeFadesIn(browser, url) {
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const page = await browser.newPage({ reducedMotion });
+    await page.goto(url, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    const blocks = await page.evaluate(() =>
+      ["#intro-heading", "footer blockquote p"].map((selector) => {
+        const style = getComputedStyle(
+          document.querySelector(selector).parentElement,
+        );
+        return { name: style.animationName, opacity: style.opacity };
+      }),
+    );
+    const name = reducedMotion === "reduce" ? "none" : "arrive";
+    assert.deepEqual(
+      blocks,
+      [
+        { name, opacity: "1" },
+        { name, opacity: "1" },
+      ],
+      `home: text fades in and ends solid (${reducedMotion})`,
+    );
+    await page.close();
+  }
+  console.log("PASS home: text fades in, and not under reduced motion");
+}
 async function testTouchDrags(browser, url) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 800 },
@@ -579,6 +605,7 @@ try {
   assert.ok(server.paths.includes(projectsPage), "sitemap: /projects/");
   await testContours(browser, `${server.origin}${home}`);
   await testHomeFitsWindow(browser, `${server.origin}${home}`);
+  await testHomeFadesIn(browser, `${server.origin}${home}`);
   await testTouchDrags(browser, `${server.origin}${projectsPage}`);
   for (const path of server.paths) {
     const page = await browser.newPage({
